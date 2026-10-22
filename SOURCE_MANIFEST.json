@@ -85,7 +85,26 @@
     "third_party/MVP/repro_tools/run_baseline.py": "3ea8b9973cec4134bccc98794ee059e3ba64fa872961cab236d57e8d5a4a3d22",
     "third_party/MVP/repro_tools/pipeline.py": "7b38fbe48dc77ce1fedeb17bc541af3382a22539c0f294cc1b51324fa8b45b2b",
     "third_party/MVP/repro_tools/validate_run.py": "3b536cb0f07f38a2e4fcb105093e7ea3f4dceac9cfa7e975cb1309fe93c53e9a",
-    "tools/export_four_gpu_cases.py": "63b77d69aa0cbff618b4a70038135ec58739b7254c119d9d2975119442f04d76"
+    "tools/export_four_gpu_cases.py": "63b77d69aa0cbff618b4a70038135ec58739b7254c119d9d2975119442f04d76",
+    "experiments/four-gpu-v1-completion1/process_control.py": "226c3173c4ab7ca1097e66b2b3d7317cb84065767b058ed78e76940f4bd0d669",
+    "experiments/four-gpu-v1-completion1/merge.py": "fb63073a1be6c8954dcce8193ba848f6b118d74bac56d68551f6b77c75073d55",
+    "experiments/four-gpu-v1-completion1/controller.py": "777d417562d2b4a7b57875a9823073ba408d7e4166f54489cd0a4c63edb31a2b",
+    "experiments/four-gpu-v1-completion1/variants.py": "8917ae264dc6f51f5d7e7ef8e96918ecc80bfbceee0ea540f1f9d9daf8546754",
+    "experiments/four-gpu-v1-completion1/controller_core.py": "4d1f4ecb7260ea74ce7404e4a2edf2f3bacea81eeb18428f6ee13663eda0c294",
+    "experiments/four-gpu-v1-completion1/telemetry.py": "5ec966a298ec90e58f9780b16393aac69517843f2617fa93b99b18e8ea15837e",
+    "experiments/four-gpu-v1-completion1/runtime.py": "b0952a369095bd70521175b52ff85b72a3f61d2498748d889da5fe2bc1d0809a",
+    "experiments/four-gpu-v1-completion1/infer.py": "1ffe4f2ed604fc3dbf5cdcac72cca43d36a690c32c18ece6d83fd1313c25204c",
+    "experiments/four-gpu-v1-completion1/test_completion_runtime.py": "4396cbde6dd503bd6683437436615425b07c4725ca7a16f7d141929549aba03c",
+    "experiments/four-gpu-v1-completion1/test_completion.py": "ef90bea749d786c7ca21577957b02dcea0d18e1fd9902a0c01478aba9fc2c0eb",
+    "experiments/four-gpu-v1-completion1/score.py": "eb1c64d4b441124e1a1df0a91a3f3f71971e9c358ccc9aa13ab680e7f1ca7db9",
+    "experiments/four-gpu-v1-completion1/score_completion.py": "f201c4d80f5397037097a470be53acc05b3c3ba300c43917ec0f4dc150b28b3e",
+    "experiments/four-gpu-v1-completion1/protocol.json": "f7fcae2f774643670b9ebd2895e241f7bb63a0e758b9bdc9e046afeb2f2ab37a",
+    "experiments/four-gpu-v1-completion1/preregistration.json": "a54c64dd32057f845266abcd67c4d80cca1f245a6e1345501091ec62d9c1bfe3",
+    "experiments/four-gpu-v1-completion1/completion_contract.json": "660cd3df5bd29f5a4dd9c1d4db768c9984f27fa6e741ace06a7af3686658aa92",
+    "experiments/four-gpu-v1-completion1/source_contract.json": "867ebcdfd2b7e95c8080639c20ded2252935395d1dbe185eb6ba243586642896",
+    "experiments/four-gpu-v1-completion1/data_source_contract.json": "900c8e1b213ade39ef7d51a1fd5ea45285d11a63c12f5cfbc3cff9d9563cee20",
+    "experiments/four-gpu-v1-completion1/protocol_review.json": "25edec919580816c351ea07490789e4459008fa500f2385d2ceaa5d0ca875106",
+    "tools/export_four_gpu_completion_cases.py": "0a4abd5165528d067b6eaa2c7bbeddf08b3a23bb6d8f979ebe4c55a6f5112da2"
   },
   "baseline_wrappers": {
     "path": "third_party/MVP/repro_tools",
@@ -95,6 +114,11 @@
     "third_party/MVP/LICENSE": {
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    "four_gpu_completion1": {
+      "scope": "Byte-identical executed source and safe frozen metadata; private cached predictions, selection evidence, authorization and complete annotation/image assets omitted.",
+      "preregistration_sha256": "a54c64dd32057f845266abcd67c4d80cca1f245a6e1345501091ec62d9c1bfe3",
+      "all_runtime_inputs_packaged": false
     }
   }
 }

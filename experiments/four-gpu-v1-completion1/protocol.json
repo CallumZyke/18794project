@@ -1,0 +1,31 @@
+{
+  "experiment": "four-gpu-v1-completion1",
+  "status": "fixedcompletionprotocol_notanewmethod",
+  "authorization": "Explicit humanreply allows only61 missing evaluations with extra<=600 GPU-seconds.",
+  "parent_run": "four-gpu-v1",
+  "parent_outcome": "budget_exhausted; permanently preserved",
+  "model": "same Qwen3-VL-8B-Instruct fixedrevision",
+  "methods": [
+    "baseline",
+    "marginal_coverage"
+  ],
+  "method_changes": false,
+  "source_adapter_sha256": "8917ae264dc6f51f5d7e7ef8e96918ecc80bfbceee0ea540f1f9d9daf8546754",
+  "gpu_assignment": {
+    "0": "baseline part0,15missing",
+    "1": "baseline part1,11missing",
+    "2": "marginal part0,12missing",
+    "3": "marginal part1,23missing"
+  },
+  "data": "Same253sealed selection; existing445model-sample predictions byte-faithfully retained,61missing predictions computed. No reshuffle or newcandidate.",
+  "integrity": "Freeze currentcode/inputs/cacheSHA before newinference. Oldtimestamps remainold; oldprefix provenancelinked toparentfreeze andbudgetstop, new suffix tocurrentfreeze. Combined predictionfreeze occursafterallnewrowscomplete andbeforelabels.",
+  "calls": "Originalpartial counterscovercompletedrecords only and are lowerbounds dueinterruptedinflightcalls. Newrecordjob_prefix isdistinct and new model.generate counterstartsfrom0. Never claimcombinedcallsareexact.",
+  "extra_budget_gpu_seconds": 600,
+  "budget_scope": "Sum additional modelworkerprocessgrouplifetimes, includingload/startup/cleanup. CPUscoring andtelemetryexcluded. Cleanupreserve20GPU-s peractiveworker,parallelownedgrouponlycleanup. No automaticretry.",
+  "scoring": "One separateCPUscoreonlyafterboth253complete orderedunique combinedpredictionsfreeze. Originalinclusivebbox xywh->xyxy, samefullcontrol/croprescue andsamegate. No partialscore.",
+  "confirmation_gate": "candidate netbaseline>0; exactonesidedpairedp<=.05; candidate>=baselinefull; >=1croprescuewhilebothownfull/commonfullwrong. Testonly253sealed,neverpooldev.",
+  "pro": "Not run bycompletioncontroller. Ifallgatespass andindependentauditpasses, separateactualProcodefreeze andatmostone1581Pro<=7200wallseconds.",
+  "failure": "Preserveallnewandoldoutputs. Ifbudgetexhausted oranyinfrastructurefailure, do notscorepartialphase orretryautomatically.",
+  "no_labels_for_inference": true,
+  "original_directory_read_only": true
+}

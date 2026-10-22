@@ -65,6 +65,18 @@
     {
       "tag": "mvp-four-gpu-v1-result-20261022",
       "commit": "43fb86c18d7a69042012fdd3a8f29d5d6ebc7905"
+    },
+    {
+      "tag": "mvp-four-gpu-completion1-frozen-20261022",
+      "commit": "58f973c37ae85bfda889ee754c3d04142e754609"
+    },
+    {
+      "tag": "mvp-four-gpu-completion1-dispatched-20261022",
+      "commit": "ead6050a24c6f067122690620427d17fec04d8e7"
+    },
+    {
+      "tag": "mvp-four-gpu-completion1-result-20261022",
+      "commit": "bb56dde425cd45d3fd35df79b2f2f3fc1fe46354"
     }
   ],
   "experiments": [
@@ -74,7 +86,8 @@
       "status": "verified_user_accepted",
       "correct": 1025,
       "total": 1581,
-      "git_tag": "mvp-baseline-v1-20261022"
+      "git_tag": "mvp-baseline-v1-20261022",
+      "folder": "experiments/baseline-v1"
     },
     {
       "id": "centroid-v1",
@@ -83,7 +96,8 @@
       "correct": 1021,
       "total": 1581,
       "delta_correct": -4,
-      "git_tag": "mvp-centroid-v1-20261022"
+      "git_tag": "mvp-centroid-v1-20261022",
+      "folder": "experiments/centroid-v1"
     },
     {
       "id": "context-v1-deployment",
@@ -91,13 +105,16 @@
       "status": "implementation_pending",
       "correct": null,
       "total": null,
-      "git_tag": "mvp-context-v1-deployment-20261022"
+      "git_tag": "mvp-context-v1-deployment-20261022",
+      "folder": "experiments/context-v1-deployment",
+      "superseded_by": "context-v1"
     },
     {
       "id": "context-v1",
       "parent": "baseline-v1",
       "status": "verified_dev_no_gain_stopped",
       "git_tag": "mvp-context-v1-audited-20261022",
+      "folder": "experiments/context-v1",
       "dev": {
         "dev_total": 64,
         "baseline_correct": 59,
@@ -108,39 +125,50 @@
         "holdout": "not_run",
         "pro": "not_run",
         "overall_goal_achieved": false
-      }
+      },
+      "inference_snapshot_tag": "mvp-context-v1-inference-20261022"
     },
     {
       "id": "vote-dedup-v1-deployment",
       "parent": "baseline-v1",
       "status": "aborted_before_inference_access_violation",
       "git_tag": "mvp-vote-dedup-v1-dispatched-20261022",
+      "folder": "experiments/vote-dedup-v1-deployment",
       "correct": null,
-      "total": null
+      "total": null,
+      "method_protocol_tag": "mvp-vote-dedup-v1-deployment-20261022",
+      "superseded_by": "vote-dedup-v1-aborted"
     },
     {
       "id": "vote-dedup-v1-aborted",
       "parent": "vote-dedup-v1-deployment",
       "status": "aborted_protocol_access_violation",
-      "git_tag": "mvp-vote-dedup-v1-aborted-20261022"
+      "git_tag": "mvp-vote-dedup-v1-aborted-20261022",
+      "folder": "experiments/vote-dedup-v1-aborted"
     },
     {
       "id": "vote-dedup-v1-recovery1",
       "parent": "baseline-v1",
       "status": "completed_screen_gate_failed",
-      "git_tag": "mvp-vote-dedup-v1-recovery1-frozen-20261022"
+      "git_tag": "mvp-vote-dedup-v1-recovery1-frozen-20261022",
+      "folder": "experiments/vote-dedup-v1-recovery1",
+      "dispatch_record": "vote-dedup-v1-recovery1-dispatched",
+      "result_record": "vote-dedup-v1-result"
     },
     {
       "id": "vote-dedup-v1-recovery1-dispatched",
       "parent": "vote-dedup-v1-recovery1",
       "status": "completed_screen_gate_failed",
-      "git_tag": "mvp-vote-dedup-v1-recovery1-dispatched-20261022"
+      "git_tag": "mvp-vote-dedup-v1-recovery1-dispatched-20261022",
+      "folder": "experiments/vote-dedup-v1-recovery1-dispatched",
+      "result_record": "vote-dedup-v1-result"
     },
     {
       "id": "vote-dedup-v1-result",
       "parent": "baseline-v1",
       "status": "verified_negative_screen_result",
       "git_tag": "mvp-vote-dedup-v1-result-20261022",
+      "folder": "experiments/vote-dedup-v1-result",
       "screen": {
         "baseline_correct": 123,
         "variant_correct": 121,
@@ -156,42 +184,101 @@
       "id": "parallel-dev-policy-v1",
       "parent": "vote-dedup-v1-result",
       "status": "planning_only_not_an_algorithm_experiment",
-      "git_tag": "mvp-parallel-dev-policy-v1-20261022"
+      "git_tag": "mvp-parallel-dev-policy-v1-20261022",
+      "folder": "experiments/parallel-dev-policy-v1"
     },
     {
       "id": "four-gpu-v1-frozen",
       "parent": "baseline-v1",
       "status": "budget_exhausted",
       "git_tag": "mvp-four-gpu-v1-frozen-20261022",
+      "folder": "experiments/four-gpu-v1-frozen",
       "variants": [
         "baseline",
         "marginal_coverage",
         "half_crop",
         "mean_head"
-      ]
+      ],
+      "dispatch_record": "four-gpu-v1-dispatched",
+      "result_record": "four-gpu-v1-result"
     },
     {
       "id": "four-gpu-v1-dispatched",
       "parent": "four-gpu-v1-frozen",
       "status": "budget_exhausted",
       "git_tag": "mvp-four-gpu-v1-dispatched-20261022",
+      "folder": "experiments/four-gpu-v1-dispatched",
+      "source_snapshot_tag": "mvp-four-gpu-v1-frozen-20261022",
+      "controller_pid": 3236903,
+      "observed_at_utc": "2026-10-22T15:30:30.826632+00:00",
+      "dev_progress": {
+        "baseline": {
+          "completed": 85,
+          "total": 192
+        },
+        "half_crop": {
+          "completed": 121,
+          "total": 192
+        },
+        "marginal_coverage": {
+          "completed": 82,
+          "total": 192
+        },
+        "mean_head": {
+          "completed": 84,
+          "total": 192
+        }
+      },
       "sealed": "not_observed_started",
-      "pro": "not_run_by_this_controller"
+      "pro": "not_run_by_this_controller",
+      "result_audit": "pending",
+      "result_record": "four-gpu-v1-result"
     },
     {
       "id": "four-gpu-verifier-schema-fix",
       "parent": "four-gpu-v1-frozen",
       "status": "audit_tool_fix_not_method_change",
-      "git_tag": "mvp-four-gpu-verifier-schema-fix-20261022"
+      "git_tag": "mvp-four-gpu-verifier-schema-fix-20261022",
+      "folder": "experiments/four-gpu-verifier-schema-fix"
     },
     {
       "id": "four-gpu-v1-result",
       "parent": "baseline-v1",
       "status": "budget_exhausted",
       "git_tag": "mvp-four-gpu-v1-result-20261022",
+      "folder": "experiments/four-gpu-v1-result",
       "selected_variant": "marginal_coverage",
       "dev": "complete_independently_verified",
       "sealed": "incomplete_unscored",
+      "pro": "not_run"
+    },
+    {
+      "id": "four-gpu-completion1-frozen",
+      "parent": "four-gpu-v1-result",
+      "status": "completed_confirmation_gate_failed",
+      "git_tag": "mvp-four-gpu-completion1-frozen-20261022",
+      "folder": "experiments/four-gpu-completion1-frozen",
+      "variant": "marginal_coverage",
+      "extra_budget_gpu_seconds": 600,
+      "missing_evaluations": 61,
+      "result_record": "four-gpu-completion1-result"
+    },
+    {
+      "id": "four-gpu-completion1-dispatched",
+      "parent": "four-gpu-completion1-frozen",
+      "status": "completed_confirmation_gate_failed",
+      "git_tag": "mvp-four-gpu-completion1-dispatched-20261022",
+      "folder": "experiments/four-gpu-completion1-dispatched",
+      "result_record": "four-gpu-completion1-result"
+    },
+    {
+      "id": "four-gpu-completion1-result",
+      "parent": "four-gpu-v1-result",
+      "status": "completed_confirmation_gate_failed",
+      "git_tag": "mvp-four-gpu-completion1-result-20261022",
+      "folder": "experiments/four-gpu-completion1-result",
+      "variant": "marginal_coverage",
+      "sealed": "complete_independently_verified",
       "pro": "not_run"
     }
   ],
@@ -201,5 +288,5 @@
     "total": 1581,
     "accuracy_percent": 64.83238456672991
   },
-  "bundle_sha256": "726cd9951fe85ac53265a399181f64ec305ba5c07d2c0801085d8d4e2c42e414"
+  "bundle_sha256": "b4fd7497af0941105eeb4d7d670fe2211cbddb0b36b72033d76c846d7f90efe4"
 }

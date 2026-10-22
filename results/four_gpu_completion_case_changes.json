@@ -1,0 +1,386 @@
+[
+  {
+    "experiment": "four-gpu-v1-completion1",
+    "method": "marginal_coverage",
+    "dataset": "ScreenSpot-v2",
+    "split": "sealed253",
+    "case_id": "v2-690",
+    "source_index": 690,
+    "instruction": "check the second image",
+    "image_filename": "web_8c185a73-f24a-4548-851f-eae8962b2649.png",
+    "baseline_point": [
+      297,
+      1323
+    ],
+    "variant_point": [
+      100,
+      1335
+    ],
+    "baseline_correct": true,
+    "variant_correct": false,
+    "coordinate_changed": true,
+    "change_category": "regressed",
+    "coordinate_delta": [
+      -197,
+      12
+    ],
+    "euclidean_displacement": 197.36514383244068,
+    "bbox_xyxy": [
+      203,
+      1234,
+      395,
+      1431
+    ],
+    "common_full_point": [
+      291,
+      1317
+    ],
+    "variant_own_full_point": [
+      291,
+      1317
+    ],
+    "common_full_correct": true,
+    "variant_own_full_correct": true,
+    "image_encoded_sha256": "f4a7db30f931ab583ad2232f0162a3903d72102bec5277cbbe9cd4666e3bace0",
+    "baseline_prediction_line_sha256": "044c626f5b2e66782485fb320ff087f7c80dced015af07249d845d2b3b45471b",
+    "variant_prediction_line_sha256": "0504824c99bb67e2423d673d0a670034054e6102b95a71aeba7ad59342a1ec57",
+    "baseline_record_origin": "original_cached_prefix",
+    "variant_record_origin": "original_cached_prefix"
+  },
+  {
+    "experiment": "four-gpu-v1-completion1",
+    "method": "marginal_coverage",
+    "dataset": "ScreenSpot-v2",
+    "split": "sealed253",
+    "case_id": "v2-211",
+    "source_index": 211,
+    "instruction": "check battery usage history",
+    "image_filename": "pc_cc362e8f-6ef3-4273-9dfb-baeab56ad760.png",
+    "baseline_point": [
+      149,
+      565
+    ],
+    "variant_point": [
+      162,
+      564
+    ],
+    "baseline_correct": true,
+    "variant_correct": true,
+    "coordinate_changed": true,
+    "change_category": "changed_both_correct",
+    "coordinate_delta": [
+      13,
+      -1
+    ],
+    "euclidean_displacement": 13.038404810405298,
+    "bbox_xyxy": [
+      2,
+      532,
+      304,
+      603
+    ],
+    "common_full_point": [
+      169,
+      566
+    ],
+    "variant_own_full_point": [
+      169,
+      566
+    ],
+    "common_full_correct": true,
+    "variant_own_full_correct": true,
+    "image_encoded_sha256": "cabb04cd7e39dec0234abd1ed88133e3224733e62008817ecc326b63e663dd41",
+    "baseline_prediction_line_sha256": "8e9b32fa18990a6ce694c475e617a323cc7d1c2cdf7e6ea13e985e36256b2288",
+    "variant_prediction_line_sha256": "3bf602bfed2c371bb8fabad3745a41f54da0bb8f8909ed91412472697534d535",
+    "baseline_record_origin": "original_cached_prefix",
+    "variant_record_origin": "original_cached_prefix"
+  },
+  {
+    "experiment": "four-gpu-v1-completion1",
+    "method": "marginal_coverage",
+    "dataset": "ScreenSpot-v2",
+    "split": "sealed253",
+    "case_id": "v2-406",
+    "source_index": 406,
+    "instruction": "star the chatgpt project",
+    "image_filename": "web_6b9059c2-656d-4a37-b585-9df4ef2f0c7f.png",
+    "baseline_point": [
+      1910,
+      535
+    ],
+    "variant_point": [
+      1910,
+      728
+    ],
+    "baseline_correct": true,
+    "variant_correct": false,
+    "coordinate_changed": true,
+    "change_category": "regressed",
+    "coordinate_delta": [
+      0,
+      193
+    ],
+    "euclidean_displacement": 193.0,
+    "bbox_xyxy": [
+      1871,
+      495,
+      1986,
+      574
+    ],
+    "common_full_point": [
+      1909,
+      532
+    ],
+    "variant_own_full_point": [
+      1909,
+      532
+    ],
+    "common_full_correct": true,
+    "variant_own_full_correct": true,
+    "image_encoded_sha256": "a8b8cb527145ee80d861bb034d0ec55d213fea2300a9c064ec4779eca378bb88",
+    "baseline_prediction_line_sha256": "f85a601323f3474e1013c56cdc79f35ab1d9d27ddddb18ded5a119ccce57b9dc",
+    "variant_prediction_line_sha256": "af04e5c137535ccdf3ff4c0938a702f3e566089fb2b06cef4f8c7709f4bae928",
+    "baseline_record_origin": "original_cached_prefix",
+    "variant_record_origin": "original_cached_prefix"
+  },
+  {
+    "experiment": "four-gpu-v1-completion1",
+    "method": "marginal_coverage",
+    "dataset": "ScreenSpot-v2",
+    "split": "sealed253",
+    "case_id": "v2-306",
+    "source_index": 306,
+    "instruction": "open vscode",
+    "image_filename": "pc_1inyhi.png",
+    "baseline_point": [
+      33,
+      1403
+    ],
+    "variant_point": [
+      33,
+      468
+    ],
+    "baseline_correct": false,
+    "variant_correct": true,
+    "coordinate_changed": true,
+    "change_category": "improved",
+    "coordinate_delta": [
+      0,
+      -935
+    ],
+    "euclidean_displacement": 935.0,
+    "bbox_xyxy": [
+      12,
+      433,
+      79,
+      497
+    ],
+    "common_full_point": [
+      38,
+      468
+    ],
+    "variant_own_full_point": [
+      38,
+      468
+    ],
+    "common_full_correct": true,
+    "variant_own_full_correct": true,
+    "image_encoded_sha256": "b1f8f166f991b8e9fbfdd3ae3faa2f3217db7edaf25879dff4855238c0b65de2",
+    "baseline_prediction_line_sha256": "4d0ea1e4fa8adc889bafa41bd8fee93b249488bd2d5079524329a63acefcadb3",
+    "variant_prediction_line_sha256": "bf36705eb8cb892d22b192f848a99d6acf8b8546cbc87c8fe4141a39a1b165c7",
+    "baseline_record_origin": "original_cached_prefix",
+    "variant_record_origin": "original_cached_prefix"
+  },
+  {
+    "experiment": "four-gpu-v1-completion1",
+    "method": "marginal_coverage",
+    "dataset": "ScreenSpot-v2",
+    "split": "sealed253",
+    "case_id": "v2-151",
+    "source_index": 151,
+    "instruction": "check microphone permissions",
+    "image_filename": "pc_1f6ac92f-9273-4758-a571-d0c831bb1dba.png",
+    "baseline_point": [
+      425,
+      226
+    ],
+    "variant_point": [
+      79,
+      465
+    ],
+    "baseline_correct": false,
+    "variant_correct": true,
+    "coordinate_changed": true,
+    "change_category": "improved",
+    "coordinate_delta": [
+      -346,
+      239
+    ],
+    "euclidean_displacement": 420.5199162941037,
+    "bbox_xyxy": [
+      4,
+      450,
+      313,
+      484
+    ],
+    "common_full_point": [
+      429,
+      224
+    ],
+    "variant_own_full_point": [
+      429,
+      224
+    ],
+    "common_full_correct": false,
+    "variant_own_full_correct": false,
+    "image_encoded_sha256": "5e93915a7e1093eba0be6eae885fcdabba31f8a14bcc9462c8355efa95a03202",
+    "baseline_prediction_line_sha256": "0915241e31c585173b1ea32fb6daa910cb0b3fecb0f489dd1cbe5ec0069c4b39",
+    "variant_prediction_line_sha256": "91825b771c4e2829c609103059642e96fa83771775d0d3c923d2141a1d638591",
+    "baseline_record_origin": "original_cached_prefix",
+    "variant_record_origin": "original_cached_prefix"
+  },
+  {
+    "experiment": "four-gpu-v1-completion1",
+    "method": "marginal_coverage",
+    "dataset": "ScreenSpot-v2",
+    "split": "sealed253",
+    "case_id": "v2-355",
+    "source_index": 355,
+    "instruction": "click the icon to sort by created date",
+    "image_filename": "web_9443f61f-7d14-4e60-8297-29df73b7cbdd.png",
+    "baseline_point": [
+      2328,
+      351
+    ],
+    "variant_point": [
+      2335,
+      351
+    ],
+    "baseline_correct": false,
+    "variant_correct": false,
+    "coordinate_changed": true,
+    "change_category": "changed_both_wrong",
+    "coordinate_delta": [
+      7,
+      0
+    ],
+    "euclidean_displacement": 7.0,
+    "bbox_xyxy": [
+      2430,
+      317,
+      2497,
+      385
+    ],
+    "common_full_point": [
+      2314,
+      349
+    ],
+    "variant_own_full_point": [
+      2314,
+      349
+    ],
+    "common_full_correct": false,
+    "variant_own_full_correct": false,
+    "image_encoded_sha256": "8de3b066dbc8482890cb33515b4695d3cd558f391678b82e8f7e8be0454aadaa",
+    "baseline_prediction_line_sha256": "1c5ae9044df620f77b1df5bc5e5b677d103119082f3e3dc9b1c681632ca6ddd0",
+    "variant_prediction_line_sha256": "b882221cc73013dcacdde4ebb0873c5f496515349b1b7e3a901a9e65f1bfe0ff",
+    "baseline_record_origin": "original_cached_prefix",
+    "variant_record_origin": "original_cached_prefix"
+  },
+  {
+    "experiment": "four-gpu-v1-completion1",
+    "method": "marginal_coverage",
+    "dataset": "ScreenSpot-v2",
+    "split": "sealed253",
+    "case_id": "v2-250",
+    "source_index": 250,
+    "instruction": "view the 2023 app store awards",
+    "image_filename": "pc_a2300b43-a1e0-4da9-aed4-3543b507d9a3.png",
+    "baseline_point": [
+      861,
+      617
+    ],
+    "variant_point": [
+      860,
+      597
+    ],
+    "baseline_correct": true,
+    "variant_correct": true,
+    "coordinate_changed": true,
+    "change_category": "changed_both_correct",
+    "coordinate_delta": [
+      -1,
+      -20
+    ],
+    "euclidean_displacement": 20.024984394500787,
+    "bbox_xyxy": [
+      518,
+      231,
+      1203,
+      872
+    ],
+    "common_full_point": [
+      858,
+      627
+    ],
+    "variant_own_full_point": [
+      858,
+      627
+    ],
+    "common_full_correct": true,
+    "variant_own_full_correct": true,
+    "image_encoded_sha256": "4526f978acf9a96e694561d57211d0ece85af5d9506c5e5ce44037f345b68977",
+    "baseline_prediction_line_sha256": "9379cbe58939b42ab4a2547e3d8acca0042e4b2d93253bcc7459f04d08ff6282",
+    "variant_prediction_line_sha256": "07215620db50b7c79a0cbbb3fddceb6489b28aa2c9ddce79c53d517acb25e43a",
+    "baseline_record_origin": "original_cached_prefix",
+    "variant_record_origin": "original_cached_prefix"
+  },
+  {
+    "experiment": "four-gpu-v1-completion1",
+    "method": "marginal_coverage",
+    "dataset": "ScreenSpot-v2",
+    "split": "sealed253",
+    "case_id": "v2-740",
+    "source_index": 740,
+    "instruction": "check whatsapp business",
+    "image_filename": "web_hmoge1.png",
+    "baseline_point": [
+      1489,
+      164
+    ],
+    "variant_point": [
+      1492,
+      190
+    ],
+    "baseline_correct": true,
+    "variant_correct": true,
+    "coordinate_changed": true,
+    "change_category": "changed_both_correct",
+    "coordinate_delta": [
+      3,
+      26
+    ],
+    "euclidean_displacement": 26.1725046566048,
+    "bbox_xyxy": [
+      1369,
+      82,
+      1619,
+      312
+    ],
+    "common_full_point": [
+      1488,
+      164
+    ],
+    "variant_own_full_point": [
+      1488,
+      164
+    ],
+    "common_full_correct": true,
+    "variant_own_full_correct": true,
+    "image_encoded_sha256": "04510e8ddb59947059c8af2f0069033bb2587d83a694689a16dca614f0f0bf14",
+    "baseline_prediction_line_sha256": "797642fde37c239a110a28edd5701e673d101bfb51e113470526d23023ee6f4b",
+    "variant_prediction_line_sha256": "9ae1e112fc178c024c31aa4de83d72aedcc5534f6e74957492988b214f90bfc9",
+    "baseline_record_origin": "original_cached_prefix",
+    "variant_record_origin": "original_cached_prefix"
+  }
+]

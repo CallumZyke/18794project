@@ -1,0 +1,197 @@
+{
+  "schema": "completion_protocol_review/v1",
+  "reviewed_at_utc": "2026-10-22T16:26:19.546671+00:00",
+  "passed": true,
+  "scope": "Local source review and synthetic testing before final launch freeze. No SSH, GPU, model inference, or annotation access by reviewer.",
+  "issues": [],
+  "fixed_issue": {
+    "description": "Final source/integrity verification failure could retain needs_pro_review status after scoring. Root now resets generic exceptions to needs_review.",
+    "regression": "test_final_integrity_failure_cannot_keep_success_status",
+    "status": "fixed_and_passed"
+  },
+  "fixture_correction": "Two initial failures were confirmed FileNotFoundError for synthetic sealed_batch_metrics.json. Stub scorer now creates the same output artifact as the real scorer; production scoring logic was not suppressed.",
+  "checks": [
+    {
+      "name": "all_ten_parent_input_hashes_match",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "baseline_sealed_part0_cached_ids_exact_frozen_prefix",
+      "passed": true,
+      "details": {
+        "cached": 111,
+        "new_suffix": 15
+      }
+    },
+    {
+      "name": "baseline_sealed_part1_cached_ids_exact_frozen_prefix",
+      "passed": true,
+      "details": {
+        "cached": 116,
+        "new_suffix": 11
+      }
+    },
+    {
+      "name": "marginal_coverage_sealed_part0_cached_ids_exact_frozen_prefix",
+      "passed": true,
+      "details": {
+        "cached": 114,
+        "new_suffix": 12
+      }
+    },
+    {
+      "name": "marginal_coverage_sealed_part1_cached_ids_exact_frozen_prefix",
+      "passed": true,
+      "details": {
+        "cached": 104,
+        "new_suffix": 23
+      }
+    },
+    {
+      "name": "exact_registered_jobs",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "authorized_600_and61",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "23_completion_synthetic_tests",
+      "passed": true,
+      "details": {
+        "command": "python3 -B -m unittest discover -s . -p 'test_completion*.py' -v",
+        "count": 23,
+        "failures": 0,
+        "errors": 0
+      }
+    },
+    {
+      "name": "14_original_core_synthetic_tests",
+      "passed": true,
+      "details": {
+        "command": "python3 -B -m unittest discover -s . -p test_controller.py -v",
+        "count": 14,
+        "failures": 0,
+        "errors": 0,
+        "source_directory": "../four-gpu-v1"
+      }
+    },
+    {
+      "name": "runtime.py_byte_identical_to_parent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "process_control.py_byte_identical_to_parent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "telemetry.py_byte_identical_to_parent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "variants.py_byte_identical_to_parent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "score.py_byte_identical_to_parent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "controller_core.py_byte_identical_to_parent",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "reviewed_source_sha256": {
+    "controller.py": "777d417562d2b4a7b57875a9823073ba408d7e4166f54489cd0a4c63edb31a2b",
+    "controller_core.py": "4d1f4ecb7260ea74ce7404e4a2edf2f3bacea81eeb18428f6ee13663eda0c294",
+    "infer.py": "1ffe4f2ed604fc3dbf5cdcac72cca43d36a690c32c18ece6d83fd1313c25204c",
+    "merge.py": "fb63073a1be6c8954dcce8193ba848f6b118d74bac56d68551f6b77c75073d55",
+    "score_completion.py": "f201c4d80f5397037097a470be53acc05b3c3ba300c43917ec0f4dc150b28b3e",
+    "runtime.py": "b0952a369095bd70521175b52ff85b72a3f61d2498748d889da5fe2bc1d0809a",
+    "process_control.py": "226c3173c4ab7ca1097e66b2b3d7317cb84065767b058ed78e76940f4bd0d669",
+    "telemetry.py": "5ec966a298ec90e58f9780b16393aac69517843f2617fa93b99b18e8ea15837e",
+    "variants.py": "8917ae264dc6f51f5d7e7ef8e96918ecc80bfbceee0ea540f1f9d9daf8546754",
+    "score.py": "eb1c64d4b441124e1a1df0a91a3f3f71971e9c358ccc9aa13ab680e7f1ca7db9",
+    "test_completion_runtime.py": "4396cbde6dd503bd6683437436615425b07c4725ca7a16f7d141929549aba03c",
+    "test_completion.py": "ef90bea749d786c7ca21577957b02dcea0d18e1fd9902a0c01478aba9fc2c0eb",
+    "completion_contract.json": "660cd3df5bd29f5a4dd9c1d4db768c9984f27fa6e741ace06a7af3686658aa92",
+    "authorization.json": "4db93ce190bd05d6e14c361bb1037274c2d74934ed17a7c3c1a3d859c122e138",
+    "protocol.json": "f7fcae2f774643670b9ebd2895e241f7bb63a0e758b9bdc9e046afeb2f2ab37a",
+    "selection.json": "f412e2cc29eaba0a3c429e2327d0d9eb6be9b676c43a62c974d1e887eb8c949a",
+    "source_contract.json": "867ebcdfd2b7e95c8080639c20ded2252935395d1dbe185eb6ba243586642896",
+    "data_source_contract.json": "900c8e1b213ade39ef7d51a1fd5ea45285d11a63c12f5cfbc3cff9d9563cee20"
+  },
+  "resources": {
+    "extra_budget_gpu_seconds": 600,
+    "count_scope": "Only new four worker process group lifetimes including startup and cleanup",
+    "parent_gpu_seconds_preserved": 3523.3262711139396,
+    "cleanup_reserve_gpu_seconds": 80,
+    "budget_loop_poll_seconds": 0.25,
+    "new_evaluations": 61,
+    "cached_evaluations": 445,
+    "jobs": [
+      {
+        "phase": "sealed",
+        "variant": "baseline",
+        "gpu": 0,
+        "part": 0,
+        "parts": 2
+      },
+      {
+        "phase": "sealed",
+        "variant": "baseline",
+        "gpu": 1,
+        "part": 1,
+        "parts": 2
+      },
+      {
+        "phase": "sealed",
+        "variant": "marginal_coverage",
+        "gpu": 2,
+        "part": 0,
+        "parts": 2
+      },
+      {
+        "phase": "sealed",
+        "variant": "marginal_coverage",
+        "gpu": 3,
+        "part": 1,
+        "parts": 2
+      }
+    ],
+    "missing_per_shard": {
+      "baseline_sealed_part0": 15,
+      "baseline_sealed_part1": 11,
+      "marginal_coverage_sealed_part0": 12,
+      "marginal_coverage_sealed_part1": 23
+    },
+    "automatic_retries": 0
+  },
+  "protocol_findings": [
+    "The frozen winner remains marginal_coverage. There is no new candidate selection or method change.",
+    "Worker plan uses only each frozen shard suffix. Synthetic worker asserts cached rows are never sent to the model, cached bytes stay unchanged, and new counters and timestamps are separate.",
+    "Merge preserves parent prediction bytes and original timestamps. Cached records are checked against parent freeze and terminal time; suffix records against completion freeze.",
+    "Both variants must have all 253 ordered unique predictions and frozen combined outputs before the separate CPU scoring process may read labels.",
+    "The existing paired gate is unchanged: positive net gain, one-sided exact p<=0.05, candidate at least common full control, and positive crop rescue.",
+    "Owned process groups only are cleaned; original run_jobs is reused byte-for-byte and tested for budget, failed launch, descendant, no retry, and concurrent cleanup behavior.",
+    "Budget stop or inference/merge failure does not score partial data. A post-score integrity failure now marks needs_review.",
+    "Successful confirmation only reaches needs_pro_review; this controller cannot launch Pro."
+  ],
+  "limitations": [
+    "This is pre-execution review, not evidence of completion or improvement. Final preregistration and remote launch-bound hash still need verification.",
+    "Synthetic tests replace CUDA, model loading, subprocess launch, clocks and process-group signals. They cannot prove target-machine timing, GPU determinism, or completion within 600 GPU-seconds.",
+    "The budget is an operational cap protected by cleanup reserve, not a real-time operating-system guarantee; actual phase ledger and empty owned groups must be independently checked after execution.",
+    "Original interrupted generate-call counters are lower bounds. Newly frozen suffix counters are exact; their combined sum must not be described as exact.",
+    "Lock file handles produce nonblocking ResourceWarning in in-process synthetic tests; single-execution CLI and exclusive persistent claims still prevent automatic duplicate dispatch.",
+    "No real held-out label or ScreenSpot-Pro per-sample data was read, and no new accuracy was computed in this review."
+  ]
+}

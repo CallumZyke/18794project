@@ -28,7 +28,7 @@ MVP + Qwen3-VL-8B-Instruct 的 ScreenSpot-Pro 基线复现、改进实验及逐 
 
 原始 baseline 与各改动保留完整样本分母，结果经独立覆盖、唯一性、预测冻结和标注重算检查。仓库中的方法源码为实际执行版本，部分运行脚本保留原实验容器的 `/tmp/mvp-repro-20261021` 路径；完整重跑还需要未打包的原运行证据和冻结清单；具体边界见复现说明。核心上游推理入口为 `third_party/MVP/mvp_sspro_qwen3vl.py`。
 
-开发集用于形成和筛选假设，独立确认集仅验证选定的单一候选；ScreenSpot-Pro 不用于反复选择方法或参数。四卡实验的 dev192 已完整核验；独立确认阶段因预注册计算预算停止，未评分、未启动 Pro。方法与预注册协议见 [four-gpu-v1](experiments/four-gpu-v1/README.md)。
+开发集用于形成和筛选假设，独立确认集仅验证选定的单一候选；ScreenSpot-Pro 不用于反复选择方法或参数。四卡实验的 dev192 已完整核验；独立确认阶段最初因预算停止，后经用户批准补齐。完整253条确认结果为241→241，未通过门槛，未启动 Pro。方法与预注册协议见 [four-gpu-v1](experiments/four-gpu-v1/README.md)。
 
 ## 使用与结果核验
 
@@ -47,8 +47,8 @@ MVP + Qwen3-VL-8B-Instruct 的 ScreenSpot-Pro 基线复现、改进实验及逐 
 | half_crop | 182/192 → 175/192 | -3.6458 | 1 / 8 | 184 | 768 |
 | mean_head | 182/192 → 182/192 | +0.0000 | 1 / 1 | 54 | 731 |
 
-唯一入选方案：`marginal_coverage`。sealed253 未完整完成，不报告部分准确率或确认成功。 **这些都是 ScreenSpot-v2 结果；没有新的 ScreenSpot-Pro 报分。** [方法、分区结果和全部变化 cases](docs/FOUR_GPU_EXPERIMENT.md)。
+唯一入选方案：`marginal_coverage`。sealed253 已在单独授权的补齐阶段完整核验，baseline 与候选均241/253，2改善、2退步，未通过确认门槛。 **这些都是 ScreenSpot-v2 结果；没有新的 ScreenSpot-Pro 报分。** [方法、分区结果和全部变化 cases](docs/FOUR_GPU_EXPERIMENT.md)。
 
 本轮耗时约 15.4 分钟，累计 3523.33 GPU 秒；四卡 dev 的整卡 SM 利用率采样均值约 45%–50%，四卡均参与但未持续满载。遥测包含其他用户进程，详见 [资源与审计摘要](results/four_gpu_resource_summary.json)。
 
-独立确认还缺 baseline 26 条、候选 35 条，共 61 次样本推理；保持原方法补齐的额外 600 GPU 秒方案正在等待预算确认，没有自行补跑。
+补齐阶段仅新增61次样本推理，复用445条原预测，额外使用227.10 GPU秒（上限600），墙钟74.30秒。独立数值复核与271项执行检查均通过。原3523.33 GPU秒预算停止记录保留；该方向已停止，Pro最好仍为64.8324%。详见 [确认集完整结果、8个坐标变化案例及代码追踪](docs/FOUR_GPU_COMPLETION.md)。

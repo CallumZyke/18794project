@@ -1,0 +1,66 @@
+{
+  "winner": "marginal_coverage",
+  "parent_preregistration_sha256": "fa93ddfc7224c80ebdc4e261e6a2d1d1733dbd4e91429affca582b5e8778e703",
+  "parent_selection_decision_sha256": "2923e6c7378c8aca1715a25d5f92dc8fe3c08ef85c897b06347926b791387b3d",
+  "parent_backup_archive_sha256": "1a80fea4c801eb41204389210dbd39628a02a22a5e99fadc45b317c2d542c37f",
+  "parent_backup_manifest_sha256": "a129aac1dee824105463c811525ffe4fbebe9bf61ae9386e886a0b3709f5284a",
+  "input_sha256": {
+    "inputs/backup_manifest.json": "a129aac1dee824105463c811525ffe4fbebe9bf61ae9386e886a0b3709f5284a",
+    "inputs/baseline_sealed_part0_predictions.jsonl": "b749342fc498a672d30ba601597740b662bb9b03e900b0c04cf9c7405ef1efa1",
+    "inputs/baseline_sealed_part1_predictions.jsonl": "85a9eb83194bf07c51e93ddfa8dafcf4115281ca8148a3ba4285948147f4e44c",
+    "inputs/dev_batch_metrics.json": "37cd2a1925ca59db3d8a79388b4030b28be939213039650f962e5b65b5a5c187",
+    "inputs/marginal_coverage_sealed_part0_predictions.jsonl": "1357e8d05cc417b7a7f5c88371bf9bc9919080b445b4c531dfb5787b4ce61ff5",
+    "inputs/marginal_coverage_sealed_part1_predictions.jsonl": "8f4f16b9e6bdd8d7289aeff1daeb20c6a8f3397db139139944192f61684219a8",
+    "inputs/preregistration.json": "fa93ddfc7224c80ebdc4e261e6a2d1d1733dbd4e91429affca582b5e8778e703",
+    "inputs/selection.json": "f412e2cc29eaba0a3c429e2327d0d9eb6be9b676c43a62c974d1e887eb8c949a",
+    "inputs/selection_decision.json": "2923e6c7378c8aca1715a25d5f92dc8fe3c08ef85c897b06347926b791387b3d",
+    "inputs/worker_result.json": "21d92d528d88db542e421fbfa4a29d4560f33cdd84a1f02142d4e49a8f6a1a3e"
+  },
+  "prefix_counts": {
+    "baseline_sealed_part0": 111,
+    "baseline_sealed_part1": 116,
+    "marginal_coverage_sealed_part0": 114,
+    "marginal_coverage_sealed_part1": 104
+  },
+  "expected_missing_counts": {
+    "baseline_sealed_part0": 15,
+    "baseline_sealed_part1": 11,
+    "marginal_coverage_sealed_part0": 12,
+    "marginal_coverage_sealed_part1": 23
+  },
+  "parent_budget_gpu_seconds": 3600,
+  "parent_actual_gpu_seconds": 3523.3262711139396,
+  "extra_budget_gpu_seconds": 600,
+  "expected_total_per_variant": 253,
+  "new_model_sample_evaluations": 61,
+  "jobs": [
+    {
+      "phase": "sealed",
+      "variant": "baseline",
+      "gpu": 0,
+      "part": 0,
+      "parts": 2
+    },
+    {
+      "phase": "sealed",
+      "variant": "baseline",
+      "gpu": 1,
+      "part": 1,
+      "parts": 2
+    },
+    {
+      "phase": "sealed",
+      "variant": "marginal_coverage",
+      "gpu": 2,
+      "part": 0,
+      "parts": 2
+    },
+    {
+      "phase": "sealed",
+      "variant": "marginal_coverage",
+      "gpu": 3,
+      "part": 1,
+      "parts": 2
+    }
+  ]
+}

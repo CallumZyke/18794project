@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "experiment": "four-gpu-v1-completion1",
+  "method": "marginal_coverage",
+  "dataset": "ScreenSpot-v2",
+  "split": "sealed253",
+  "total": 253,
+  "model": "Qwen3-VL-8B-Instruct",
+  "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dataset_revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+  "model_weights_changed": false,
+  "method_changed_from_parent": false,
+  "selection_rule_changed": false,
+  "confirmation_gate_changed": false,
+  "original_outcome": "budget_exhausted",
+  "completion_outcome": "completed_confirmation_gate_failed",
+  "confirmation_gate_passed": false,
+  "cached_record_count": 445,
+  "new_record_count": 61,
+  "baseline_total": 253,
+  "candidate_total": 253,
+  "metrics": {
+    "baseline_hits": 241,
+    "variant_hits": 241,
+    "full_hits": 240,
+    "variant_full_hits": 240,
+    "gains": 2,
+    "losses": 2,
+    "gains_vs_full": 5,
+    "losses_vs_full": 4,
+    "full_point_adoption_count": 8,
+    "changed_from_baseline_to_full_count": 0,
+    "own_full_point_adoption_count": 8,
+    "full_point_difference_count": 0,
+    "crop_recoveries_when_full_wrong": 5,
+    "own_crop_recoveries_when_own_full_wrong": 5,
+    "common_full_error_recoveries": 5,
+    "candidate_oracle_hits": 247,
+    "baseline_candidate_oracle_hits": 246,
+    "candidate_oracle_gains": 1,
+    "candidate_oracle_losses": 0,
+    "total": 253,
+    "baseline_accuracy": 0.9525691699604744,
+    "variant_accuracy": 0.9525691699604744,
+    "full_accuracy": 0.9486166007905138,
+    "candidate_oracle_accuracy": 0.9762845849802372,
+    "net_gain": 0,
+    "net_gain_vs_full": 1,
+    "candidate_oracle_net_gain": 1,
+    "exact_one_sided_p": 0.6875,
+    "exact_one_sided_p_vs_full": 0.5,
+    "full_coverage": true,
+    "infrastructure_exceptions": 0,
+    "errors": [],
+    "legacy_model_generate_calls_lower_bound": 808,
+    "new_model_generate_calls_exact": 129,
+    "model_generate_calls_lower_bound": 937,
+    "model_generate_calls_is_exact": false,
+    "model_generate_calls": 937,
+    "generate_calls": 937,
+    "generate_calls_by_job": {
+      "marginal_coverage_sealed_part0": 423,
+      "marginal_coverage_sealed_part1": 385
+    },
+    "new_generate_calls_by_job": {
+      "marginal_coverage_sealed_part0_completion1": 46,
+      "marginal_coverage_sealed_part1_completion1": 83
+    }
+  },
+  "coordinate_changed": 8,
+  "coordinates_unchanged": 245,
+  "change_categories": {
+    "improved": 2,
+    "regressed": 2,
+    "changed_both_correct": 3,
+    "changed_both_wrong": 1
+  },
+  "unchanged_both_correct": 236,
+  "unchanged_both_wrong": 9,
+  "resources": {
+    "parent_budget_gpu_seconds": 3600,
+    "parent_recorded_gpu_seconds": 3523.3262711139396,
+    "extra_authorized_budget_gpu_seconds": 600,
+    "completion_recorded_gpu_seconds": 227.09641877468675,
+    "call_counts": {
+      "baseline": {
+        "legacy_model_generate_calls_lower_bound": 839,
+        "new_model_generate_calls_exact": 98,
+        "model_generate_calls_lower_bound": 937,
+        "model_generate_calls_is_exact": false
+      },
+      "marginal_coverage": {
+        "legacy_model_generate_calls_lower_bound": 808,
+        "new_model_generate_calls_exact": 129,
+        "model_generate_calls_lower_bound": 937,
+        "model_generate_calls_is_exact": false
+      }
+    }
+  },
+  "provenance": {
+    "parent_preregistration_sha256": "fa93ddfc7224c80ebdc4e261e6a2d1d1733dbd4e91429affca582b5e8778e703",
+    "preregistration_sha256": "a54c64dd32057f845266abcd67c4d80cca1f245a6e1345501091ec62d9c1bfe3",
+    "completion_contract_sha256": "660cd3df5bd29f5a4dd9c1d4db768c9984f27fa6e741ace06a7af3686658aa92",
+    "variants_py_sha256": "8917ae264dc6f51f5d7e7ef8e96918ecc80bfbceee0ea540f1f9d9daf8546754",
+    "score_py_sha256": "eb1c64d4b441124e1a1df0a91a3f3f71971e9c358ccc9aa13ab680e7f1ca7db9",
+    "implementation_sha256": {
+      "authorization.json": "4db93ce190bd05d6e14c361bb1037274c2d74934ed17a7c3c1a3d859c122e138",
+      "completion_contract.json": "660cd3df5bd29f5a4dd9c1d4db768c9984f27fa6e741ace06a7af3686658aa92",
+      "controller.py": "777d417562d2b4a7b57875a9823073ba408d7e4166f54489cd0a4c63edb31a2b",
+      "controller_core.py": "4d1f4ecb7260ea74ce7404e4a2edf2f3bacea81eeb18428f6ee13663eda0c294",
+      "data_source_contract.json": "900c8e1b213ade39ef7d51a1fd5ea45285d11a63c12f5cfbc3cff9d9563cee20",
+      "infer.py": "1ffe4f2ed604fc3dbf5cdcac72cca43d36a690c32c18ece6d83fd1313c25204c",
+      "inputs/backup_manifest.json": "a129aac1dee824105463c811525ffe4fbebe9bf61ae9386e886a0b3709f5284a",
+      "inputs/baseline_sealed_part0_predictions.jsonl": "b749342fc498a672d30ba601597740b662bb9b03e900b0c04cf9c7405ef1efa1",
+      "inputs/baseline_sealed_part1_predictions.jsonl": "85a9eb83194bf07c51e93ddfa8dafcf4115281ca8148a3ba4285948147f4e44c",
+      "inputs/dev_batch_metrics.json": "37cd2a1925ca59db3d8a79388b4030b28be939213039650f962e5b65b5a5c187",
+      "inputs/marginal_coverage_sealed_part0_predictions.jsonl": "1357e8d05cc417b7a7f5c88371bf9bc9919080b445b4c531dfb5787b4ce61ff5",
+      "inputs/marginal_coverage_sealed_part1_predictions.jsonl": "8f4f16b9e6bdd8d7289aeff1daeb20c6a8f3397db139139944192f61684219a8",
+      "inputs/preregistration.json": "fa93ddfc7224c80ebdc4e261e6a2d1d1733dbd4e91429affca582b5e8778e703",
+      "inputs/selection.json": "f412e2cc29eaba0a3c429e2327d0d9eb6be9b676c43a62c974d1e887eb8c949a",
+      "inputs/selection_decision.json": "2923e6c7378c8aca1715a25d5f92dc8fe3c08ef85c897b06347926b791387b3d",
+      "inputs/worker_result.json": "21d92d528d88db542e421fbfa4a29d4560f33cdd84a1f02142d4e49a8f6a1a3e",
+      "merge.py": "fb63073a1be6c8954dcce8193ba848f6b118d74bac56d68551f6b77c75073d55",
+      "process_control.py": "226c3173c4ab7ca1097e66b2b3d7317cb84065767b058ed78e76940f4bd0d669",
+      "protocol.json": "f7fcae2f774643670b9ebd2895e241f7bb63a0e758b9bdc9e046afeb2f2ab37a",
+      "protocol_review.json": "25edec919580816c351ea07490789e4459008fa500f2385d2ceaa5d0ca875106",
+      "runtime.py": "b0952a369095bd70521175b52ff85b72a3f61d2498748d889da5fe2bc1d0809a",
+      "score.py": "eb1c64d4b441124e1a1df0a91a3f3f71971e9c358ccc9aa13ab680e7f1ca7db9",
+      "score_completion.py": "f201c4d80f5397037097a470be53acc05b3c3ba300c43917ec0f4dc150b28b3e",
+      "selection.json": "f412e2cc29eaba0a3c429e2327d0d9eb6be9b676c43a62c974d1e887eb8c949a",
+      "source_contract.json": "867ebcdfd2b7e95c8080639c20ded2252935395d1dbe185eb6ba243586642896",
+      "synthetic_validation.json": "d955decb15db737b16cb735c326db95601f57445d70b87866d444a32cc48cf15",
+      "telemetry.py": "5ec966a298ec90e58f9780b16393aac69517843f2617fa93b99b18e8ea15837e",
+      "test_completion.py": "ef90bea749d786c7ca21577957b02dcea0d18e1fd9902a0c01478aba9fc2c0eb",
+      "test_completion_runtime.py": "4396cbde6dd503bd6683437436615425b07c4725ca7a16f7d141929549aba03c",
+      "variants.py": "8917ae264dc6f51f5d7e7ef8e96918ecc80bfbceee0ea540f1f9d9daf8546754"
+    },
+    "independent_result_audit_sha256": "a6e23e2a0fd04c9e54876595ad8047137658974776ef9517aa8d2005e71ad69e",
+    "independent_result_verifier_sha256": "2e7f643b75c4cccac5daee845dddb9658bcedd7cf98b57c03342d00af90f3be0",
+    "independent_execution_audit_sha256": "b995b376123cd27b1223865e48c7e17b6e7191c3808a23d702297e363146e621",
+    "independent_execution_verifier_sha256": "4f2e12777c5c6dec679680f90cf63a49ae433de3688c334191f8a423ce158dc3"
+  },
+  "independent_execution_audit": {
+    "passed": true,
+    "check_count": 271,
+    "scope": "Execution and provenance only; no GT or numerical accuracy verification",
+    "limitations": [
+      "Recorded hashes, timestamps, and source/call counters are consistency evidence, not a trusted historical filesystem or GPU-kernel trace.",
+      "The 600 GPU-second cap is operational, protected by a cleanup reserve, not a real-time scheduling guarantee. Actual recorded lifetimes and terminal process evidence are checked.",
+      "Telemetry is device-wide and can include unrelated processes; it is not attribution of exclusive worker utilization.",
+      "Original interrupted call counters are lower bounds; new suffix counters are exact only when successfully frozen.",
+      "No annotation or labels_and_scores artifact is opened or hashed. A separate verifier must establish accuracy and paired statistics.",
+      "The remote process inventory is an independent point-in-time observation after termination, not continuous monitoring."
+    ]
+  },
+  "execution_audited_resources": {
+    "extra_gpu_seconds": 227.09641877468675,
+    "extra_budget_gpu_seconds": 600,
+    "completion_wall_seconds": 74.30462980270386,
+    "unchanged_parent_gpu_seconds": 3523.3262711139396,
+    "combined_recorded_gpu_seconds": 3750.4226898886263,
+    "new_completed_rows": 61,
+    "cached_rows": 445,
+    "jobs": {
+      "baseline_sealed_part0": {
+        "cached": 111,
+        "completed_new": 15,
+        "expected_new": 15,
+        "frozen": true,
+        "legacy_generate_calls_lower_bound": 412,
+        "new_recorded_generate_calls": 57,
+        "new_generate_calls_exact": true
+      },
+      "baseline_sealed_part1": {
+        "cached": 116,
+        "completed_new": 11,
+        "expected_new": 11,
+        "frozen": true,
+        "legacy_generate_calls_lower_bound": 427,
+        "new_recorded_generate_calls": 41,
+        "new_generate_calls_exact": true
+      },
+      "marginal_coverage_sealed_part0": {
+        "cached": 114,
+        "completed_new": 12,
+        "expected_new": 12,
+        "frozen": true,
+        "legacy_generate_calls_lower_bound": 423,
+        "new_recorded_generate_calls": 46,
+        "new_generate_calls_exact": true
+      },
+      "marginal_coverage_sealed_part1": {
+        "cached": 104,
+        "completed_new": 23,
+        "expected_new": 23,
+        "frozen": true,
+        "legacy_generate_calls_lower_bound": 385,
+        "new_recorded_generate_calls": 83,
+        "new_generate_calls_exact": true
+      }
+    },
+    "device_telemetry": {
+      "sample_records": 24,
+      "failed_sample_records": 0,
+      "by_worker_interval": {
+        "baseline_sealed_part0": {
+          "samples": 19,
+          "sm_utilization_sample_mean_percent": 43.473684210526315,
+          "device_memory_used_peak_MiB": 19667.0,
+          "device_power_sample_mean_W": 298.7294736842105
+        },
+        "baseline_sealed_part1": {
+          "samples": 15,
+          "sm_utilization_sample_mean_percent": 25.333333333333332,
+          "device_memory_used_peak_MiB": 19865.0,
+          "device_power_sample_mean_W": 260.63866666666667
+        },
+        "marginal_coverage_sealed_part0": {
+          "samples": 17,
+          "sm_utilization_sample_mean_percent": 40.705882352941174,
+          "device_memory_used_peak_MiB": 19865.0,
+          "device_power_sample_mean_W": 259.94529411764705
+        },
+        "marginal_coverage_sealed_part1": {
+          "samples": 24,
+          "sm_utilization_sample_mean_percent": 30.75,
+          "device_memory_used_peak_MiB": 19667.0,
+          "device_power_sample_mean_W": 293.41541666666666
+        }
+      }
+    }
+  },
+  "independent_audit_limits": [
+    "No Pro annotations are accessed. Original shared V2 annotation JSON is parsed only after complete provenance checks; bbox access is limited to selected 253 IDs.",
+    "Recorded source/model observations and timestamps are evidence, not continuous runtime or OS-access attestation.",
+    "Original interrupted generate counters are lower bounds. Newly completed suffix freeze counters are exact.",
+    "A single scoring claim and immutable outputs document the intended one-shot score; they cannot globally prove absence of unrecorded actions.",
+    "Process ownership, independent terminal process snapshot and budget time integration have a separate execution audit."
+  ],
+  "export_scope": "Retrospective mechanical reporting only; no model execution, new method selection, or Pro data access.",
+  "not_evaluated": [
+    "ScreenSpot-Pro for this method"
+  ],
+  "best_verified_pro": {
+    "correct": 1025,
+    "total": 1581,
+    "accuracy_percent": 64.83238456672991
+  }
+}
