@@ -1,0 +1,332 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers, compress}{natbib}
+\usepackage[final]{style}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+
+\title{Where Should a Small GUI Agent Spend Its Test-Time Compute?\\
+Midterm Report: Reproducing and Dissecting Multi-View GUI Grounding}
+
+\author{%
+  Ke (Callum) Zhao \\
+  Electrical and Computer Engineering \\
+  \texttt{callumz@andrew.cmu.edu} \\
+  \And
+  Xuecheng Liu \\
+  Electrical and Computer Engineering \\
+  \texttt{xuechen2@andrew.cmu.edu} \\
+  \AND
+  Shiyuan (Andrew) Wang \\
+  Electrical and Computer Engineering \\
+  \texttt{awang6@andrew.cmu.edu} \\
+  \And
+  Junbo Huang \\
+  Electrical and Computer Engineering \\
+  \texttt{junboh@andrew.cmu.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Computer-use agents built on vision-language models (VLMs) act by repeatedly
+looking at a screenshot and choosing where to click. The step that maps a
+natural-language instruction to pixel coordinates, \emph{GUI grounding}, is a
+dominant source of failure for small models: on realistic desktop tasks,
+open models in the 3--8B range still complete only a small fraction of
+tasks~\cite{xie2024osworld}. Our proposal asked whether visual feedback can make
+such small agents more reliable without retraining the underlying VLM.
+
+Since the proposal we narrowed the problem. End-to-end task success on OSWorld
+requires a full virtual machine per task and, for a 4--8B agent, is too sparse to
+resolve differences between methods with the few dozen tasks we can afford. We
+therefore moved to a \emph{step-level} measurement: single-step grounding accuracy on
+ScreenSpot-Pro~\cite{li2025screenspotpro}, a benchmark of 1581 high-resolution
+screenshots from 23 professional applications, where targets are often smaller
+than 0.05\% of the screen. ScreenSpot-Pro was already listed as a data source in our
+proposal.
+
+The current strongest training-free method in this setting is
+MVP~\cite{zhang2026mvp}, which crops several attention-selected regions, predicts a
+click in each view, and returns the centroid of the densest cluster of predictions.
+MVP is accurate but multiplies inference cost. This motivates our refined question:
+\emph{when is the extra compute actually needed, and once candidates are generated,
+how should the agent choose among them?}
+
+\paragraph{Baselines.} As required for the midterm, we present two baselines with
+Qwen3-VL-8B-Instruct~\cite{qwen3vl}: (B1) single-view grounding on the full screenshot,
+and (B2) MVP with $K{=}2$ crops, the configuration released by its authors.
+
+\paragraph{Contributions so far.}
+(1) We reproduce MVP on all 1581 ScreenSpot-Pro samples in two independent
+environments and obtain the same total of 1025 correct (64.83\%).
+(2) We show that the two runs disagree on at least 48 individual samples, which sets a
+practical noise floor for judging small improvements.
+(3) We decompose where MVP's extra compute helps and where it hurts, and report three
+training-free modifications to MVP, none of which beat the baseline.
+(4) Based on these findings, we propose a lightweight learned verifier for the second
+half of the project.
+
+\section{Related Work}
+
+\paragraph{Computer-use benchmarks.} OSWorld~\cite{xie2024osworld} evaluates agents
+in real operating systems with execution-based checkers and identifies grounding as a
+major failure source. ScreenSpot~\cite{cheng2024seeclick} introduced single-step GUI
+grounding; ScreenSpot-Pro~\cite{li2025screenspotpro} raises the difficulty with
+professional software and very small targets.
+
+\paragraph{Test-time scaling for grounding.} MVP~\cite{zhang2026mvp} observes that
+grounding predictions are unstable under small crops and aggregates multiple views by
+spatial clustering, improving Qwen3-VL-8B from 55.0\% to 65.3\% on ScreenSpot-Pro.
+This is related to self-consistency~\cite{wang2023selfconsistency}, which samples
+multiple outputs and takes a majority vote. Both spend a \emph{fixed} amount of extra
+compute on every input.
+
+\paragraph{Verification.} GUI-Actor~\cite{wu2025guiactor} trains a verifier that
+selects among candidate regions before an action is executed; the verifier is itself a
+VLM. Our proposal instead targets post-action verification, and in this report we
+consider whether a much smaller visual model can decide both \emph{when} to spend
+extra views and \emph{which} candidate to trust.
+
+\section{Methods}
+
+\paragraph{Task and metric.} Given a screenshot $I$ and instruction $q$, a model outputs
+a point $p$; the prediction is correct if $p$ lies inside the annotated bounding box
+(boundary inclusive). Cost is measured as the number of \texttt{generate} calls per
+sample.
+
+\paragraph{B1: single view.} Qwen3-VL-8B-Instruct receives the full screenshot (resized
+by the model's processor up to $4096\times2160$ pixels) and the instruction, and returns
+a coordinate normalized to $[0,1000]$, which we map back to pixels. Cost: 1 call.
+
+\paragraph{B2: MVP.} MVP adds (i) one generation pass that captures the query--key
+attention of layer 24 at the first ``,'' token to locate instruction-relevant regions,
+(ii) $K{=}2$ crops of $1288\times728$ pixels around high-attention regions, each upsampled
+$2\times$ and predicted separately, and (iii) grouping of the $K{+}1$ points (two points
+are grouped if both coordinates differ by at most 14 px), returning the highest-coverage
+point of the largest group. Cost: $1 + 1 + K = 4$ calls. We use the authors' code
+unchanged (commit \texttt{988ff3c}).
+
+\paragraph{Reproduction setup.} Run A used two H100 GPUs with FlashAttention-2. Run B
+used a single Colab A100 with PyTorch SDPA attention, invoking the same script once per
+application. Both runs use transformers 4.57.1, the same model revision, and the same
+dataset revision. Run B took 3.56 GPU-hours (about 8.1 s per sample).
+
+\paragraph{Training-free modifications (completed).} All three reuse the B2 pipeline and
+change only how candidates are aggregated or generated:
+\emph{centroid-v1} replaces the selected point with the mean of its group;
+\emph{context-v1} adds one wider ($1.5\times$) view and uses it only to arbitrate among
+existing candidates; \emph{vote-dedup-v1} counts heavily overlapping crops
+($\mathrm{IoU}\ge0.5$) as a single vote. To avoid tuning on the test set, context-v1 and
+vote-dedup-v1 were screened on held-out ScreenSpot-v2 splits under pre-registered gates
+and were only to be run on ScreenSpot-Pro if they passed.
+
+\section{Results}
+
+\begin{table}[t]
+  \caption{ScreenSpot-Pro accuracy (\%) of Qwen3-VL-8B-Instruct by category.
+  Oracle counts a sample as correct if any of the $K{+}1$ candidates is correct.
+  Paper numbers are from the MVP repository.}
+  \label{tab:main}
+  \centering
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Category & $n$ & B1 single & B2 MVP & Oracle & Paper (B1 / B2) \\
+    \midrule
+    CAD        & 261 & 47.9 & 62.5 & 68.2 & 49.0 / 61.3 \\
+    Creative   & 341 & 48.1 & 57.8 & 64.5 & 49.1 / 60.2 \\
+    Dev        & 299 & 53.2 & 62.9 & 67.2 & 52.8 / 61.5 \\
+    OS         & 196 & 51.0 & 65.3 & 71.9 & 50.5 / 62.8 \\
+    Office     & 230 & 74.3 & 81.7 & 86.5 & 75.2 / 82.6 \\
+    Scientific & 254 & 57.1 & 63.4 & 68.9 & 56.7 / 67.3 \\
+    \midrule
+    Overall    & 1581 & 54.65 & 64.83 & 70.46 & 55.0 / 65.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Baselines.} Table~\ref{tab:main} reports both baselines from Run B. B1 reaches
+864/1581 (54.65\%) and B2 reaches 1025/1581 (64.83\%), within 0.5 points of the published
+55.0\% and 65.3\%. Run A also obtained exactly 1025/1581.
+
+\paragraph{Same total, different samples.} Agreement in the total hides per-sample
+disagreement. Run A's per-sample points are available for 1255 samples: 609 of them
+receive a different final point in Run B (median displacement 3 px, 90th percentile
+22 px), and 32 change correctness (24 correct only in Run A, 8 only in Run B). Count
+totals on the remaining 326 samples imply at least 16 further changes, so at least 48
+samples (3\%) flip, with the two directions cancelling exactly. Differences of a few
+samples between two methods are therefore within cross-environment variation.
+
+\paragraph{Where the extra compute goes.} Table~\ref{tab:breakdown} splits the gain of
+MVP over the single view.
+(i) The gain is concentrated on tiny targets ($+13.6$ points on targets smaller than
+0.05\% of the screen) and icons ($+13.7$), while on large targets MVP is \emph{worse}
+than the single view (89.1\% vs.\ 85.5\%, $n{=}55$).
+(ii) MVP turns 204 wrong single-view predictions into correct ones but also breaks 43
+correct ones. In 21 of these 43 cases neither crop contains the target at all
+(Figure~\ref{fig:failure}): both crops look at the wrong region, agree with each other,
+and outvote the correct full-image prediction.
+(iii) In 89 samples (5.6\%) at least one candidate is correct but the clustering selects a
+wrong one; in 43 of them the discarded correct candidate is the full-image prediction.
+This gap between B2 and the oracle (64.8\% vs.\ 70.5\%) is a selection problem, not a
+generation problem.
+
+\begin{table}[t]
+  \caption{Accuracy (\%) by UI type and target size (bounding-box area as a fraction of
+  the screenshot).}
+  \label{tab:breakdown}
+  \centering
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Subset & $n$ & B1 single & B2 MVP & Oracle \\
+    \midrule
+    Text targets & 977 & 73.2 & 81.2 & 85.5 \\
+    Icon targets & 604 & 24.7 & 38.4 & 46.2 \\
+    \midrule
+    Tiny ($<0.05\%$)        & 929 & 38.1 & 51.7 & 58.0 \\
+    Small ($0.05$--$0.2\%$) & 597 & 77.2 & 83.4 & 87.6 \\
+    Large ($>0.2\%$)        &  55 & 89.1 & 85.5 & 94.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\linewidth]{figures/failure_crop_miss.png}\hfill
+  \includegraphics[width=0.48\linewidth]{figures/accuracy_vs_calls.pdf}
+  \caption{Left: a sample where MVP breaks a correct prediction (``open setting of app
+  inspection in Android Studio''). Red box: target (an $18\times21$ px icon); blue ring:
+  single-view prediction (correct); orange boxes: the two attention-selected crops,
+  neither containing the target; green dot: MVP output. Right: accuracy versus generate calls per sample on
+  ScreenSpot-Pro, including an agreement-based gate computed post hoc from the logged
+  candidates (Section~\ref{sec:ablation}).}
+  \label{fig:failure}
+\end{figure}
+
+\paragraph{Training-free modifications.} None of the three modifications improved over
+B2. Centroid-v1 changed 1255 final points on ScreenSpot-Pro but only 8 correctness
+outcomes (2 improved, 6 regressed; 1021 vs.\ 1025). Context-v1 left accuracy unchanged on
+its 64-sample development split (59 vs.\ 59) at the cost of one extra call per sample.
+Vote-dedup-v1 scored 121 vs.\ 123 on a 128-sample screening split and failed its gate.
+Per our protocol, neither of the latter two was run on ScreenSpot-Pro. Given the noise
+floor above, all three changes are within cross-environment variation.
+
+\section{Ablation: Can Agreement Decide When to Stop?}
+\label{sec:ablation}
+
+A natural way to save compute is to stop early when the model already agrees with
+itself: accept the full-image point if the first crop's prediction lies within $\tau$
+pixels of it, and otherwise run the second crop and use MVP's output. We evaluate this
+rule post hoc on the logged Run B candidates; it is an analysis of MVP's behaviour, not
+a tuned method, and we do not use it to select any configuration.
+At $\tau{=}14$ (MVP's own grouping threshold) the gate keeps 64.2\% accuracy while
+reducing the average cost from 4.0 to 3.52 calls (12\% saving); at $\tau{=}50$ it drops to
+60.5\% at 3.31 calls. The gate cannot go below 3 calls, because obtaining even one crop
+already requires the attention pass. As Figure~\ref{fig:failure} (right) shows, the
+entire region between one and three calls per sample is unreachable with MVP's own
+signals.
+
+\section{Discussion and Next Steps}
+
+\paragraph{What we found.} MVP reproduces reliably in aggregate, but (1) its gains come
+almost entirely from small targets and icons, (2) a fixed number of views is wasted on
+easy samples and occasionally harmful on large targets, (3) 5.6\% of samples are lost at
+the selection step even though a correct candidate exists, and (4) agreement among
+views is a weak signal for deciding when to stop. Rule-based changes to aggregation
+did not move accuracy beyond run-to-run variation.
+
+\paragraph{Proposed method: a lightweight candidate verifier.} These observations point
+to a single missing component: a cheap model that looks at a candidate point and judges
+whether it hits the described target. We plan to train such a verifier and use it in
+two places: (a) \emph{selection}, scoring the $K{+}1$ candidates and choosing the most
+likely one, which targets the 5.6\% oracle gap; and (b) \emph{early stopping}, accepting
+the single-view point when the verifier is confident, which targets the unexplored
+1--3 call region of Figure~\ref{fig:failure}. The verifier takes a crop centered on
+the candidate together with the instruction, encodes them with a frozen image--text
+encoder such as CLIP~\cite{radford2021clip} or DINOv2~\cite{oquab2024dinov2}, and adds a
+small classifier head trained with binary cross-entropy. Training labels come at no
+extra cost from the logged candidates: each of the 1581 samples yields three
+candidates labeled correct or incorrect by the bounding box. We will first report a
+zero-shot image--text similarity baseline, then the trained head. To avoid fitting the
+test set, the verifier will be trained on ScreenSpot-v2 or on a disjoint subset of
+applications and evaluated on held-out applications, reporting accuracy against the
+average number of calls.
+
+\paragraph{Toward the final report.} The same verifier can be applied after an action is
+executed, which reconnects with the post-action verification of our proposal. For the
+final report we plan to (1) train and evaluate the candidate verifier for selection and
+early stopping, (2) compare it with always-MVP and the agreement gate at matched
+compute, (3) test whether it transfers to unseen applications, and (4) if time permits,
+evaluate it as a post-action check in an interactive environment such as
+MiniWoB++.
+
+\paragraph{Limitations.} All results use one model and $K{=}2$. Our cross-environment
+comparison covers two runs and is not a variance estimate. The agreement-gate analysis
+was computed on the test set and is reported only as a diagnostic.
+
+\small
+\begin{thebibliography}{9}
+
+\bibitem{xie2024osworld}
+T.~Xie, D.~Zhang, J.~Chen, et al.
+\newblock OSWorld: Benchmarking multimodal agents for open-ended tasks in real computer
+  environments.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+
+\bibitem{li2025screenspotpro}
+K.~Li, Z.~Meng, H.~Lin, Z.~Luo, Y.~Tian, J.~Ma, Z.~Huang, and T.-S.~Chua.
+\newblock ScreenSpot-Pro: GUI grounding for professional high-resolution computer use.
+\newblock \emph{arXiv preprint arXiv:2504.07981}, 2025.
+
+\bibitem{zhang2026mvp}
+Y.~Zhang, Z.~Pan, Z.~Zeng, S.~Shen, C.~Meng, and L.~Zhu.
+\newblock MVP: Multiple view prediction improves GUI grounding.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern Recognition}, 2026.
+
+\bibitem{qwen3vl}
+Qwen Team.
+\newblock Qwen3-VL-8B-Instruct.
+\newblock \url{https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct}, 2025.
+
+\bibitem{cheng2024seeclick}
+K.~Cheng, Q.~Sun, Y.~Chu, F.~Xu, Y.~Li, J.~Zhang, and Z.~Wu.
+\newblock SeeClick: Harnessing GUI grounding for advanced visual GUI agents.
+\newblock In \emph{Annual Meeting of the Association for Computational Linguistics}, 2024.
+
+\bibitem{wang2023selfconsistency}
+X.~Wang, J.~Wei, D.~Schuurmans, Q.~Le, E.~Chi, S.~Narang, A.~Chowdhery, and D.~Zhou.
+\newblock Self-consistency improves chain of thought reasoning in language models.
+\newblock In \emph{International Conference on Learning Representations}, 2023.
+
+\bibitem{wu2025guiactor}
+Q.~Wu, K.~Cheng, R.~Yang, et al.
+\newblock GUI-Actor: Coordinate-free visual grounding for GUI agents.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
+
+\bibitem{radford2021clip}
+A.~Radford, J.~W.~Kim, C.~Hallacy, et al.
+\newblock Learning transferable visual models from natural language supervision.
+\newblock In \emph{International Conference on Machine Learning}, 2021.
+
+\bibitem{oquab2024dinov2}
+M.~Oquab, T.~Darcet, T.~Moutakanni, et al.
+\newblock DINOv2: Learning robust visual features without supervision.
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+
+\end{thebibliography}
+
+\end{document}
