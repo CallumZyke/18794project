@@ -1,0 +1,154 @@
+{
+  "purpose": "Descriptive analysis of completed Colab predictions; not used to select methods",
+  "total": 1581,
+  "recomputed_vs_logged_correctness_mismatches": 0,
+  "overall": {
+    "count": 1581,
+    "single": 864,
+    "mvp": 1025,
+    "oracle": 1114,
+    "single_pct": 54.65,
+    "mvp_pct": 64.83,
+    "oracle_pct": 70.46
+  },
+  "by_group": {
+    "CAD": {
+      "count": 261,
+      "single": 125,
+      "mvp": 163,
+      "oracle": 178,
+      "single_pct": 47.89,
+      "mvp_pct": 62.45,
+      "oracle_pct": 68.2
+    },
+    "Creative": {
+      "count": 341,
+      "single": 164,
+      "mvp": 197,
+      "oracle": 220,
+      "single_pct": 48.09,
+      "mvp_pct": 57.77,
+      "oracle_pct": 64.52
+    },
+    "Dev": {
+      "count": 299,
+      "single": 159,
+      "mvp": 188,
+      "oracle": 201,
+      "single_pct": 53.18,
+      "mvp_pct": 62.88,
+      "oracle_pct": 67.22
+    },
+    "OS": {
+      "count": 196,
+      "single": 100,
+      "mvp": 128,
+      "oracle": 141,
+      "single_pct": 51.02,
+      "mvp_pct": 65.31,
+      "oracle_pct": 71.94
+    },
+    "Office": {
+      "count": 230,
+      "single": 171,
+      "mvp": 188,
+      "oracle": 199,
+      "single_pct": 74.35,
+      "mvp_pct": 81.74,
+      "oracle_pct": 86.52
+    },
+    "Scientific": {
+      "count": 254,
+      "single": 145,
+      "mvp": 161,
+      "oracle": 175,
+      "single_pct": 57.09,
+      "mvp_pct": 63.39,
+      "oracle_pct": 68.9
+    }
+  },
+  "by_ui_type": {
+    "icon": {
+      "count": 604,
+      "single": 149,
+      "mvp": 232,
+      "oracle": 279,
+      "single_pct": 24.67,
+      "mvp_pct": 38.41,
+      "oracle_pct": 46.19
+    },
+    "text": {
+      "count": 977,
+      "single": 715,
+      "mvp": 793,
+      "oracle": 835,
+      "single_pct": 73.18,
+      "mvp_pct": 81.17,
+      "oracle_pct": 85.47
+    }
+  },
+  "by_target_size": {
+    "large (>0.2%)": {
+      "count": 55,
+      "single": 49,
+      "mvp": 47,
+      "oracle": 52,
+      "single_pct": 89.09,
+      "mvp_pct": 85.45,
+      "oracle_pct": 94.55
+    },
+    "small (0.05-0.2%)": {
+      "count": 597,
+      "single": 461,
+      "mvp": 498,
+      "oracle": 523,
+      "single_pct": 77.22,
+      "mvp_pct": 83.42,
+      "oracle_pct": 87.6
+    },
+    "tiny (<0.05%)": {
+      "count": 929,
+      "single": 354,
+      "mvp": 480,
+      "oracle": 539,
+      "single_pct": 38.11,
+      "mvp_pct": 51.67,
+      "oracle_pct": 58.02
+    }
+  },
+  "single_vs_mvp_flips": {
+    "single_wrong_mvp_right": 204,
+    "single_right_mvp_wrong": 43,
+    "candidate_right_but_mvp_wrong": 89
+  },
+  "paper_qwen3vl8b_single_mvp_pct": {
+    "Dev": [
+      52.8,
+      61.5
+    ],
+    "Creative": [
+      49.1,
+      60.2
+    ],
+    "CAD": [
+      49.0,
+      61.3
+    ],
+    "Scientific": [
+      56.7,
+      67.3
+    ],
+    "Office": [
+      75.2,
+      82.6
+    ],
+    "OS": [
+      50.5,
+      62.8
+    ],
+    "Overall": [
+      55.0,
+      65.3
+    ]
+  }
+}

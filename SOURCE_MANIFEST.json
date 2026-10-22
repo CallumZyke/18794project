@@ -84,7 +84,15 @@
     "third_party/MVP/repro_tools/test_journal.py": "43cf2475a6ac8f7f8e4475a7120ce2678ad8e93f49f65662bb52023fb4af0f51",
     "third_party/MVP/repro_tools/run_baseline.py": "3ea8b9973cec4134bccc98794ee059e3ba64fa872961cab236d57e8d5a4a3d22",
     "third_party/MVP/repro_tools/pipeline.py": "7b38fbe48dc77ce1fedeb17bc541af3382a22539c0f294cc1b51324fa8b45b2b",
-    "third_party/MVP/repro_tools/validate_run.py": "3b536cb0f07f38a2e4fcb105093e7ea3f4dceac9cfa7e975cb1309fe93c53e9a"
+    "third_party/MVP/repro_tools/validate_run.py": "3b536cb0f07f38a2e4fcb105093e7ea3f4dceac9cfa7e975cb1309fe93c53e9a",
+    "experiments/colab-sdpa-repro/analyze.py": "b5ad4eb766e36f60c09613b3522e6d8ff5500323aaa284dc67eff0df24c3674e",
+    "experiments/colab-sdpa-repro/compare_with_baseline.py": "3c7cea560170828db3e6bf0bf977f5273aa5e4a84c39dca1e891806e913a54a2",
+    "experiments/colab-sdpa-repro/export_predictions.py": "f1eb968ffa3e2ab93cf50d3363699f1a67b87ad28c901ac7bb919ccca2e5e11b",
+    "experiments/colab-sdpa-repro/scripts/cli_download.py": "1e71abcd3fbddd455b7e390d60cdff4860afc0e7123c1bf896bde1bd0b80a22c",
+    "experiments/colab-sdpa-repro/scripts/cli_fetch_images.py": "29fc8707c0ab7c74a6f2320b78c9916659826b5691927f64db1945b0888ec9fc",
+    "experiments/colab-sdpa-repro/scripts/cli_run.py": "26cc39a83c1aa86160a31c9dc9e62f8e9bbe38ce17afec26d4e2b75ca7d10bc3",
+    "experiments/colab-sdpa-repro/scripts/cli_setup.py": "7796fd97f9a70a901e65451095f2b7e1d79b82ecb378e01b30144c51a2ddba13",
+    "experiments/colab-sdpa-repro/scripts/monitor_run.sh": "7c69bac556b496dd885c77be0415b65ff7526f8cbb4bb30634f375f63a300149"
   },
   "baseline_wrappers": {
     "path": "third_party/MVP/repro_tools",

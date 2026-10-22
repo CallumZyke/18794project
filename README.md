@@ -13,6 +13,8 @@ MVP + Qwen3-VL-8B-Instruct 的 ScreenSpot-Pro 基线复现、改进实验及逐 
 | context-v1 | ScreenSpot-v2 独立开发 64 条 | 59 | 59 | 0 / 0 | 开发门槛未通过，未跑 holdout / Pro |
 | vote-dedup-v1 | ScreenSpot-v2 独立筛选 128 条 | 123 | 121 | 2 / 4 | 筛选门槛未通过，未跑 253 条确认 / Pro |
 
+另有一次第二环境独立复现（Colab A100、`sdpa`、单卡）：MVP 同为 1025/1581，单视角 864/1581（54.65%），oracle 1114/1581（70.46%）；与已接受 baseline 逐条比较，至少 48 条对错不同、正反抵消。见 [colab-sdpa-repro](experiments/colab-sdpa-repro/README.md)。
+
 不同数据集的分数不可横向混作 ScreenSpot-Pro 报分。详见 [实验说明及变化 case](docs/COMPLETED_EXPERIMENTS.md) 和 [机器可读结果](results/summary.json)。逐 case 文件同时区分正确性变化与仅坐标变化。
 
 ## 代码与来源

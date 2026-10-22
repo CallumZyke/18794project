@@ -1,0 +1,666 @@
+{
+  "purpose": "Cross-environment agreement of MVP final predictions; not used to select methods",
+  "colab_total_correct": 1025,
+  "repo_total_correct": 1025,
+  "per_case_compared": 1255,
+  "identical_final_point": 646,
+  "different_final_point": 609,
+  "displacement_px_when_different": {
+    "median": 3.0,
+    "p90": 22.0,
+    "max": 2532.1
+  },
+  "correctness": {
+    "both_correct": 910,
+    "both_wrong": 313,
+    "repo_only_correct": 24,
+    "colab_only_correct": 8
+  },
+  "remaining_cases_count_only": {
+    "count": 326,
+    "repo_correct": 91,
+    "colab_correct": 107
+  },
+  "flipped_cases": [
+    {
+      "case_id": "android_studio_macos_55",
+      "instruction": "Increase the volume of the Android virtual machine in android studio",
+      "repo_point": [
+        2282,
+        743
+      ],
+      "colab_point": [
+        2263,
+        741
+      ],
+      "repo_correct": false,
+      "colab_correct": true,
+      "bbox_xyxy": [
+        2251,
+        732,
+        2270,
+        755
+      ]
+    },
+    {
+      "case_id": "android_studio_macos_60",
+      "instruction": "zoom in the android virtual machine in android studio",
+      "repo_point": [
+        2144,
+        1467
+      ],
+      "colab_point": [
+        1814,
+        880
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        2135,
+        1451,
+        2160,
+        1477
+      ]
+    },
+    {
+      "case_id": "blender_windows_8",
+      "instruction": "Enter Sculpt mode to use Inflate brush to enlarge some specific areas.",
+      "repo_point": [
+        20,
+        331
+      ],
+      "colab_point": [
+        92,
+        59
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        9,
+        320,
+        47,
+        352
+      ]
+    },
+    {
+      "case_id": "blender_windows_25",
+      "instruction": "Grab brush to adjust the geometry of any part of the object",
+      "repo_point": [
+        25,
+        648
+      ],
+      "colab_point": [
+        25,
+        616
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        7,
+        632,
+        42,
+        669
+      ]
+    },
+    {
+      "case_id": "davinci_macos_14",
+      "instruction": "zoom",
+      "repo_point": [
+        2224,
+        116
+      ],
+      "colab_point": [
+        2395,
+        1162
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        2202,
+        109,
+        2264,
+        130
+      ]
+    },
+    {
+      "case_id": "excel_macos_1",
+      "instruction": "select the cell with a wrong value among the TRUE's and FALSE's",
+      "repo_point": [
+        2129,
+        1092
+      ],
+      "colab_point": [
+        2063,
+        361
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        2123,
+        1053,
+        2211,
+        1104
+      ]
+    },
+    {
+      "case_id": "fruitloops_windows_43",
+      "instruction": "adjust attack time",
+      "repo_point": [
+        1021,
+        735
+      ],
+      "colab_point": [
+        1316,
+        738
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        1011,
+        722,
+        1045,
+        756
+      ]
+    },
+    {
+      "case_id": "inventor_windows_31",
+      "instruction": "minimize the child window",
+      "repo_point": [
+        2074,
+        1026
+      ],
+      "colab_point": [
+        1868,
+        149
+      ],
+      "repo_correct": false,
+      "colab_correct": true,
+      "bbox_xyxy": [
+        1866,
+        145,
+        1879,
+        163
+      ]
+    },
+    {
+      "case_id": "inventor_windows_68",
+      "instruction": "Front view",
+      "repo_point": [
+        1849,
+        227
+      ],
+      "colab_point": [
+        1178,
+        107
+      ],
+      "repo_correct": false,
+      "colab_correct": true,
+      "bbox_xyxy": [
+        1147,
+        97,
+        1211,
+        122
+      ]
+    },
+    {
+      "case_id": "linux_common_linux_0",
+      "instruction": "collapse pkgs folder",
+      "repo_point": [
+        564,
+        411
+      ],
+      "colab_point": [
+        552,
+        412
+      ],
+      "repo_correct": false,
+      "colab_correct": true,
+      "bbox_xyxy": [
+        545,
+        402,
+        563,
+        425
+      ]
+    },
+    {
+      "case_id": "linux_common_linux_26",
+      "instruction": "check download progress",
+      "repo_point": [
+        1682,
+        94
+      ],
+      "colab_point": [
+        1504,
+        142
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        1675,
+        81,
+        1702,
+        110
+      ]
+    },
+    {
+      "case_id": "matlab_macos_4",
+      "instruction": "add a folder",
+      "repo_point": [
+        1031,
+        389
+      ],
+      "colab_point": [
+        1163,
+        722
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        962,
+        383,
+        1107,
+        403
+      ]
+    },
+    {
+      "case_id": "matlab_macos_40",
+      "instruction": "delect data tips",
+      "repo_point": [
+        1429,
+        759
+      ],
+      "colab_point": [
+        1426,
+        735
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        1309,
+        749,
+        1554,
+        768
+      ]
+    },
+    {
+      "case_id": "matlab_macos_66",
+      "instruction": "insert an optimization solver",
+      "repo_point": [
+        139,
+        711
+      ],
+      "colab_point": [
+        772,
+        802
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        102,
+        680,
+        180,
+        747
+      ]
+    },
+    {
+      "case_id": "matlab_macos_75",
+      "instruction": "new figure in the dialog",
+      "repo_point": [
+        749,
+        625
+      ],
+      "colab_point": [
+        932,
+        623
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        739,
+        613,
+        762,
+        638
+      ]
+    },
+    {
+      "case_id": "matlab_macos_80",
+      "instruction": "set var y1 in workspcae",
+      "repo_point": [
+        1454,
+        814
+      ],
+      "colab_point": [
+        1970,
+        257
+      ],
+      "repo_correct": false,
+      "colab_correct": true,
+      "bbox_xyxy": [
+        1950,
+        247,
+        1986,
+        268
+      ]
+    },
+    {
+      "case_id": "photoshop_windows_13",
+      "instruction": "select dodge tool",
+      "repo_point": [
+        15,
+        459
+      ],
+      "colab_point": [
+        15,
+        193
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        3,
+        453,
+        35,
+        479
+      ]
+    },
+    {
+      "case_id": "photoshop_windows_44",
+      "instruction": "select hand tool",
+      "repo_point": [
+        18,
+        593
+      ],
+      "colab_point": [
+        172,
+        786
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        3,
+        582,
+        35,
+        608
+      ]
+    },
+    {
+      "case_id": "photoshop_windows_45",
+      "instruction": "How can I view supported filters in Photoshop?",
+      "repo_point": [
+        270,
+        10
+      ],
+      "colab_point": [
+        23,
+        14
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        257,
+        1,
+        295,
+        20
+      ]
+    },
+    {
+      "case_id": "powerpoint_windows_41",
+      "instruction": "Highlight text",
+      "repo_point": [
+        876,
+        277
+      ],
+      "colab_point": [
+        923,
+        281
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        862,
+        269,
+        894,
+        294
+      ]
+    },
+    {
+      "case_id": "powerpoint_windows_45",
+      "instruction": "Change the font color to red",
+      "repo_point": [
+        703,
+        272
+      ],
+      "colab_point": [
+        44,
+        1072
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        688,
+        261,
+        712,
+        286
+      ]
+    },
+    {
+      "case_id": "powerpoint_windows_68",
+      "instruction": "Add comment to the slide",
+      "repo_point": [
+        909,
+        85
+      ],
+      "colab_point": [
+        2661,
+        216
+      ],
+      "repo_correct": false,
+      "colab_correct": true,
+      "bbox_xyxy": [
+        2636,
+        205,
+        2696,
+        231
+      ]
+    },
+    {
+      "case_id": "powerpoint_windows_78",
+      "instruction": "Change picture style",
+      "repo_point": [
+        1164,
+        622
+      ],
+      "colab_point": [
+        1114,
+        419
+      ],
+      "repo_correct": false,
+      "colab_correct": true,
+      "bbox_xyxy": [
+        1094,
+        398,
+        1136,
+        456
+      ]
+    },
+    {
+      "case_id": "premiere_windows_5",
+      "instruction": "select video zoom level",
+      "repo_point": [
+        2119,
+        728
+      ],
+      "colab_point": [
+        1335,
+        729
+      ],
+      "repo_correct": false,
+      "colab_correct": true,
+      "bbox_xyxy": [
+        1300,
+        723,
+        1374,
+        739
+      ]
+    },
+    {
+      "case_id": "pycharm_macos_13",
+      "instruction": "view TODO item of current file in pycharm ",
+      "repo_point": [
+        587,
+        1371
+      ],
+      "colab_point": [
+        588,
+        1605
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        508,
+        1346,
+        694,
+        1404
+      ]
+    },
+    {
+      "case_id": "pycharm_macos_16",
+      "instruction": "hide problems",
+      "repo_point": [
+        2470,
+        1561
+      ],
+      "colab_point": [
+        1994,
+        2207
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        2457,
+        1550,
+        2494,
+        1580
+      ]
+    },
+    {
+      "case_id": "unreal_engine_windows_9",
+      "instruction": "Add a new Variable, Graph, Function, Macro, or Event Dispatcher",
+      "repo_point": [
+        1130,
+        782
+      ],
+      "colab_point": [
+        1226,
+        966
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        1105,
+        772,
+        1167,
+        796
+      ]
+    },
+    {
+      "case_id": "vivado_windows_26",
+      "instruction": "select other project device in vivado",
+      "repo_point": [
+        1233,
+        580
+      ],
+      "colab_point": [
+        923,
+        580
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        1225,
+        567,
+        1252,
+        593
+      ]
+    },
+    {
+      "case_id": "vivado_windows_61",
+      "instruction": "change implementation strategy in vsettings ivado",
+      "repo_point": [
+        828,
+        648
+      ],
+      "colab_point": [
+        803,
+        532
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        729,
+        636,
+        965,
+        665
+      ]
+    },
+    {
+      "case_id": "vscode_macos_2",
+      "instruction": "Set VSCode theme.",
+      "repo_point": [
+        104,
+        1570
+      ],
+      "colab_point": [
+        2635,
+        1645
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        70,
+        1565,
+        331,
+        1587
+      ]
+    },
+    {
+      "case_id": "windows_common_windows_10",
+      "instruction": "change preset theme to the first option",
+      "repo_point": [
+        1284,
+        1028
+      ],
+      "colab_point": [
+        1282,
+        1237
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        1223,
+        979,
+        1348,
+        1078
+      ]
+    },
+    {
+      "case_id": "word_macos_34",
+      "instruction": "insert the circle shape in word",
+      "repo_point": [
+        899,
+        262
+      ],
+      "colab_point": [
+        788,
+        503
+      ],
+      "repo_correct": true,
+      "colab_correct": false,
+      "bbox_xyxy": [
+        897,
+        243,
+        934,
+        281
+      ]
+    }
+  ]
+}
