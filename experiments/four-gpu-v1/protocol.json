@@ -1,0 +1,57 @@
+{
+  "campaign": "four-gpu-v1",
+  "stage": "development and single-candidate independent confirmation; Pro requires subsequent actual implementation freeze and audit",
+  "parent_baseline": "1025/1581 current MVP code",
+  "user_authorization": "Use all available GPUs and test several modifications concurrently.",
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "variants": {
+    "baseline": "Unchanged original inference and aggregation.",
+    "marginal_coverage": "Preserve first crop. Second proposal maximizes newly covered top-attention positions, then original total coverage and stable order; if no positive marginal coverage retain original second. Keep original coverage in final aggregation.",
+    "half_crop": "Set proposal dimensions644x364 instead of1288x728; retain original2xresize. Tests narrower context/fewer distractors, not a higher target magnification.",
+    "mean_head": "Change only across-head attention reduction from max to mean; all other inference, crop dimensions and final aggregation remain original. This mechanism was already known from paper description, but selection is not based on its historical Pro scores."
+  },
+  "inference_settings": {
+    "model": "Qwen3-VL-8B-Instruct",
+    "layer": 24,
+    "target_token": ",",
+    "max_crop_inferences": 2,
+    "consistency_threshold_px": 14,
+    "dtype": "bfloat16",
+    "attention": "flash_attention_2",
+    "min_pixels": 3136,
+    "max_pixels": 8847360,
+    "unchanged_original_prompt": true,
+    "training": false
+  },
+  "data": {
+    "dev": "192 previously exposed unique clusters:old64 followed bynew128. Development selection only.",
+    "sealed": "253 prior unscored clusters; one chosen method only, independent p-value on these253 alone.",
+    "split_rule": "No new sample selection or re-splitting after outcomes. Canonical input selection is hash frozen.",
+    "input_boundary": "Selection/inference contain no GT. Score process first reads annotation files only after all compared phase predictions are frozen; full annotation files may be parsed but only current split IDs extracted and scored."
+  },
+  "dev_selection": {
+    "eligibility": "Net improvement versus common baseline>0, candidate>=common baseline full-only, and bothold64/new128 net gains>=0.",
+    "ordering": "Highest correct count, fewest paired losses, fewest real model.generate calls including attention capture, then fixed order marginal_coverage,half_crop,mean_head.",
+    "candidates_confirmed": "At most one. Do not switch to second place after confirmation failure."
+  },
+  "confirmation_gate": "Chosen candidate net gain>0 and one-sided exact paired p<=.05 on253 alone; >=common full-only and at least one correct crop where both own and common full prediction are wrong. Full-only comparison is descriptive, not significant superiority.",
+  "budgets": {
+    "development_plus_confirmation_total_gpu_seconds": 3600,
+    "accounting": "Sum wall lifetime of all model-worker process groups, including load/startup and cleanup; CPU scoring/telemetry excluded.",
+    "parallelism": "Dev4methods x1GPU; conditional confirmation baseline+winner x2shards each,4GPUs.",
+    "cleanup_reserve_gpu_seconds_per_active_job": 20,
+    "insufficient_budget": "Stop and preserve incomplete/unevaluated phase; no partial-score claim or Pro.",
+    "estimated_total_gpu_seconds": 3473.64,
+    "estimate_limit": "Linear estimate from prior349.3s/128; not a runtime guarantee.",
+    "conditional_pro_wall_limit_seconds": 7200
+  },
+  "no_early_score_or_adaptation": true,
+  "process_ownership": "Touch only own registered child process groups; preserve existing user gpu_load_worker and other user processes.",
+  "reproducibility": "Every source/input/config hash frozen before launch; isolated variant/shard files with exclusive claims; per-GPU SM/VRAM telemetry independent of budget loop.",
+  "historical_failures": "All earlier negative results and original noncompliant vote-dedup dispatch remain preserved. No changes to prior sources."
+}

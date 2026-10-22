@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "purpose": "Retrospective export of all changed final coordinates; not used to choose new methods",
+  "accepted_pro_baseline": {
+    "correct": 1025,
+    "total": 1581,
+    "accuracy": 0.6483238456672992
+  },
+  "paper_65_3_exactly_reproduced": false,
+  "model": {
+    "name": "Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "weights_changed": false
+  },
+  "experiments": {
+    "centroid": {
+      "experiment": "centroid-v1",
+      "dataset": "ScreenSpot-Pro",
+      "split": "full_test",
+      "dataset_revision": "210e78d3844251110bff86c95835ebd37a6930fa",
+      "total": 1581,
+      "baseline_correct": 1025,
+      "variant_correct": 1021,
+      "baseline_accuracy": 0.6483238456672992,
+      "variant_accuracy": 0.6457938013915243,
+      "delta_percentage_points": -0.2530044275774826,
+      "coordinate_changed": 1255,
+      "coordinates_unchanged": 326,
+      "change_categories": {
+        "improved": 2,
+        "regressed": 6,
+        "changed_both_correct": 928,
+        "changed_both_wrong": 319
+      },
+      "unchanged_both_correct": 91,
+      "unchanged_both_wrong": 235,
+      "model_weights_changed": false,
+      "inference_cost": {
+        "additional_model_calls": 0,
+        "operation": "CPU average of existing winning-group points"
+      },
+      "not_evaluated": [],
+      "observed_improvement": false
+    },
+    "context": {
+      "experiment": "context-v1",
+      "dataset": "ScreenSpot-v2",
+      "split": "dev",
+      "dataset_revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "total": 64,
+      "baseline_correct": 59,
+      "variant_correct": 59,
+      "baseline_accuracy": 0.921875,
+      "variant_accuracy": 0.921875,
+      "delta_percentage_points": 0.0,
+      "coordinate_changed": 1,
+      "coordinates_unchanged": 63,
+      "change_categories": {
+        "improved": 0,
+        "regressed": 0,
+        "changed_both_correct": 1,
+        "changed_both_wrong": 0
+      },
+      "unchanged_both_correct": 58,
+      "unchanged_both_wrong": 5,
+      "model_weights_changed": false,
+      "inference_cost": {
+        "additional_model_calls": 64,
+        "maximum_additional_calls_per_sample": 1
+      },
+      "not_evaluated": [
+        "ScreenSpot-v2 holdout32",
+        "ScreenSpot-Pro"
+      ],
+      "observed_improvement": false
+    },
+    "vote_dedup": {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "dataset_revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "total": 128,
+      "baseline_correct": 123,
+      "variant_correct": 121,
+      "baseline_accuracy": 0.9609375,
+      "variant_accuracy": 0.9453125,
+      "delta_percentage_points": -1.5625,
+      "coordinate_changed": 16,
+      "coordinates_unchanged": 112,
+      "change_categories": {
+        "improved": 2,
+        "regressed": 4,
+        "changed_both_correct": 10,
+        "changed_both_wrong": 0
+      },
+      "unchanged_both_correct": 109,
+      "unchanged_both_wrong": 3,
+      "model_weights_changed": false,
+      "inference_cost": {
+        "additional_model_calls_for_selector": 0,
+        "baseline_generate_calls": 475,
+        "baseline_candidate_count": 347,
+        "attention_passes": 128
+      },
+      "not_evaluated": [
+        "ScreenSpot-v2 sealed253",
+        "ScreenSpot-Pro"
+      ],
+      "observed_improvement": false,
+      "full_image_control_correct": 121,
+      "gate_passed": false
+    }
+  },
+  "input_evidence_sha256": {
+    "accepted_baseline/manifest.json": "f5365a37fe905634a5527353d9a33dfa7df3e94860d0a0b621a52d90ad109b0a",
+    "accepted_baseline/rank-000.jsonl": "5e6bfa39754c8ba08f67bc4eca9abf152d3fd0045a0fd4529529e8c5ca18d395",
+    "accepted_baseline/rank-001.jsonl": "fea027ecec52a9ec8878919d27a082394b8b1645e6666eee03e1546f0157dc75",
+    "centroid/predictions.json": "e295fe305a3fa2dc684246a8abbf599cbd9a25b4e31ca6238e9ab164866c4d5c",
+    "centroid/result.json": "1437107f44414f0b34e2ddd8ed49001f63a99f730515e3c3985dc9a0dfbe1226",
+    "context/eligibility.json": "01324caaf044ff1f291b361997d45246b0515951cc5776004d03d305a7321068",
+    "context/labels_and_scores.json": "b95d610cc9e68648ef0f836adcd48c9e97eef051882d65304159f7e76e180c68",
+    "context/metrics.json": "ea34b304d03da51726be4b6863009bebae228dfd737920e60062341f9604b593",
+    "context/predictions.jsonl": "1482cf804ec6f4843461fdfbb2bfd0e6d250ae57c93e27409afa379cd5172fb4",
+    "context/predictions_frozen.json": "3dc635a259dca7143973aecb3022a690fa014e91cfc2f370d58bda285ba3861f",
+    "context/selection.json": "3fa7cae7ed60badfb69ebcc1c63234889ded7ed63c1dac108499975c5977cfb1",
+    "screenspot_pro_annotations/android_studio_macos.json": "659a925e7373ae8980037d1b0c5eb45b365a3a6281a3fd23098efe125bc3b453",
+    "screenspot_pro_annotations/autocad_windows.json": "eb6b5a067741b2b90abca0be053dd79075b83aa5ceb24eca94323656ceadb886",
+    "screenspot_pro_annotations/blender_windows.json": "4cfa940040f129dd1c4b1209972fb0ac6f0b5af0ee5d5ea167a34465834673c8",
+    "screenspot_pro_annotations/davinci_macos.json": "4141af54af7c214e6b5af9dc7d325902a8dc776c2f0f2f3f423eaea85077bad2",
+    "screenspot_pro_annotations/eviews_windows.json": "05309964547c44d6376bc68c668ecbf9684bb91eb93ea75f865472f77f2bd754",
+    "screenspot_pro_annotations/excel_macos.json": "b14145a4efe356c13129d708218d1722a1f03578775ea2dacd22f48c9287d382",
+    "screenspot_pro_annotations/fruitloops_windows.json": "18ab95493e888af64f600266ec41d4761cd30a9524acfb02f82337fd488096b2",
+    "screenspot_pro_annotations/illustrator_windows.json": "facaa40c50f8a6aecbbc35266666d1df764c2a41b2c0327a37283497250cab46",
+    "screenspot_pro_annotations/inventor_windows.json": "b1b09ddb3ccd661adf9af1167e094881d76fe55d7b87953ab2e04a7c9742b9e5",
+    "screenspot_pro_annotations/linux_common_linux.json": "c4d8a7067d3e8318203f9d83a4c6bd3396bb923d76197314150f63b38c80696b",
+    "screenspot_pro_annotations/macos_common_macos.json": "1cc16a816a9d791cf7bbd2f8a1de5964d0ccbc3f9aefc800983e74a829b74666",
+    "screenspot_pro_annotations/matlab_macos.json": "05ba41b220fca3979974497f51f0d6f3019e4f249b4baecbf80ae35bdcc77336",
+    "screenspot_pro_annotations/origin_windows.json": "b4106328155e1da47776baf915ac0891b10b4f6962b8bf4dd2577650e03027c1",
+    "screenspot_pro_annotations/photoshop_windows.json": "129118c7dd41ccb86b09a1807fdebea6cad938d89607f5f03f6966b742c3f7af",
+    "screenspot_pro_annotations/powerpoint_windows.json": "0ab08a5a474050feb102b1b334d924f7e688c47d4fe3374a8aba5b99362aa32b",
+    "screenspot_pro_annotations/premiere_windows.json": "8dfd1e814e881a44efeeb55c162e32bda052db39c70e65b47feeb76864bbad2f",
+    "screenspot_pro_annotations/pycharm_macos.json": "6f9d19cf3993ce5d3e834a7787c80d01ae0299a3f8323c911a0fba268a70c363",
+    "screenspot_pro_annotations/quartus_windows.json": "7baa2bd89d94071167e99f3c719c66aa4ba56d0b3b11561a3b169f9cc8972a73",
+    "screenspot_pro_annotations/solidworks_windows.json": "daa72164ab77ef26c254e2641940b18e1b828b380946105ba008ece3ee5a1767",
+    "screenspot_pro_annotations/stata_windows.json": "c782e6d4e65857adcef63f8378240e4458d7a2b6cbf645edc6a76ac3ddacf1ee",
+    "screenspot_pro_annotations/unreal_engine_windows.json": "0fe302e4b5a92568c0aeae8eafcb92ab87d464ddad01efa5f2970675e1eb2f51",
+    "screenspot_pro_annotations/vivado_windows.json": "606de3c79ce8c7fc905814773c5f883e832bda0de104264e58f694d53571870e",
+    "screenspot_pro_annotations/vmware_macos.json": "8bbb63fa8f01d48809fcc41dd94d0676cd52e5d31697524c1fe0863e420b09e8",
+    "screenspot_pro_annotations/vscode_macos.json": "55f9b91d3986d8fb027c76b0518b2eb8aa94139601014c4125f81bf839a4667a",
+    "screenspot_pro_annotations/windows_common_windows.json": "ddc8a84edfcbb98ff00cdbfcaa196badaa672b77d843cca07d274f49598d5c15",
+    "screenspot_pro_annotations/word_macos.json": "a5547fe13b7eab2f1945fd7e7afa5bd2c97d157e442f79a71e1ac9fae3e23208",
+    "screenspot_v2/pool_manifest.json": "605f1d4214846d779610c47174b418d8f607600c0a5cff43bd40829750bfe438",
+    "screenspot_v2_annotations/screenspot_desktop_v2.json": "96f494e0b28eead9187c67794b02bde63350b9cb753acc5fc0384fa77c7182a4",
+    "screenspot_v2_annotations/screenspot_web_v2.json": "3e89e245d69f56a8e8f430917dc02f95b6fc36f8c8f2836c2cafe4dad10e823d",
+    "vote/data_source_contract.json": "900c8e1b213ade39ef7d51a1fd5ea45285d11a63c12f5cfbc3cff9d9563cee20",
+    "vote/labels_and_scores.json": "dc89a6a98c3f878c74d20f14b1145f6c3067d52010b320bc4e26c7d7a0f19551",
+    "vote/metrics.json": "9de6c092549fbf2d1f4ada29b508d8b316f284557a72d5d0721300158c238a95",
+    "vote/predictions.jsonl": "0a582a3b59b1d4bf4bee492df0ad339eaa6d06ad6e5f8f11279951b15438d045",
+    "vote/predictions_frozen.json": "1fb26df14af0ede8d3ec49d33a1ce5a1896c02dc8306ba899e7c34d924307d51",
+    "vote/selection.json": "bbf26bcdd3610cdcad31b9b81544db4860377c0c085f05d4e5ad13086fc8730b"
+  },
+  "hash_definition": "SHA256 of exact evidence bytes; per-case source_annotation_sha256 instead hashes canonical original annotation JSON.",
+  "included": "All cases with numerically different final coordinates, including correctness-preserving moves.",
+  "excluded": [
+    "screenshots",
+    "raw execution logs",
+    "worker transcripts",
+    "internal deployment/network metadata",
+    "unscored holdout/sealed predictions"
+  ]
+}

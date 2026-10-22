@@ -1,0 +1,61 @@
+{
+  "experiment_id": "four-gpu-v1",
+  "frozen_at_utc": "2026-10-22T15:24:36.740646+00:00",
+  "frozen_at_unix": 1792682676.740735,
+  "implementation_sha256": {
+    "cluster_audit.json": "765518fc5a13440afa0cb5eb71461338054a1b229630835eeb9a8503e743c03d",
+    "controller.py": "4d1f4ecb7260ea74ce7404e4a2edf2f3bacea81eeb18428f6ee13663eda0c294",
+    "data.py": "05b0198b291e353656c3f7131b663ef04534ac3457edce4f8bd8147c36b8bb07",
+    "data_source_contract.json": "900c8e1b213ade39ef7d51a1fd5ea45285d11a63c12f5cfbc3cff9d9563cee20",
+    "infer.py": "54a33a3aa0b9dedbd601ca78dd139d81812646c5ef7bbc97458dd44c85828257",
+    "old_selection.json": "3fa7cae7ed60badfb69ebcc1c63234889ded7ed63c1dac108499975c5977cfb1",
+    "process_control.py": "226c3173c4ab7ca1097e66b2b3d7317cb84065767b058ed78e76940f4bd0d669",
+    "protocol.json": "1228b4bc6ac2bed48905d8305b0eca97494fe43518a9d9141a0c56c2a5b2c7cd",
+    "protocol_review.json": "b5a16be147d6fab5ffcabc89b0bbd35bff768d8c542f313afc8ee0ffa5d359b5",
+    "runtime.py": "b0952a369095bd70521175b52ff85b72a3f61d2498748d889da5fe2bc1d0809a",
+    "safe_pool_images.json": "4868bdfc69fa09edb87f2b65bdefebd48eed5004bef9859b2d67a70353926931",
+    "safe_pool_rows.json": "1a366718f1df194ac8ddcf346e201b90364e8c6245939e2ea9001519fbeaa6c8",
+    "score.py": "eb1c64d4b441124e1a1df0a91a3f3f71971e9c358ccc9aa13ab680e7f1ca7db9",
+    "score_phase.py": "47d5980f32d4cce8afd5b49098848df4a84d687726ee7edca9e36637e9de0ea1",
+    "selection.json": "f412e2cc29eaba0a3c429e2327d0d9eb6be9b676c43a62c974d1e887eb8c949a",
+    "source_contract.json": "867ebcdfd2b7e95c8080639c20ded2252935395d1dbe185eb6ba243586642896",
+    "synthetic_validation.json": "9516151d92aaf241aa482fd143b541bbee936483a3b1eabbc30f618f112e3665",
+    "telemetry.py": "5ec966a298ec90e58f9780b16393aac69517843f2617fa93b99b18e8ea15837e",
+    "test_controller.py": "03203119de43e3493576806d6c72b3fdf5894e86e6f473ae93ea5c1311266480",
+    "test_score.py": "166f342c9c0b9016627da56ac9bdf595073a1df97b7ac8bab989685b957be757",
+    "test_variants.py": "76c1bc86424f76cd27799d285229274b9ab8c16e2859ee21c2994ab75e9e44c6",
+    "variant_diff.patch": "91be78e6d64d12e2737cfe9acf696388cecffa83b9f962146b3fc12af02d7c27",
+    "variants.py": "8917ae264dc6f51f5d7e7ef8e96918ecc80bfbceee0ea540f1f9d9daf8546754",
+    "vote_selection.json": "bbf26bcdd3610cdcad31b9b81544db4860377c0c085f05d4e5ad13086fc8730b"
+  },
+  "variants": [
+    "baseline",
+    "marginal_coverage",
+    "half_crop",
+    "mean_head"
+  ],
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dataset_revision": "210e78d3844251110bff86c95835ebd37a6930fa",
+  "development_dataset_revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+  "selection_sha256": "f412e2cc29eaba0a3c429e2327d0d9eb6be9b676c43a62c974d1e887eb8c949a",
+  "protocol_sha256": "1228b4bc6ac2bed48905d8305b0eca97494fe43518a9d9141a0c56c2a5b2c7cd",
+  "command": [
+    "/tmp/mvp-repro-20261021/venv/bin/python",
+    "-B",
+    "/tmp/mvp-repro-20261021/development/four-gpu-v1/controller.py"
+  ],
+  "launch_environment": "MVP_PREREG_SHA256 must match this exact file. Worker CUDA_VISIBLE_DEVICES pins its assigned physical GPU.",
+  "all_outcomes_preserved": true,
+  "no_pro_in_this_controller": true,
+  "conditional_next_step": "Only a passed unique-candidate sealed gate permits subsequent separately frozen full Pro implementation and one evaluation.",
+  "source_provenance": "Original MVP source untouched; per-worker temporary adapters hash-check and restore original functions.",
+  "budget_gpu_seconds": 3600,
+  "synthetic_tests": 34,
+  "prior_context": "Development uses only already-exposed192 clusters; no new model or Pro test-label-driven method choice."
+}

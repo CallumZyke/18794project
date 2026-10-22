@@ -1,0 +1,632 @@
+{
+  "summary": {
+    "experiment": "vote-dedup-v1-recovery1",
+    "dataset": "ScreenSpot-v2",
+    "split": "screen",
+    "dataset_revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+    "total": 128,
+    "baseline_correct": 123,
+    "variant_correct": 121,
+    "baseline_accuracy": 0.9609375,
+    "variant_accuracy": 0.9453125,
+    "delta_percentage_points": -1.5625,
+    "coordinate_changed": 16,
+    "coordinates_unchanged": 112,
+    "change_categories": {
+      "improved": 2,
+      "regressed": 4,
+      "changed_both_correct": 10,
+      "changed_both_wrong": 0
+    },
+    "unchanged_both_correct": 109,
+    "unchanged_both_wrong": 3,
+    "model_weights_changed": false,
+    "inference_cost": {
+      "additional_model_calls_for_selector": 0,
+      "baseline_generate_calls": 475,
+      "baseline_candidate_count": 347,
+      "attention_passes": 128
+    },
+    "not_evaluated": [
+      "ScreenSpot-v2 sealed253",
+      "ScreenSpot-Pro"
+    ],
+    "observed_improvement": false,
+    "full_image_control_correct": 121,
+    "gate_passed": false
+  },
+  "cases": [
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-270",
+      "source_index": 270,
+      "instruction": "choose ms pgothic for heading",
+      "image_filename": "pc_c2ffa4d3-4cf7-4813-986d-d741f1260c4c.png",
+      "baseline_point": [
+        333,
+        445
+      ],
+      "variant_point": [
+        594,
+        446
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        205,
+        420,
+        1017,
+        475
+      ],
+      "coordinate_delta": [
+        261,
+        1
+      ],
+      "euclidean_displacement": 261.0019157017818,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "3cfd56d9e317880a6af717440c2491f2ea0083758308269cac4fd2ea50a13cab",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "663e505c6ad8186c84e2e15910d81a1412bd57670cf2400cdcd7a5aaab689e08"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-93",
+      "source_index": 93,
+      "instruction": "choose wechat",
+      "image_filename": "pc_4c43fbd2-d84e-4bb4-8169-7a748530c1af.png",
+      "baseline_point": [
+        111,
+        450
+      ],
+      "variant_point": [
+        270,
+        449
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        56,
+        393,
+        494,
+        510
+      ],
+      "coordinate_delta": [
+        159,
+        -1
+      ],
+      "euclidean_displacement": 159.00314462299164,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "12d58e6c3a224207059b1b03976d950b27094e89fc4628fc5bc72dc9e33f6955",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "763dbc5ffea73e677cbf26d5d50ef7b399323e2f5bbe53090cae3c6e998fa992"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-328",
+      "source_index": 328,
+      "instruction": "switch to NAT network connections",
+      "image_filename": "pc_umvv32.png",
+      "baseline_point": [
+        977,
+        751
+      ],
+      "variant_point": [
+        1034,
+        754
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        962,
+        740,
+        1477,
+        773
+      ],
+      "coordinate_delta": [
+        57,
+        3
+      ],
+      "euclidean_displacement": 57.07889277132134,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "382f3b219f5d9fb805408e384bb3e462e3bc27c6ec96d3a5cda33437daed0896",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "7225d58803a29b5cf5b852600a1eff180aa8b94ada2761e238c2cca9eecb5d43"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-119",
+      "source_index": 119,
+      "instruction": "need some help",
+      "image_filename": "pc_17b94559-9897-4b8e-ae34-c47ce5b5d46f.png",
+      "baseline_point": [
+        985,
+        378
+      ],
+      "variant_point": [
+        361,
+        180
+      ],
+      "baseline_correct": true,
+      "variant_correct": false,
+      "coordinate_changed": true,
+      "change_category": "regressed",
+      "bbox_xyxy": [
+        925,
+        370,
+        1056,
+        393
+      ],
+      "coordinate_delta": [
+        -624,
+        -198
+      ],
+      "euclidean_displacement": 654.6602172119518,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "04db2594bc0ffa2ae7db3b99ef2603954eab7d7fb581da9b120927f7635ef4df",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "213327d4e4be98794a16b681599aa366f7b061199b073d3151245b4d799997a3"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-30",
+      "source_index": 30,
+      "instruction": "open player settings",
+      "image_filename": "pc_712496c8-6588-4b57-a89d-b17eaecc761b.png",
+      "baseline_point": [
+        23,
+        488
+      ],
+      "variant_point": [
+        54,
+        488
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        6,
+        470,
+        110,
+        511
+      ],
+      "coordinate_delta": [
+        31,
+        0
+      ],
+      "euclidean_displacement": 31.0,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "2c51aeb97d34d12f54820a7f4345bf7e83cea5718853a859227891c80d3fd792",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "00910dccbc5004cf956f44f18e080f74f6f8c86e1de6ae32f2bd4fd47840a7fd"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-568",
+      "source_index": 568,
+      "instruction": "check the direction of \"slight left onto hancock street\"",
+      "image_filename": "web_fa131c38-3d94-4e5a-ba3a-269724d93a30.png",
+      "baseline_point": [
+        50,
+        1100
+      ],
+      "variant_point": [
+        317,
+        1084
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        25,
+        1048,
+        746,
+        1163
+      ],
+      "coordinate_delta": [
+        267,
+        -16
+      ],
+      "euclidean_displacement": 267.47897113605023,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_web_v2.json",
+      "source_annotation_sha256": "a8d74c0757135121f3aea151f52278e12b66e4e60134135358cabe9071d57574",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "c583dc0ad08f8ec3267425e1a1cd8e2b797b03481396651903debaff2cc59b38"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-12",
+      "source_index": 12,
+      "instruction": "input method toolbar",
+      "image_filename": "pc_e618dc7e-8ffb-4a37-a317-9d3908c38395.png",
+      "baseline_point": [
+        894,
+        516
+      ],
+      "variant_point": [
+        878,
+        516
+      ],
+      "baseline_correct": true,
+      "variant_correct": false,
+      "coordinate_changed": true,
+      "change_category": "regressed",
+      "bbox_xyxy": [
+        883,
+        496,
+        945,
+        540
+      ],
+      "coordinate_delta": [
+        -16,
+        0
+      ],
+      "euclidean_displacement": 16.0,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "d1c8a468bb5c8bcfa3dbb3309b4ffda44214fe0a2cbd03f5327987e844bf6005",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "7b4a2e031ec38c4b664c4e9e4d5e582072787089b665988b97a4b706df4c08ee"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-56",
+      "source_index": 56,
+      "instruction": "click the search bar",
+      "image_filename": "pc_e650b1a7-a1e4-4cb4-a2f0-a50f04ce9925.png",
+      "baseline_point": [
+        96,
+        515
+      ],
+      "variant_point": [
+        121,
+        515
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        0,
+        498,
+        348,
+        540
+      ],
+      "coordinate_delta": [
+        25,
+        0
+      ],
+      "euclidean_displacement": 25.0,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "5003756b20be5c7a5fb074306a0c675804f2c32a7ca37938cf0e16e0ac586ebb",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "0c407ca0cdc912dceda5074416dc79405d08e12fcfcdab218f2753fec3bbd395"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-287",
+      "source_index": 287,
+      "instruction": "select the gzip file format",
+      "image_filename": "pc_f656ce46-13af-4cd1-9126-f3c45a4e696c.png",
+      "baseline_point": [
+        201,
+        619
+      ],
+      "variant_point": [
+        164,
+        620
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        78,
+        603,
+        1124,
+        639
+      ],
+      "coordinate_delta": [
+        -37,
+        1
+      ],
+      "euclidean_displacement": 37.013511046643494,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "5f3f31d7a146e490e5b93328594b0f6464b70654dfd8f30dbdc85b068034c1d4",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "f8fa1790ffe52ce0e65674ede109ccd6a2dd2ae82a27ca478d758706ab0f8485"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-520",
+      "source_index": 520,
+      "instruction": "check the books on tv & film",
+      "image_filename": "web_22f4dba1-1fb0-46f0-b7b5-4dfdf35de24a.png",
+      "baseline_point": [
+        654,
+        131
+      ],
+      "variant_point": [
+        775,
+        144
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        550,
+        94,
+        1004,
+        173
+      ],
+      "coordinate_delta": [
+        121,
+        13
+      ],
+      "euclidean_displacement": 121.69634341261039,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_web_v2.json",
+      "source_annotation_sha256": "b21ec718b03ca882e583266eaa3244528bc3aeb5dd09ca45bbedab8d5926ebc3",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "0da042d2568aeb65e7a381d1f8cd6294a496ba9019cea596c063abf38d99e63d"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-403",
+      "source_index": 403,
+      "instruction": "copy the http link",
+      "image_filename": "web_586be1bf-6fab-43bf-adad-640eaab4a0df.png",
+      "baseline_point": [
+        2431,
+        818
+      ],
+      "variant_point": [
+        2122,
+        813
+      ],
+      "baseline_correct": true,
+      "variant_correct": false,
+      "coordinate_changed": true,
+      "change_category": "regressed",
+      "bbox_xyxy": [
+        2400,
+        785,
+        2466,
+        855
+      ],
+      "coordinate_delta": [
+        -309,
+        -5
+      ],
+      "euclidean_displacement": 309.04045042680093,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_web_v2.json",
+      "source_annotation_sha256": "a4cb5acb8822abe85bb872a78f8c570b23832459d77dd7dd067c47fbff4d9312",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "b59e22924d38110bede9a5de84f7472f507dad72d9f4914cd0effafd8927a55e"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-483",
+      "source_index": 483,
+      "instruction": "view the information of book lover or not?",
+      "image_filename": "web_aa8f1636-1c5c-4a79-b8d9-f92956ba78e9.png",
+      "baseline_point": [
+        139,
+        985
+      ],
+      "variant_point": [
+        655,
+        986
+      ],
+      "baseline_correct": false,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "improved",
+      "bbox_xyxy": [
+        185,
+        960,
+        970,
+        1108
+      ],
+      "coordinate_delta": [
+        516,
+        1
+      ],
+      "euclidean_displacement": 516.0009689913383,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_web_v2.json",
+      "source_annotation_sha256": "b5fc9043b0d368efc99f394ca00984550efedfd783e2beab2ff020e5f5d83c3c",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "b9ec93b59eda5b132cb8304d32bb1787932b6fd6280bf239c5c2e19b0837080d"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-530",
+      "source_index": 530,
+      "instruction": "check the details of the third new",
+      "image_filename": "web_7fa2512c-eaa9-4195-a8a3-a1ad5d359ff1.png",
+      "baseline_point": [
+        144,
+        1189
+      ],
+      "variant_point": [
+        343,
+        881
+      ],
+      "baseline_correct": false,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "improved",
+      "bbox_xyxy": [
+        185,
+        831,
+        1661,
+        1057
+      ],
+      "coordinate_delta": [
+        199,
+        -308
+      ],
+      "euclidean_displacement": 366.69469589837263,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_web_v2.json",
+      "source_annotation_sha256": "05f51eca9b49e7fdcea044cabc7adff29195a0cdbf17b1f2419fee7603a060c7",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "eccbeb9fdb40767ca3e04215b974d01ac8274f16fa2ab3375366cbee4dc19b6e"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-617",
+      "source_index": 617,
+      "instruction": "open page about arsene wenger",
+      "image_filename": "web_3357799b-92ed-4ce8-8c01-452993f9397b.png",
+      "baseline_point": [
+        1200,
+        1163
+      ],
+      "variant_point": [
+        1246,
+        1152
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        781,
+        1097,
+        1650,
+        1245
+      ],
+      "coordinate_delta": [
+        46,
+        -11
+      ],
+      "euclidean_displacement": 47.29693436154187,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_web_v2.json",
+      "source_annotation_sha256": "310825354fe2a941bdb33633247bd0e8cd91d4b2c5dd5221fe3733d9975dbb98",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "d58384a9db3603229cfa4040dbb7fd1772d35af81a0e58b8b7d91742c0389fcf"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-156",
+      "source_index": 156,
+      "instruction": "switch to feedback",
+      "image_filename": "pc_5df0bc8e-3005-4a32-b824-0318d6a05bdd.png",
+      "baseline_point": [
+        139,
+        177
+      ],
+      "variant_point": [
+        155,
+        177
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        2,
+        161,
+        316,
+        197
+      ],
+      "coordinate_delta": [
+        16,
+        0
+      ],
+      "euclidean_displacement": 16.0,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "438322135e2a7c13e70584dcec54effb0028d78ef10b456c1ddbf9844c8eef10",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "1ce2b3fc1206331ccabb83ed5fac9674b26519a3268bf1696f1e4b2d5120dc81"
+    },
+    {
+      "experiment": "vote-dedup-v1-recovery1",
+      "dataset": "ScreenSpot-v2",
+      "split": "screen",
+      "case_id": "v2-92",
+      "source_index": 92,
+      "instruction": "open the favourites",
+      "image_filename": "pc_e18b4420-34da-4d60-889e-924a76fb5094.png",
+      "baseline_point": [
+        858,
+        29
+      ],
+      "variant_point": [
+        862,
+        115
+      ],
+      "baseline_correct": true,
+      "variant_correct": false,
+      "coordinate_changed": true,
+      "change_category": "regressed",
+      "bbox_xyxy": [
+        840,
+        11,
+        882,
+        48
+      ],
+      "coordinate_delta": [
+        4,
+        86
+      ],
+      "euclidean_displacement": 86.09297300012354,
+      "variant_reason": "tied_independent_votes_full",
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "1d9e6438eaf2b6cefd4829f94c5b95cb93b26c94785aa35bb370e184103a96d4",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "9b3980029ffea5b6f470f02db5932deac4049fe88a3274123d1cbc66b0842a7e"
+    }
+  ]
+}

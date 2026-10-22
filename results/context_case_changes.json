@@ -1,0 +1,73 @@
+{
+  "summary": {
+    "experiment": "context-v1",
+    "dataset": "ScreenSpot-v2",
+    "split": "dev",
+    "dataset_revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+    "total": 64,
+    "baseline_correct": 59,
+    "variant_correct": 59,
+    "baseline_accuracy": 0.921875,
+    "variant_accuracy": 0.921875,
+    "delta_percentage_points": 0.0,
+    "coordinate_changed": 1,
+    "coordinates_unchanged": 63,
+    "change_categories": {
+      "improved": 0,
+      "regressed": 0,
+      "changed_both_correct": 1,
+      "changed_both_wrong": 0
+    },
+    "unchanged_both_correct": 58,
+    "unchanged_both_wrong": 5,
+    "model_weights_changed": false,
+    "inference_cost": {
+      "additional_model_calls": 64,
+      "maximum_additional_calls_per_sample": 1
+    },
+    "not_evaluated": [
+      "ScreenSpot-v2 holdout32",
+      "ScreenSpot-Pro"
+    ],
+    "observed_improvement": false
+  },
+  "cases": [
+    {
+      "experiment": "context-v1",
+      "dataset": "ScreenSpot-v2",
+      "split": "dev",
+      "case_id": "v2-499",
+      "source_index": 499,
+      "instruction": "check my profile",
+      "image_filename": "web_d45c0bb4-1ed8-494e-b099-2063efb1d729.png",
+      "baseline_point": [
+        2284,
+        148
+      ],
+      "variant_point": [
+        2301,
+        148
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        2176,
+        114,
+        2458,
+        185
+      ],
+      "coordinate_delta": [
+        17,
+        0
+      ],
+      "euclidean_displacement": 17.0,
+      "variant_reason": "supported_old_candidate",
+      "source_annotation_file": "screenspot_web_v2.json",
+      "source_annotation_sha256": "80fac0724d7733263e00c9b7dbea56c3db104c8de1784ce46c63ec98b6897a85",
+      "original_baseline_input_sha256": null,
+      "image_encoded_sha256": "40a68d7ccf50d2ec71434c62970e759f1abcccfe22e9ba5fce017259f825df0f"
+    }
+  ]
+}

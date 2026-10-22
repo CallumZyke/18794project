@@ -1,0 +1,99 @@
+{
+  "upstream": {
+    "repository": "https://github.com/ZJUSCL/MVP",
+    "commit": "988ff3c61b9f7632d780ae27c83260de75b3c95f"
+  },
+  "model": {
+    "name": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+  },
+  "pro_dataset": {
+    "name": "likaixin/ScreenSpot-Pro",
+    "revision": "210e78d3844251110bff86c95835ebd37a6930fa"
+  },
+  "development_dataset": {
+    "name": "OS-Copilot/ScreenSpot-v2",
+    "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c"
+  },
+  "source_files": {
+    "experiments/centroid-v1/predict_centroid.py": "947d45da56f963c80fe44e26a71e8390859fa95b6952b3208b27b9558107d629",
+    "experiments/centroid-v1/evaluate_predictions.py": "857526e9ccc2f77042caa14ec477bc9030c70d2ced9ecf6c07f81b21d5bb96cd",
+    "experiments/context-v1/infer.py": "a663fe2861ce690c18b3e2ea843da2a02c1fad269ea0c19f67ee7bd089aace91",
+    "experiments/context-v1/method.py": "3d60d8fc17ad90bf33f12016298d2bf889e3c58903c474a006c6a499643c00f1",
+    "experiments/context-v1/score.py": "7b3ff215ce12c3ff04cc28e7970939d9c436c8e841f02f32388e0dce018e4cb4",
+    "experiments/context-v1/common.py": "ea34d1c09c584b613264b8d4613d7dcb0918c05c8287c0e169982293966593e4",
+    "experiments/vote-dedup-v1/infer.py": "051c76c66207b7ef020dfbaace5c8d4756a7773e90ebacf13ddc6d8635a7d8db",
+    "experiments/vote-dedup-v1/method.py": "7da3ecd6ca99a4cf004137ca757090aa69facd7d16704c4d848803fcb8100d6a",
+    "experiments/vote-dedup-v1/score.py": "85dbbf1097e8c4154c42ba58b3f464cc281a07762b2e9d00bd73d9f97e95850e",
+    "experiments/vote-dedup-v1/runtime.py": "b0952a369095bd70521175b52ff85b72a3f61d2498748d889da5fe2bc1d0809a",
+    "experiments/vote-dedup-v1/test_method.py": "6b5450cc91f816246e502605c7cc6d7d986c715c60f32bf50c4e7096489eb62c",
+    "experiments/vote-dedup-v1/test_score.py": "95a36b15a34627c935a8ca1c2f0c77432dbffffa624b96f1567cc65067b0894c",
+    "third_party/MVP/eval_qwen3vl32b.sh": "6046a81da223e087c6e65f5709c083248a4b86d0294a091644f5872bc3b7ce0f",
+    "third_party/MVP/eval_gta1.sh": "86b63548075f40a7ef3068d0a1394659529a694985705b639b40e11bd6a86cb5",
+    "third_party/MVP/mvp_osworldg.py": "4374f7176d466441aec55aadb1000dec839dd367a635bb2f3dd7390c370974a4",
+    "third_party/MVP/eval_sspro_official.sh": "232fb52772baefec8ec69f4f3668daeec5f869370a71a3b351494857765c6b92",
+    "third_party/MVP/mvp_uivision_qwen3vl_moe.py": "999aa624d350ad3a41002110d681640b4fc26506ffae314285b56ca5e92e931d",
+    "third_party/MVP/requirements.txt": "f0079c953cd1a919e4a5e8dae5d8ee7a7f9ce729d86f267cf7ca1a93b957aa3d",
+    "third_party/MVP/eval_qwen3vl8b.sh": "902901eff829d34c681df895cf5be28ebd01ed228d367166445b61aff91bca87",
+    "third_party/MVP/submission.py": "5ccd3363dfc4fda5736fac14d19e5f529b803b71668abd3e48b01781f441a42f",
+    "third_party/MVP/mvp_sspro_qwen3vl_moe.py": "d504128af4a1aa572688abefed593471b054a39d7dfc7940d9f65c41f7f72be7",
+    "third_party/MVP/eval_uitars_1_5.sh": "dec7c9f3cfe5c868543f1965de717bcfc5dd75f1d4bfc5388e25590e40c46c7b",
+    "third_party/MVP/mvp_osworldg_qwen3vl_moe.py": "8579022fe2a7b5045f6e495fe70e89484f5e58a5f840dd6349a67975050ee5ec",
+    "third_party/MVP/README.md": "b356b363ad1ee4e61e5fda9e80f7ffcfe114b4203be3dc786ce430032a559fa2",
+    "third_party/MVP/mvp_uivision.py": "10170d07cc9c5ef4d8f0aa79f1dc6ddb1d0f15d9767e09d94f65231459641e5e",
+    "third_party/MVP/mvp_uivision_qwen3vl.py": "bc0eaaf43e323e10956f236a2e0b4a30ab33f289a172887e698522f4107b4eb6",
+    "third_party/MVP/mvp_sspro_qwen3vl.py": "1145fbbdd3eea6f78c636d98db62292cb0be681f5a70ec7ad59810fdac1af5fc",
+    "third_party/MVP/eval_sspro_qwen3vl_official.py": "a2891c2c66ab8964fb1fb2b7b19fbd91b1ba58d9cc7a9428509cd15d2e5fc3da",
+    "third_party/MVP/eval_qwen3vl_moe.sh": "0f396869966263e536e2cc79be3d3f12433411b662124394a78604a4bb1538c0",
+    "third_party/MVP/mvp_sspro.py": "bf2b218d8770a6cc950b87b1d652431da932bbd70fcfe2121f681dd26ffcd4ec",
+    "third_party/MVP/mvp_osworldg_qwen3vl.py": "b5e5702c7425dfd76b587e61ff6d6e53d26357a2b3e789bb593e0e13058d6ed1",
+    "third_party/MVP/qwen2_5_vl/processing_qwen2_5_vl.py": "04015d206f6c71ffb28397359a67d9f66d2f56121d6fcefe1cb5863e7daeba0f",
+    "third_party/MVP/qwen2_5_vl/modeling_qwen2_5_vl.py": "a33c3d5cbb66410551be4ff2439f7914cce2eb68ecc46e8c451e77f9560d3981",
+    "third_party/MVP/qwen2_5_vl/__init__.py": "c54e4464df808c32186a7e81afb0f7c3f71606c1a3c6008a2bce6653c5bbb98f",
+    "third_party/MVP/qwen2_5_vl/configuration_qwen2_5_vl.py": "f1f915e16c2855a48eb992030096919fb90b0a2a601bea026ba2cc386b484e1f",
+    "third_party/MVP/qwen2_5_vl/modular_qwen2_5_vl.py": "a3569a277e4af5d38d4df1f7028c1da757dbf15dcfb8d8c2b4600a97491b6d85",
+    "third_party/MVP/qwen3_vl_moe/configuration_qwen3_vl_moe.py": "3f2eecc48d6f31854922589d111f4c68fbf78f9e02f4d80d7a39cd352949e34d",
+    "third_party/MVP/qwen3_vl_moe/modular_qwen3_vl_moe.py": "9bf6f6f8356ce3c5d9bda8cdf9588633e358c6c35216e88ef430ada592cefc3f",
+    "third_party/MVP/qwen3_vl_moe/video_processing_qwen3_vl_moe.py": "f7debeb8ba8b05242f0a877a94719c5b45e107cd42017fde241dac3720654e7b",
+    "third_party/MVP/qwen3_vl_moe/__init__.py": "f40dc36a545567611a0c807ecf5bb253f818f28278b799136652a7c5d039c424",
+    "third_party/MVP/qwen3_vl_moe/processing_qwen3_vl_moe.py": "c4bc8ab110b269c49a0f7f39d8e3ecad634c105315f8ed0ad649783be5b39756",
+    "third_party/MVP/qwen3_vl_moe/modeling_qwen3_vl_moe.py": "6585907836dec758a378fb419957bd673382be48d211268a0790c1ec7d9bbb2c",
+    "third_party/MVP/qwen3_vl/configuration_qwen3_vl.py": "f9e718218b8f57d00a157d98948f1345bc63c7d76f4cda46133b803b2d82eef0",
+    "third_party/MVP/qwen3_vl/video_processing_qwen3_vl.py": "460d743173a0cd5d1448ae6052d808853c603881a8dc76ebb1f02ecd6985eeb8",
+    "third_party/MVP/qwen3_vl/modeling_qwen3_vl.py": "1c1cc55a581844d46ef2d6e61466bee41c755ad5a766a1df1defac89042d9ee2",
+    "third_party/MVP/qwen3_vl/__init__.py": "0b3bf144341d4a269a7787dcf7ec6e0ed3ee8200a47e7005653186ffe911f337",
+    "third_party/MVP/qwen3_vl/modular_qwen3_vl.py": "2fab457c1a6cbdb85236fc1112e17f9b6a996ee911d5f5167b1179b168c8730e",
+    "third_party/MVP/qwen3_vl/processing_qwen3_vl.py": "a28a2badad62448eecec682a917ce986c1e47f1988b398f09bd6b8dcf1feabf6",
+    "experiments/four-gpu-v1/process_control.py": "226c3173c4ab7ca1097e66b2b3d7317cb84065767b058ed78e76940f4bd0d669",
+    "experiments/four-gpu-v1/controller.py": "4d1f4ecb7260ea74ce7404e4a2edf2f3bacea81eeb18428f6ee13663eda0c294",
+    "experiments/four-gpu-v1/variants.py": "8917ae264dc6f51f5d7e7ef8e96918ecc80bfbceee0ea540f1f9d9daf8546754",
+    "experiments/four-gpu-v1/test_variants.py": "76c1bc86424f76cd27799d285229274b9ab8c16e2859ee21c2994ab75e9e44c6",
+    "experiments/four-gpu-v1/telemetry.py": "5ec966a298ec90e58f9780b16393aac69517843f2617fa93b99b18e8ea15837e",
+    "experiments/four-gpu-v1/score_phase.py": "47d5980f32d4cce8afd5b49098848df4a84d687726ee7edca9e36637e9de0ea1",
+    "experiments/four-gpu-v1/test_score.py": "166f342c9c0b9016627da56ac9bdf595073a1df97b7ac8bab989685b957be757",
+    "experiments/four-gpu-v1/runtime.py": "b0952a369095bd70521175b52ff85b72a3f61d2498748d889da5fe2bc1d0809a",
+    "experiments/four-gpu-v1/infer.py": "54a33a3aa0b9dedbd601ca78dd139d81812646c5ef7bbc97458dd44c85828257",
+    "experiments/four-gpu-v1/data.py": "05b0198b291e353656c3f7131b663ef04534ac3457edce4f8bd8147c36b8bb07",
+    "experiments/four-gpu-v1/score.py": "eb1c64d4b441124e1a1df0a91a3f3f71971e9c358ccc9aa13ab680e7f1ca7db9",
+    "experiments/four-gpu-v1/test_controller.py": "03203119de43e3493576806d6c72b3fdf5894e86e6f473ae93ea5c1311266480",
+    "experiments/four-gpu-v1/protocol.json": "1228b4bc6ac2bed48905d8305b0eca97494fe43518a9d9141a0c56c2a5b2c7cd",
+    "experiments/four-gpu-v1/preregistration.json": "fa93ddfc7224c80ebdc4e261e6a2d1d1733dbd4e91429affca582b5e8778e703",
+    "experiments/four-gpu-v1/variant_diff.patch": "91be78e6d64d12e2737cfe9acf696388cecffa83b9f962146b3fc12af02d7c27",
+    "experiments/four-gpu-v1/source_contract.json": "867ebcdfd2b7e95c8080639c20ded2252935395d1dbe185eb6ba243586642896",
+    "experiments/four-gpu-v1/data_source_contract.json": "900c8e1b213ade39ef7d51a1fd5ea45285d11a63c12f5cfbc3cff9d9563cee20",
+    "third_party/MVP/repro_tools/test_journal.py": "43cf2475a6ac8f7f8e4475a7120ce2678ad8e93f49f65662bb52023fb4af0f51",
+    "third_party/MVP/repro_tools/run_baseline.py": "3ea8b9973cec4134bccc98794ee059e3ba64fa872961cab236d57e8d5a4a3d22",
+    "third_party/MVP/repro_tools/pipeline.py": "7b38fbe48dc77ce1fedeb17bc541af3382a22539c0f294cc1b51324fa8b45b2b",
+    "third_party/MVP/repro_tools/validate_run.py": "3b536cb0f07f38a2e4fcb105093e7ea3f4dceac9cfa7e975cb1309fe93c53e9a"
+  },
+  "baseline_wrappers": {
+    "path": "third_party/MVP/repro_tools",
+    "origin": "Added by this reproduction project; separate from unchanged upstream MVP files."
+  },
+  "distribution_additions": {
+    "third_party/MVP/LICENSE": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    }
+  }
+}

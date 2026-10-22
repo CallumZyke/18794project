@@ -1,0 +1,11 @@
+--- accepted-upstream/mvp_sspro_qwen3vl.py
++++ mean-head-adapter/mvp_sspro_qwen3vl.py
+@@ -101,7 +101,7 @@
+     
+     # 应用softmax得到attention weights
+     attention_weights = nn.functional.softmax(attention_scores, dim=-1)
+-    attention_weights = attention_weights.max(dim=1)[0]  # (1, L_v)
++    attention_weights = attention_weights.mean(dim=1)  # (1, L_v)
+     
+     # 获取视觉token的attention scores
+     input_ids = inputs["input_ids"]

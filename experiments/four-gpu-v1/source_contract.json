@@ -1,0 +1,69 @@
+{
+  "git_commit": "988ff3c61b9f7632d780ae27c83260de75b3c95f",
+  "source_sha256": {
+    "mvp_sspro_qwen3vl.py": "1145fbbdd3eea6f78c636d98db62292cb0be681f5a70ec7ad59810fdac1af5fc",
+    "eval_qwen3vl8b.sh": "902901eff829d34c681df895cf5be28ebd01ed228d367166445b61aff91bca87",
+    "requirements.txt": "f0079c953cd1a919e4a5e8dae5d8ee7a7f9ce729d86f267cf7ca1a93b957aa3d",
+    "qwen3_vl/__init__.py": "0b3bf144341d4a269a7787dcf7ec6e0ed3ee8200a47e7005653186ffe911f337",
+    "qwen3_vl/configuration_qwen3_vl.py": "f9e718218b8f57d00a157d98948f1345bc63c7d76f4cda46133b803b2d82eef0",
+    "qwen3_vl/modeling_qwen3_vl.py": "1c1cc55a581844d46ef2d6e61466bee41c755ad5a766a1df1defac89042d9ee2",
+    "qwen3_vl/modular_qwen3_vl.py": "2fab457c1a6cbdb85236fc1112e17f9b6a996ee911d5f5167b1179b168c8730e",
+    "qwen3_vl/processing_qwen3_vl.py": "a28a2badad62448eecec682a917ce986c1e47f1988b398f09bd6b8dcf1feabf6",
+    "qwen3_vl/video_processing_qwen3_vl.py": "460d743173a0cd5d1448ae6052d808853c603881a8dc76ebb1f02ecd6985eeb8",
+    "repro_tools/pipeline.py": "7b38fbe48dc77ce1fedeb17bc541af3382a22539c0f294cc1b51324fa8b45b2b",
+    "repro_tools/run_baseline.py": "3ea8b9973cec4134bccc98794ee059e3ba64fa872961cab236d57e8d5a4a3d22",
+    "repro_tools/test_journal.py": "43cf2475a6ac8f7f8e4475a7120ce2678ad8e93f49f65662bb52023fb4af0f51",
+    "repro_tools/validate_run.py": "3b536cb0f07f38a2e4fcb105093e7ea3f4dceac9cfa7e975cb1309fe93c53e9a"
+  },
+  "upstream_args": [
+    "--model_path",
+    "/tmp/mvp-repro-20261021/models/Qwen3-VL-8B-Instruct",
+    "--json_file_dir",
+    "/tmp/mvp-repro-20261021/data/ScreenSpot-Pro/annotations",
+    "--base_image_dir",
+    "/tmp/mvp-repro-20261021/data/ScreenSpot-Pro/images",
+    "--attn_layer",
+    "24",
+    "--target_token_id",
+    ",",
+    "--max_inferences",
+    "2",
+    "--batch_size",
+    "1"
+  ],
+  "world_size": 2,
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "transformers": "4.57.1",
+    "flash-attn": "2.8.0.post2",
+    "qwen-vl-utils": "0.0.11",
+    "accelerate": "1.7.0",
+    "Pillow": "9.4.0",
+    "numpy": "1.24.0"
+  },
+  "python": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:42:31) [GCC 14.4.0]",
+  "contract_sha256": "06351471193e9121ea19c3e809139b837b31b0e9da08e64dd4f1df9191f4dd88",
+  "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dataset_revision": "210e78d3844251110bff86c95835ebd37a6930fa",
+  "accepted_baseline": {
+    "correct": 1025,
+    "total": 1581
+  },
+  "original_manifest_sha256": "f5365a37fe905634a5527353d9a33dfa7df3e94860d0a0b621a52d90ad109b0a",
+  "original_rank_manifest_sha256": {
+    "rank-000.manifest.json": "f5365a37fe905634a5527353d9a33dfa7df3e94860d0a0b621a52d90ad109b0a",
+    "rank-001.manifest.json": "3fa5912d0a1933079a5c0c752e3d35932c8bf376d9df205856eb8c26e8bb1aec"
+  },
+  "original_rank_journal_sha256": {
+    "rank-000.jsonl": "5e6bfa39754c8ba08f67bc4eca9abf152d3fd0045a0fd4529529e8c5ca18d395",
+    "rank-001.jsonl": "fea027ecec52a9ec8878919d27a082394b8b1645e6666eee03e1546f0157dc75"
+  },
+  "model_config_sha256": {
+    "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070"
+  }
+}
