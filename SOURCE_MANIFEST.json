@@ -92,7 +92,8 @@
     "experiments/colab-sdpa-repro/scripts/cli_fetch_images.py": "29fc8707c0ab7c74a6f2320b78c9916659826b5691927f64db1945b0888ec9fc",
     "experiments/colab-sdpa-repro/scripts/cli_run.py": "26cc39a83c1aa86160a31c9dc9e62f8e9bbe38ce17afec26d4e2b75ca7d10bc3",
     "experiments/colab-sdpa-repro/scripts/cli_setup.py": "7796fd97f9a70a901e65451095f2b7e1d79b82ecb378e01b30144c51a2ddba13",
-    "experiments/colab-sdpa-repro/scripts/monitor_run.sh": "7c69bac556b496dd885c77be0415b65ff7526f8cbb4bb30634f375f63a300149"
+    "experiments/colab-sdpa-repro/scripts/monitor_run.sh": "7c69bac556b496dd885c77be0415b65ff7526f8cbb4bb30634f375f63a300149",
+    "tools/export_four_gpu_cases.py": "63b77d69aa0cbff618b4a70038135ec58739b7254c119d9d2975119442f04d76"
   },
   "baseline_wrappers": {
     "path": "third_party/MVP/repro_tools",

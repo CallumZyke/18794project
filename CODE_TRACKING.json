@@ -53,6 +53,18 @@
     {
       "tag": "mvp-four-gpu-v1-frozen-20261022",
       "commit": "7ae96e09688cff239cad7db8e35c4c57750ad261"
+    },
+    {
+      "tag": "mvp-four-gpu-v1-dispatched-20261022",
+      "commit": "065dab7f80f5748aa5dc3531b4e7dd17198b183a"
+    },
+    {
+      "tag": "mvp-four-gpu-verifier-schema-fix-20261022",
+      "commit": "74f26a294afcf95b728415227763b0993545b2de"
+    },
+    {
+      "tag": "mvp-four-gpu-v1-result-20261022",
+      "commit": "43fb86c18d7a69042012fdd3a8f29d5d6ebc7905"
     }
   ],
   "experiments": [
@@ -149,7 +161,7 @@
     {
       "id": "four-gpu-v1-frozen",
       "parent": "baseline-v1",
-      "status": "launched_observed_dev_parallel_inference",
+      "status": "budget_exhausted",
       "git_tag": "mvp-four-gpu-v1-frozen-20261022",
       "variants": [
         "baseline",
@@ -161,10 +173,26 @@
     {
       "id": "four-gpu-v1-dispatched",
       "parent": "four-gpu-v1-frozen",
-      "status": "observed_dev_parallel_inference_running",
+      "status": "budget_exhausted",
       "git_tag": "mvp-four-gpu-v1-dispatched-20261022",
       "sealed": "not_observed_started",
       "pro": "not_run_by_this_controller"
+    },
+    {
+      "id": "four-gpu-verifier-schema-fix",
+      "parent": "four-gpu-v1-frozen",
+      "status": "audit_tool_fix_not_method_change",
+      "git_tag": "mvp-four-gpu-verifier-schema-fix-20261022"
+    },
+    {
+      "id": "four-gpu-v1-result",
+      "parent": "baseline-v1",
+      "status": "budget_exhausted",
+      "git_tag": "mvp-four-gpu-v1-result-20261022",
+      "selected_variant": "marginal_coverage",
+      "dev": "complete_independently_verified",
+      "sealed": "incomplete_unscored",
+      "pro": "not_run"
     }
   ],
   "best_verified": {
@@ -173,5 +201,5 @@
     "total": 1581,
     "accuracy_percent": 64.83238456672991
   },
-  "bundle_sha256": "55db62bed4ba3302b3ceb7935f6d0e4392f8a8dea8c43e311229bc2b6f01178d"
+  "bundle_sha256": "726cd9951fe85ac53265a399181f64ec305ba5c07d2c0801085d8d4e2c42e414"
 }

@@ -1,6 +1,6 @@
 # four-gpu-v1
 
-2026-10-22 启动，当前状态为运行中。这里保存启动前冻结的实际代码，结果尚未完成独立核验。
+2026-10-22 启动，当前状态为 `budget_exhausted`。dev192 全部完成并独立核验：baseline182、marginal_coverage183、half_crop175、mean_head182。唯一候选 marginal_coverage 的确认评测未跑完，因此不报部分准确率，也未运行 Pro。实际代码保持启动前冻结版本。完整结果和变化 cases 见 [实验报告](../../docs/FOUR_GPU_EXPERIMENT.md)。
 
 | GPU | 方法 | 唯一改动 |
 |---|---|---|

@@ -1,0 +1,380 @@
+{
+  "phase": "dev",
+  "variant": "marginal_coverage",
+  "summary": {
+    "total": 192,
+    "baseline_hits": 182,
+    "variant_hits": 183,
+    "full_hits": 182,
+    "baseline_accuracy": 0.9479166666666666,
+    "variant_accuracy": 0.953125,
+    "delta_percentage_points": 0.5208333333333334,
+    "gains": 1,
+    "losses": 0,
+    "net_gain": 1,
+    "exact_one_sided_p": 0.5,
+    "coordinate_changed": 6,
+    "coordinates_unchanged": 186,
+    "change_categories": {
+      "improved": 1,
+      "regressed": 0,
+      "changed_both_correct": 4,
+      "changed_both_wrong": 1
+    },
+    "unchanged_both_correct": 178,
+    "unchanged_both_wrong": 8,
+    "full_point_difference_count": 0,
+    "crop_recoveries_when_full_wrong": 4,
+    "model_generate_calls": 731,
+    "candidate_count": 539,
+    "predictions_sha256": "343ab198715f012191c3b95dbd7345f68c0b479a3e1a38ae7cc712f13b0ca615",
+    "by_partition": {
+      "old64": {
+        "total": 64,
+        "baseline_hits": 59,
+        "variant_hits": 60,
+        "full_hits": 61,
+        "baseline_accuracy": 0.921875,
+        "variant_accuracy": 0.9375,
+        "delta_percentage_points": 1.5625,
+        "gains": 1,
+        "losses": 0,
+        "net_gain": 1,
+        "exact_one_sided_p": 0.5,
+        "coordinate_changed": 2,
+        "coordinates_unchanged": 62,
+        "change_categories": {
+          "improved": 1,
+          "regressed": 0,
+          "changed_both_correct": 1,
+          "changed_both_wrong": 0
+        },
+        "unchanged_both_correct": 58,
+        "unchanged_both_wrong": 4,
+        "full_point_difference_count": 0,
+        "crop_recoveries_when_full_wrong": 0
+      },
+      "new128": {
+        "total": 128,
+        "baseline_hits": 123,
+        "variant_hits": 123,
+        "full_hits": 121,
+        "baseline_accuracy": 0.9609375,
+        "variant_accuracy": 0.9609375,
+        "delta_percentage_points": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "net_gain": 0,
+        "exact_one_sided_p": 1.0,
+        "coordinate_changed": 4,
+        "coordinates_unchanged": 124,
+        "change_categories": {
+          "improved": 0,
+          "regressed": 0,
+          "changed_both_correct": 3,
+          "changed_both_wrong": 1
+        },
+        "unchanged_both_correct": 120,
+        "unchanged_both_wrong": 4,
+        "full_point_difference_count": 0,
+        "crop_recoveries_when_full_wrong": 4
+      }
+    }
+  },
+  "cases": [
+    {
+      "campaign": "four-gpu-v1",
+      "variant": "marginal_coverage",
+      "dataset": "ScreenSpot-v2",
+      "phase": "dev",
+      "partition": "old64",
+      "case_id": "v2-316",
+      "source_index": 316,
+      "cluster_id": "5f4ac7306c2a2aabedf7d0aaefbe9aca349b89beea64c1b93f2864d32fdd37d6",
+      "instruction": "add current webpage to favourites",
+      "image_filename": "pc_krzgko.png",
+      "baseline_point": [
+        87,
+        46
+      ],
+      "variant_point": [
+        2271,
+        90
+      ],
+      "baseline_correct": false,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "improved",
+      "bbox_xyxy": [
+        2262,
+        78,
+        2292,
+        106
+      ],
+      "coordinate_delta": [
+        2184,
+        44
+      ],
+      "euclidean_displacement": 2184.4431784782137,
+      "common_full_point": [
+        2265,
+        90
+      ],
+      "variant_full_point": [
+        2265,
+        90
+      ],
+      "common_full_correct": true,
+      "variant_full_correct": true,
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "e45de21a8056e23b4cbaf209ef97d1f6355b760f4e83a214612188ea5e55543b",
+      "image_encoded_sha256": "92bb3eb740e4de358dd750231014ead92667b59c959487ffec2bde38d7984407",
+      "image_rgb_sha256": "51ed210cf745482439a1eccd67a91a079784e9356d334e45b25c955f409980ef"
+    },
+    {
+      "campaign": "four-gpu-v1",
+      "variant": "marginal_coverage",
+      "dataset": "ScreenSpot-v2",
+      "phase": "dev",
+      "partition": "old64",
+      "case_id": "v2-430",
+      "source_index": 430,
+      "cluster_id": "014952e9758fbecbdd78154e759c37d761013410b09c2d6204b0940639c01fcb",
+      "instruction": "view vedio games",
+      "image_filename": "web_55e57d6e-0cb0-4024-b89f-89a3c594f20e.png",
+      "baseline_point": [
+        1554,
+        412
+      ],
+      "variant_point": [
+        1551,
+        413
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        1440,
+        362,
+        1689,
+        465
+      ],
+      "coordinate_delta": [
+        -3,
+        1
+      ],
+      "euclidean_displacement": 3.1622776601683795,
+      "common_full_point": [
+        1566,
+        413
+      ],
+      "variant_full_point": [
+        1566,
+        413
+      ],
+      "common_full_correct": true,
+      "variant_full_correct": true,
+      "source_annotation_file": "screenspot_web_v2.json",
+      "source_annotation_sha256": "5c8c96b339639f4f1e661e0b82c15e132224750f1bac89daa730780dd3742dad",
+      "image_encoded_sha256": "468722cf3442d5088cc2a8ea2f82a694d55641bba8c34b0735f8dfdfec872bbb",
+      "image_rgb_sha256": "e49cd339ad11269bf250517c3fdb5a90f57b85496c2cdc6a9d57d56d8a3cd63d"
+    },
+    {
+      "campaign": "four-gpu-v1",
+      "variant": "marginal_coverage",
+      "dataset": "ScreenSpot-v2",
+      "phase": "dev",
+      "partition": "new128",
+      "case_id": "v2-752",
+      "source_index": 752,
+      "cluster_id": "463134905d68af4d506cb9ab4fca0190023c6e5f166ed9960577b3834bc96f68",
+      "instruction": "view more details about ResearchGate",
+      "image_filename": "web_nzts74.png",
+      "baseline_point": [
+        1271,
+        966
+      ],
+      "variant_point": [
+        1262,
+        963
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        1244,
+        937,
+        1495,
+        1016
+      ],
+      "coordinate_delta": [
+        -9,
+        -3
+      ],
+      "euclidean_displacement": 9.486832980505138,
+      "common_full_point": [
+        1274,
+        964
+      ],
+      "variant_full_point": [
+        1274,
+        964
+      ],
+      "common_full_correct": true,
+      "variant_full_correct": true,
+      "source_annotation_file": "screenspot_web_v2.json",
+      "source_annotation_sha256": "7759a257fa8e265ca5a65481c22e8b6b0749d74b4fa11ba15bf275d2a4f84c6f",
+      "image_encoded_sha256": "b1ad0622beae5df578b429ba325d6a3ef8b725fdfb13a959a73b79d52932d337",
+      "image_rgb_sha256": "4568b37f51ed41af9a6c7d6963ada11ada727afad1b159cf1320cac9832af956"
+    },
+    {
+      "campaign": "four-gpu-v1",
+      "variant": "marginal_coverage",
+      "dataset": "ScreenSpot-v2",
+      "phase": "dev",
+      "partition": "new128",
+      "case_id": "v2-176",
+      "source_index": 176,
+      "cluster_id": "4b2c307eb3671bfeacb4832f08cca6c90e0778e7e5f3c3c5ad7f502487ddfe82",
+      "instruction": "open siri",
+      "image_filename": "pc_819d6d6a-0ea9-46e0-869d-e17d271381ca.png",
+      "baseline_point": [
+        520,
+        36
+      ],
+      "variant_point": [
+        13,
+        0
+      ],
+      "baseline_correct": false,
+      "variant_correct": false,
+      "coordinate_changed": true,
+      "change_category": "changed_both_wrong",
+      "bbox_xyxy": [
+        987,
+        13,
+        1047,
+        61
+      ],
+      "coordinate_delta": [
+        -507,
+        -36
+      ],
+      "euclidean_displacement": 508.2764995551142,
+      "common_full_point": [
+        518,
+        35
+      ],
+      "variant_full_point": [
+        518,
+        35
+      ],
+      "common_full_correct": false,
+      "variant_full_correct": false,
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "9718b509777eed7a5244a033174505ecf238ff86fc42f08be24d6d53b9b6b3a9",
+      "image_encoded_sha256": "f07cee9cae3a748a6fc17870f6054f2fc753a7902e57c584f9901aabeb0cd2c9",
+      "image_rgb_sha256": "03089dc439ccaff43d7d3d3097a14c7f78fdbc5077584587e14d7561020afd95"
+    },
+    {
+      "campaign": "four-gpu-v1",
+      "variant": "marginal_coverage",
+      "dataset": "ScreenSpot-v2",
+      "phase": "dev",
+      "partition": "new128",
+      "case_id": "v2-331",
+      "source_index": 331,
+      "cluster_id": "598aadcfb858f8921a0a3e8e2a39c20a4b35482087d35915e9565bca17937af6",
+      "instruction": "view more information about bomber",
+      "image_filename": "pc_z7ydq8.png",
+      "baseline_point": [
+        1533,
+        716
+      ],
+      "variant_point": [
+        1535,
+        741
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        1466,
+        644,
+        1613,
+        780
+      ],
+      "coordinate_delta": [
+        2,
+        25
+      ],
+      "euclidean_displacement": 25.079872407968907,
+      "common_full_point": [
+        1538,
+        712
+      ],
+      "variant_full_point": [
+        1538,
+        712
+      ],
+      "common_full_correct": true,
+      "variant_full_correct": true,
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "f1d37dde6891a616375efed63c28201a2ab958d120ca3ca309681a98be5081da",
+      "image_encoded_sha256": "63d302f70f64e3a021f670d346c8756dd8fce7e7dbdaa16d175bb79c9254b3a7",
+      "image_rgb_sha256": "e3d72c12af1160a63589d2c49150a2fb20f3db7f29533c7eddb1d751a8633220"
+    },
+    {
+      "campaign": "four-gpu-v1",
+      "variant": "marginal_coverage",
+      "dataset": "ScreenSpot-v2",
+      "phase": "dev",
+      "partition": "new128",
+      "case_id": "v2-265",
+      "source_index": 265,
+      "cluster_id": "eb8a1efb84a177167652c464300b6f777b8de81e2e4525ec8ae6dd88712afae1",
+      "instruction": "add a screenshot",
+      "image_filename": "pc_00b0c9f6-b24f-4bff-b492-12117b50e63b.png",
+      "baseline_point": [
+        631,
+        311
+      ],
+      "variant_point": [
+        623,
+        327
+      ],
+      "baseline_correct": true,
+      "variant_correct": true,
+      "coordinate_changed": true,
+      "change_category": "changed_both_correct",
+      "bbox_xyxy": [
+        580,
+        258,
+        703,
+        370
+      ],
+      "coordinate_delta": [
+        -8,
+        16
+      ],
+      "euclidean_displacement": 17.88854381999832,
+      "common_full_point": [
+        637,
+        301
+      ],
+      "variant_full_point": [
+        637,
+        301
+      ],
+      "common_full_correct": true,
+      "variant_full_correct": true,
+      "source_annotation_file": "screenspot_desktop_v2.json",
+      "source_annotation_sha256": "472a063bdf0e0d130f8b93ed6589bee3dfdc3f3e4a8d7f976434f8dcac6be136",
+      "image_encoded_sha256": "a59fa4ebf780a111145328d8fcfeb59c04cf6f7bb003da04e57d4e54eccb2f30",
+      "image_rgb_sha256": "3c1819611d868ad011e34a3972ba04acae4a2db0c18a8fa3a4aa7008c9a191b7"
+    }
+  ]
+}
