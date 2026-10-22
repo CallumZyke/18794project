@@ -84,7 +84,8 @@
     "third_party/MVP/repro_tools/test_journal.py": "43cf2475a6ac8f7f8e4475a7120ce2678ad8e93f49f65662bb52023fb4af0f51",
     "third_party/MVP/repro_tools/run_baseline.py": "3ea8b9973cec4134bccc98794ee059e3ba64fa872961cab236d57e8d5a4a3d22",
     "third_party/MVP/repro_tools/pipeline.py": "7b38fbe48dc77ce1fedeb17bc541af3382a22539c0f294cc1b51324fa8b45b2b",
-    "third_party/MVP/repro_tools/validate_run.py": "3b536cb0f07f38a2e4fcb105093e7ea3f4dceac9cfa7e975cb1309fe93c53e9a"
+    "third_party/MVP/repro_tools/validate_run.py": "3b536cb0f07f38a2e4fcb105093e7ea3f4dceac9cfa7e975cb1309fe93c53e9a",
+    "tools/export_four_gpu_cases.py": "63b77d69aa0cbff618b4a70038135ec58739b7254c119d9d2975119442f04d76"
   },
   "baseline_wrappers": {
     "path": "third_party/MVP/repro_tools",
