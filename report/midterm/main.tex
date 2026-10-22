@@ -74,8 +74,8 @@ and (B2) MVP with $K{=}2$ crops, the configuration released by its authors.
 environments and obtain the same total of 1025 correct (64.83\%).
 (2) We show that the two runs disagree on at least 48 individual samples, which sets a
 practical noise floor for judging small improvements.
-(3) We decompose where MVP's extra compute helps and where it hurts, and report three
-training-free modifications to MVP, none of which beat the baseline.
+(3) We decompose where MVP's extra compute helps and where it hurts, and report six
+training-free modifications to MVP, none of which produced a confirmed improvement.
 (4) Based on these findings, we propose a lightweight learned verifier for the second
 half of the project.
 
@@ -124,14 +124,21 @@ used a single Colab A100 with PyTorch SDPA attention, invoking the same script o
 application. Both runs use transformers 4.57.1, the same model revision, and the same
 dataset revision. Run B took 3.56 GPU-hours (about 8.1 s per sample).
 
-\paragraph{Training-free modifications (completed).} All three reuse the B2 pipeline and
-change only how candidates are aggregated or generated:
-\emph{centroid-v1} replaces the selected point with the mean of its group;
-\emph{context-v1} adds one wider ($1.5\times$) view and uses it only to arbitrate among
-existing candidates; \emph{vote-dedup-v1} counts heavily overlapping crops
-($\mathrm{IoU}\ge0.5$) as a single vote. To avoid tuning on the test set, context-v1 and
-vote-dedup-v1 were screened on held-out ScreenSpot-v2 splits under pre-registered gates
-and were only to be run on ScreenSpot-Pro if they passed.
+\paragraph{Training-free modifications (completed).} All six reuse the B2 pipeline and
+the same weights, and change one factor in how candidates are aggregated or generated.
+Aggregation:
+\emph{centroid} replaces the selected point with the mean of its group;
+\emph{vote-dedup} counts heavily overlapping crops ($\mathrm{IoU}\ge0.5$) as a single
+vote. Extra or different views:
+\emph{context} adds one wider ($1.5\times$) view and uses it only to arbitrate among
+existing candidates;
+\emph{marginal-coverage} chooses the second crop to cover high-attention points that the
+first crop missed;
+\emph{half-crop} shrinks each crop from $1288\times728$ to $644\times364$;
+\emph{mean-head} averages attention over heads instead of taking the maximum.
+To avoid tuning on the test set, all but centroid were screened on seen development
+splits of ScreenSpot-v2~\cite{cheng2024seeclick} under pre-registered gates; a variant that
+passes may advance to a sealed confirmation split, and only then to ScreenSpot-Pro.
 
 \section{Results}
 
@@ -217,13 +224,39 @@ generation problem.
   \label{fig:failure}
 \end{figure}
 
-\paragraph{Training-free modifications.} None of the three modifications improved over
-B2. Centroid-v1 changed 1255 final points on ScreenSpot-Pro but only 8 correctness
-outcomes (2 improved, 6 regressed; 1021 vs.\ 1025). Context-v1 left accuracy unchanged on
-its 64-sample development split (59 vs.\ 59) at the cost of one extra call per sample.
-Vote-dedup-v1 scored 121 vs.\ 123 on a 128-sample screening split and failed its gate.
-Per our protocol, neither of the latter two was run on ScreenSpot-Pro. Given the noise
-floor above, all three changes are within cross-environment variation.
+\begin{table}[t]
+  \caption{Training-free modifications to MVP. Each row compares against a baseline run
+  on the same split. Only centroid was evaluated on ScreenSpot-Pro; the others were
+  screened on ScreenSpot-v2 development splits (v2-64, v2-128, and their union v2-192).}
+  \label{tab:variants}
+  \centering
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    Variant & Split & Baseline & Variant & Improved / regressed \\
+    \midrule
+    centroid          & Pro-1581 & 1025 & 1021 & 2 / 6 \\
+    context           & v2-64    &   59 &   59 & 0 / 0 \\
+    vote-dedup        & v2-128   &  123 &  121 & 2 / 4 \\
+    marginal-coverage & v2-192   &  182 &  183 & 1 / 0 \\
+    half-crop         & v2-192   &  182 &  175 & 1 / 8 \\
+    mean-head         & v2-192   &  182 &  182 & 1 / 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Training-free modifications.} Table~\ref{tab:variants} summarizes six
+single-factor changes. Centroid changed 1255 final points on ScreenSpot-Pro but only 8
+correctness outcomes, a net loss of 4. On the development splits, only marginal-coverage
+cleared its gate ($+1$ on v2-192); its sealed confirmation run stopped when the
+pre-registered compute budget was exhausted and was not scored, so it remains
+unconfirmed and was not run on ScreenSpot-Pro. Shrinking the crops was clearly harmful
+($-7$), indicating that each view needs enough surrounding context, and averaging
+attention heads changed 54 points without changing accuracy. Two further observations
+limit what these screens can show. First, every change except half-crop is within the
+cross-environment variation measured above. Second, the ScreenSpot-v2 development
+baseline is already at 94.8\% (182/192), compared with 64.8\% on ScreenSpot-Pro, so the
+development splits leave little room to detect improvements.
 
 \section{Ablation: Can Agreement Decide When to Stop?}
 \label{sec:ablation}
@@ -246,8 +279,9 @@ signals.
 almost entirely from small targets and icons, (2) a fixed number of views is wasted on
 easy samples and occasionally harmful on large targets, (3) 5.6\% of samples are lost at
 the selection step even though a correct candidate exists, and (4) agreement among
-views is a weak signal for deciding when to stop. Rule-based changes to aggregation
-did not move accuracy beyond run-to-run variation.
+views is a weak signal for deciding when to stop. Six rule-based changes to
+aggregation and view selection produced no confirmed gain; the only change larger than
+cross-environment variation, shrinking the crops, made accuracy worse.
 
 \paragraph{Proposed method: a lightweight candidate verifier.} These observations point
 to a single missing component: a cheap model that looks at a candidate point and judges
