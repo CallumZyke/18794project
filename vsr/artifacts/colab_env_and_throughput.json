@@ -1,0 +1,124 @@
+{
+  "timestamp_utc": "2026-11-27T11:20:24.641705+00:00",
+  "n_dev_samples": 36,
+  "gpu_name": "NVIDIA L4",
+  "bf16_supported": true,
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "peft": "0.21.2"
+  },
+  "models": {
+    "grounder": {
+      "id": "Qwen/Qwen3-VL-8B-Instruct",
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "attn_implementation": "sdpa"
+    },
+    "critic": {
+      "id": "microsoft/GUI-Actor-Verifier-2B",
+      "revision": "30dd0db468762d45df20b5a01c4084c5a3ed3ca3",
+      "attn_implementation": "sdpa"
+    }
+  },
+  "coexistence": {
+    "coexistence_mode": "l4_24gb_coexist_8b_cuda_2b_cpu_plus_isolated_gpu_timing",
+    "vram_after_8b_mb": 16732.9,
+    "vram_after_8b_plus_2b_mb": 16732.9,
+    "peak_vram_coexistence_mb": 17888.01,
+    "lm_linear_targets": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "lm_head",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "token_ids": {
+      "pos_ids": [
+        2514,
+        3007,
+        1866,
+        830,
+        20611
+      ],
+      "neg_ids": [
+        4049,
+        3557,
+        3849,
+        895,
+        30351
+      ],
+      "official_pos_ids": [
+        2514
+      ],
+      "official_neg_ids": [
+        4049
+      ]
+    }
+  },
+  "throughput": {
+    "n_dev_samples": 36,
+    "8b_full": {
+      "n": 36,
+      "mean_ms": 6587.511449944448,
+      "median_ms": 7869.792887000017,
+      "p95_ms": 9534.075239749938,
+      "min_ms": 3253.6478060000036,
+      "max_ms": 9632.234365000044,
+      "mean_visual_tokens": 6333.0
+    },
+    "8b_crop": {
+      "n": 36,
+      "mean_ms": 3647.2615462222143,
+      "median_ms": 3674.671648500066,
+      "p95_ms": 3707.1313967499577,
+      "min_ms": 3497.9208590000326,
+      "max_ms": 3719.296952000036,
+      "mean_visual_tokens": 3680.0
+    },
+    "2b_single_crop500": {
+      "n": 36,
+      "mean_ms": 115.73845911112181,
+      "median_ms": 114.85165499993855,
+      "p95_ms": 121.51571625008728,
+      "min_ms": 111.43685199999709,
+      "max_ms": 133.02892100000463
+    },
+    "2b_single_native_full": {
+      "n": 36,
+      "mean_ms": 1490.5398070833182,
+      "median_ms": 1508.667198000012,
+      "p95_ms": 1773.3889774999056,
+      "min_ms": 1348.5714480000297,
+      "max_ms": 1877.6797180000813
+    },
+    "2b_batch8_crop500": {
+      "total_ms": 4701.013131000082,
+      "ms_per_candidate": 130.5836980833356
+    },
+    "2b_lora_step": {
+      "bs1": {
+        "n": 32,
+        "mean_ms": 372.62607200002407,
+        "median_ms": 371.6146315000515,
+        "p95_ms": 379.47868810001637,
+        "min_ms": 367.0615019998422,
+        "max_ms": 381.5906229999655
+      },
+      "bs4": {
+        "n": 16,
+        "mean_ms": 1168.2179510000026,
+        "median_ms": 1161.1903505000782,
+        "p95_ms": 1193.695453000032,
+        "min_ms": 1153.696410000066,
+        "max_ms": 1194.0949990000718
+      },
+      "peak_train_vram_mb": 5518.7,
+      "trainable_params": 18464768,
+      "total_params": 2227024896
+    }
+  }
+}

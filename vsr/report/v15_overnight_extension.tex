@@ -1,0 +1,88 @@
+\section{Extended Study: Crop Resolution Scaling, Progressive Early Exit, and Online Verification}
+\label{sec:overnight}
+
+To evaluate whether $2.0{\times}$ crop upsampling is necessary and whether the learned 2B critic adds value over strong training-free cascades under matched compute budgets, we conducted a paired follow-up study across all $1{,}026$ Fold~1 ($n{=}506$) and Fold~2 ($n{=}520$) queries. All policy thresholds and Pareto operating points were chosen strictly on Fold~1; because Fold~2 was previously observed, all new Fold~2 evaluations below are explicitly reported as \emph{post-hoc exploratory held-out evaluations}. Hardware and timing regimes are strictly separated: paired multi-zoom replay ran homogeneously on \texttt{NVIDIA L4} ($22.56\,\text{GiB}$), whereas live end-to-end wall-clock profiling and complementarity pilots ran on \texttt{NVIDIA A100-SXM4-40GB} ($39.49\,\text{GiB}$).
+
+\subsection{Resolution Scaling (\texorpdfstring{$1.0{\times}$ vs.\ $1.5{\times}$ vs.\ $2.0{\times}$}{1.0x vs. 1.5x vs. 2.0x}) and Progressive Hybrid Early Exit}
+\label{sec:zoom}
+
+A live $40$-sample L4 consistency audit against historical A100 cached coordinates showed $57/80$ ($71.25\%$) exact $2.0{\times}$ crop matches and legacy integer-floor (\texttt{pred // 2}) vs.\ float-rounding differences ($2{,}978/3{,}162$ sub-2\,px coordinate shifts; $2/520$ Fold~2 crop label flips, changing $2.0{\times}$ \texttt{MVP-Merged} from $61.54\%$ to $61.35\%$ with Oracle unchanged at $67.88\%$). We therefore re-ran all three zoom scales ($1.0{\times}$: $920$ crop tokens; $1.5{\times}$: $2{,}040$ tokens; $2.0{\times}$: $3{,}680$ tokens) paired on the same \texttt{NVIDIA L4} GPU across all $1{,}026$ queries with all three LoRA seeds (\texttt{42, 1024, 2026}), freezing crop boxes and greedy decoding. Beyond \texttt{Original VSR} ($1{\times}/3{\times}$), we evaluate \texttt{Prog-VSR Hybrid}, which adds an intermediate $2{\times}$ exit after Crop~\#1 when either the critic score exceeds $\tau_2$ or Crop~\#1 agrees with Call~\#1 within $14\,\text{px}$ and exceeds $\tau_{2\text{-agree}}$.
+
+\begin{table}[t]
+  \caption{Post-hoc exploratory Fold~2 ($n{=}520$, $10$ unseen groups) resolution scaling and matched-budget comparison under homogeneous \texttt{NVIDIA L4} stage-replay timing (separate from historical L4 analytical estimates in Table~\ref{tab:main_results} and live \texttt{A100-40GB} timings in Table~\ref{tab:online_a100}). All thresholds are fixed or selected strictly on Fold~1 ($n{=}506$). McNemar $p$-values (3-seed \texttt{med/maj}) and 10-group Bootstrap 95\% CIs are relative to $2.0{\times}$ \texttt{MVP-Merged}.}
+  \label{tab:zoom_pareto}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.0pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}llrrrrrrrrr@{}}
+    \toprule
+    Zoom & Method (Threshold Regime) & Crop Hit & Oracle & Fold~2 Acc (\%) & 8B / 2B & Vis.\ Tok & L4 Replay (s) & W/L vs.\ $2{\times}$ MVP & McNemar $p$ & 95\% CI (pp) \\
+    \midrule
+    $1.0{\times}$ & \texttt{B0} Single-View & N/A & N/A & 49.62 & 1.00 / 0.00 & 4,492 & 4.392 & 17W/79L & $9.9{\times}10^{-11}$ & $[-16.9, -6.5]$ \\
+    $1.0{\times}$ & \texttt{MVP-Merged} ($3{\times}$) & 55.58 & 63.27 & 56.92 & 3.00 / 0.00 & 6,332 & 6.829 & 11W/35L & $0.0005$ & $[-6.9, -2.8]$ \\
+    $1.0{\times}$ & \texttt{B4+B2} ($100\,\text{px}$, ${-}0.167$) & 55.58 & 63.27 & 57.12 & 2.18 / 0.00 & 5,580 & 5.833 & 13W/36L & $0.0014$ & $[-7.0, -2.3]$ \\
+    $1.0{\times}$ & \texttt{Prog-VSR Hybrid} ($0.77|0.57|0.46$) & 55.58 & 63.27 & 57.44$\pm$0.11 & 2.23 / 2.21 & 6,341 & 6.204 & 21.7W/43.0L & $0.010 / 0.013$ & $[-7.0, -1.5]$ \\
+    \midrule
+    $1.5{\times}$ & \texttt{MVP-Merged} ($3{\times}$) & 59.90 & 67.12 & 60.19 & 3.00 / 0.00 & 8,572 & 8.609 & 8W/15L & $0.210$ & $[-3.4, +0.9]$ \\
+    $1.5{\times}$ & \texttt{B4+B2} ($14\,\text{px}$, ${-}0.167$) & 59.90 & 67.12 & 60.00 & 2.50 / 0.00 & 7,544 & 7.549 & 9W/17L & $0.169$ & $[-4.0, +1.0]$ \\
+    $1.5{\times}$ & \texttt{B4+B2} ($100\,\text{px}$, ${-}0.167$) & 59.90 & 67.12 & 59.42 & 2.20 / 0.00 & 6,936 & 6.919 & 10W/21L & $0.071$ & $[-4.8, +0.7]$ \\
+    \textbf{$1.5{\times}$} & \textbf{\texttt{Prog-VSR Hybrid} ($0.77|0.57|0.46$)} & 59.90 & 67.12 & \textbf{60.71$\pm$0.22} & \textbf{2.22 / 2.19} & \textbf{7,691} & \textbf{7.264} & 21.0W/25.3L & $0.560 / 0.666$ & $[-3.5, +1.8]$ \\
+    \midrule
+    $2.0{\times}$ & \texttt{MVP-Merged} ($3{\times}$, Ref.) & 61.44 & 67.88 & 61.54 & 3.00 / 0.00 & 11,852 & 11.565 & 0W/0L & $1.000$ & $[0.0, 0.0]$ \\
+    $2.0{\times}$ & \texttt{B4+B2} ($14\,\text{px}$, ${-}0.167$) & 61.44 & 67.88 & 61.35 & 2.47 / 0.00 & 9,899 & 9.663 & 1W/2L & $1.000$ & $[-0.8, +0.4]$ \\
+    $2.0{\times}$ & \texttt{B4+B2} ($100\,\text{px}$, ${-}0.167$) & 61.44 & 67.88 & 60.96 & 2.19 / 0.00 & 8,887 & 8.675 & 1W/4L & $0.375$ & $[-1.6, +0.4]$ \\
+    $2.0{\times}$ & \texttt{Original VSR} ($0.77$) & 61.44 & 67.88 & 61.54$\pm$0.33 & 2.49 / 2.41 & 10,755 & 10.025 & 19.3W/19.3L & $1.00 / 1.00$ & $[-2.2, +2.4]$ \\
+    \textbf{$2.0{\times}$} & \textbf{\texttt{Prog-VSR} (F1 Budget $0.70|0.35|0.30$)} & 61.44 & 67.88 & \textbf{61.54$\pm$0.33} & \textbf{1.98 / 1.96} & \textbf{8,735} & \textbf{8.149} & 19.3W/19.3L & $1.00 / 1.00$ & $[-2.3, +2.4]$ \\
+    \midrule
+    $2.0{\times}$ & Raw Candidate Oracle ($2.0{\times}$) & 61.44 & 67.88 & 67.88 & 3.00 / 0.00 & 11,852 & 11.565 & 33W/0L & $2.3{\times}10^{-10}$ & $[+3.7, +9.3]$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/v15_pareto_l4_latency.png}
+  \caption{Paired multi-zoom Pareto frontier under homogeneous \texttt{NVIDIA L4} stage-replay latency: Fold~1 selection ($n{=}506$, left) and post-hoc exploratory Fold~2 evaluation ($n{=}520$, right). Stars mark \texttt{Prog-VSR Hybrid} across $1.0{\times}$ (blue), $1.5{\times}$ (teal), and $2.0{\times}$ (orange).}
+  \label{fig:v15_pareto_l4}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/v15_size_ui_breakdown.png}
+  \caption{Post-hoc exploratory Fold~2 accuracy of \texttt{Prog-VSR Hybrid} by (a) target area ratio and (b) UI type (\texttt{Text} vs.\ \texttt{Icon}). Unscaled $1.0{\times}$ crops lose $8.1\,\text{pp}$ on tiny targets ($<0.015\%$) and $7.6\,\text{pp}$ on icons vs.\ $1.5{\times}$, whereas $1.5{\times}$ recovers nearly all of $2.0{\times}$'s gain.}
+  \label{fig:v15_size_ui}
+\end{figure}
+
+Table~\ref{tab:zoom_pareto} and Figures~\ref{fig:v15_pareto_l4}--\ref{fig:v15_size_ui} establish two core findings:
+(1) \emph{$1.0{\times}$ degrades tiny targets and icons, whereas $1.5{\times}$ is the Pareto sweet spot.} Unscaled $1.0{\times}$ drops \texttt{Prog-VSR Hybrid} to $57.44\%$ ($p{=}0.010\text{--}0.013$ vs.\ $2.0{\times}$ MVP), losing $-8.1\,\text{pp}$ on tiny targets ($<0.015\%$: $22.6\%$ vs.\ $30.7\%$ at $1.5{\times}$ and $32.9\%$ at $2.0{\times}$) and $-7.6\,\text{pp}$ on icons ($25.7\%$ vs.\ $33.3\%$ and $34.5\%$). Conversely, $1.5{\times}$ \texttt{Prog-VSR Hybrid} reaches $60.71{\pm}0.22\%$ while cutting replay latency by $37.2\%$ ($11.565{\to}7.264\,\text{s}$) and visual tokens by $35.1\%$ ($11{,}852{\to}7{,}691$), with no statistically significant difference detected vs.\ $2.0{\times}$ MVP ($p{=}0.560/0.666$, CI $[-3.5, +1.8]\,\text{pp}$; comparable accuracy under current sample size, not proof of equivalence).
+(2) \emph{Where the learned 2B critic beats relaxed heuristics.} Widening \texttt{B4+B2} agreement from $14\,\text{px}$ to $100\,\text{px}$ causes premature exits on dense icon clusters ($14 < d_{01} \le 100\,\text{px}$), dropping accuracy from $60.65\%$ to $58.71\%$ at $1.5{\times}$ ($+1/{-}4$, $4$ Type~A drifts) and $64.58\%$ to $63.19\%$ at $2.0{\times}$ ($+0/{-}2$); the 2B critic rescues $4/4$ and $2/2$ of these drifts. At $2.0{\times}$, Fold-1 budget-recalibrated \texttt{Prog-VSR Hybrid} ($0.70|0.35|0.30$) preserves $61.54{\pm}0.33\%$ at $1.98{\times}$ 8B calls ($8{,}735$ tokens, $8.149\,\text{s}$), outperforming $2.0{\times}$ \texttt{B4+B2} ($100\,\text{px}$: $60.96\%$, $8{,}887$ tokens, $8.675\,\text{s}$) on accuracy, tokens, and latency simultaneously.
+
+\subsection{Live Online \texttt{A100-40GB} Wall-Clock Validation and Complementarity Pilot}
+\label{sec:online_p1}
+
+To measure actual wall-clock latency without offline replay assumptions, we executed live synchronized runs on \texttt{NVIDIA A100-SXM4-40GB} ($39.49\,\text{GiB}$, zero CPU-offload overhead) over a stratified $45$-query Fold~1 slice ($15$ control, $15$ MVP-rescued, $15$ covered Type~C; Table~\ref{tab:online_a100}). On this slice, $1.5{\times}$ \texttt{Prog-VSR Hybrid} reduces mean wall-clock latency by $24.2\%$ vs.\ $2.0{\times}$ \texttt{MVP-Merged} ($5.764{\to}4.368\,\text{s}$), while revealing a practical trade-off: when 8B crops run quickly on A100, $2.38$ 2B critic passes add $+466.8\,\text{ms}$ mean latency over \texttt{1.5x B4+B2} ($100\,\text{px}$, $3.901\,\text{s}$). On cross-model complementarity, \texttt{microsoft/GUI-Actor-7B-Qwen2.5-VL} scores $16/45$ ($35.56\%$, $5.20\,\text{s}$), delivering $0/15$ unique Type~C rescues and $13$ regressions vs.\ $1.5{\times}$ \texttt{Prog-VSR} ($5/15$ on correct controls), ruling out naive fallback to this 7B model. A \texttt{Qwen3-VL-32B-Instruct} pilot was skipped under protocol because unquantized BF16 ($\sim 75\,\text{GiB}$) exceeds $39.49\,\text{GiB}$ VRAM without installing a new quantization stack.
+
+\begin{table}[t]
+  \caption{Live end-to-end wall-clock latency (\texttt{NVIDIA A100-SXM4-40GB}, $n{=}45$ stratified Fold~1 subset) and \texttt{GUI-Actor-7B} complementarity pilot. Strictly separate from Stage~2 \texttt{NVIDIA L4} replay timings.}
+  \label{tab:online_a100}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.4pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lrrrrrrl@{}}
+    \toprule
+    Method (\texttt{A100-40GB}, $n{=}45$ Fold~1) & Acc & 8B / 2B & Mean (ms) & P50 (ms) & P95 (ms) & $L_{\text{refine}}$ Mean & Strata (Ctrl/Resc/TC) \\
+    \midrule
+    \texttt{Single-View (B0)} & 15/45 (33.3\%) & 1.00 / 0.00 & 2,507.6 & 2,859.2 & 3,654.4 & 0.0 & 15 / 0 / 0 \\
+    \texttt{1.5x B4+B2} ($100\,\text{px}, {-}0.167$) & 28/45 (62.2\%) & 2.27 / 0.00 & \textbf{3,901.3} & \textbf{3,994.0} & \textbf{5,449.0} & \textbf{1,393.7} & 15 / 11 / 2 \\
+    \texttt{1.5x B4+B2} ($14\,\text{px}, {-}0.167$) & 28/45 (62.2\%) & 2.60 / 0.00 & 4,265.5 & 4,143.4 & 5,792.9 & 1,757.9 & 15 / 11 / 2 \\
+    \texttt{1.5x Prog-VSR Hybrid} (\texttt{seed42}) & 26/45 (57.8\%) & 2.40 / 2.38 & 4,368.1 & 4,305.4 & 6,297.5 & 1,860.5 & 14 / 10 / 2 \\
+    \texttt{1.5x MVP-Merged} ($3{\times}$) & 28/45 (62.2\%) & 3.00 / 0.00 & 4,702.3 & 5,073.1 & 5,857.9 & 2,194.7 & 15 / 11 / 2 \\
+    \texttt{2.0x Prog-VSR} ($0.70|0.35|0.30$) & 26/45 (57.8\%) & 2.18 / 2.13 & 4,722.4 & 4,971.8 & 7,236.7 & 2,214.8 & 15 / 11 / 0 \\
+    \texttt{2.0x MVP-Merged} ($3{\times}$) & 30/45 (66.7\%) & 3.00 / 0.00 & 5,764.2 & 6,146.0 & 6,914.1 & 3,256.5 & 15 / 15 / 0 \\
+    \midrule
+    \texttt{GUI-Actor-7B-Qwen2.5-VL} (Pilot) & 16/45 (35.6\%) & 1.00 (7B) & 5,200.6 & 5,697.1 & 6,076.7 & -- & 0/15 TC rescues \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

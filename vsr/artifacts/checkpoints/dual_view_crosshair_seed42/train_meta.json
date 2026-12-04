@@ -1,0 +1,63 @@
+{
+  "model_path": "/content/models/GUI-Actor-Verifier-2B",
+  "model_type": "qwen2_vl",
+  "view_mode": "dual_view_crosshair",
+  "seed": 42,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "exclude_modules": [],
+  "dtype": "bfloat16",
+  "epochs": 2,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "lr": 5e-05,
+  "optimizer_steps": 156,
+  "epoch_losses": [
+    0.6217055569853513,
+    0.35987717786263074
+  ],
+  "peak_vram_mb": 6605.38427734375,
+  "token_ids": {
+    "pos_ids": [
+      2514,
+      3007,
+      1866,
+      830,
+      20611
+    ],
+    "neg_ids": [
+      4049,
+      3557,
+      3849,
+      895,
+      30351
+    ],
+    "official_pos_ids": [
+      2514
+    ],
+    "official_neg_ids": [
+      4049
+    ]
+  },
+  "data_stats": {
+    "total_examples": 1238,
+    "unique_samples": 555,
+    "positives": 619,
+    "negatives": 619,
+    "pos_neg_ratio": 1.0,
+    "shared_hallucination_negatives": 120,
+    "b3_hard_fp_negatives": 450
+  },
+  "trainable_params": 18464768,
+  "total_params": 2227024896
+}

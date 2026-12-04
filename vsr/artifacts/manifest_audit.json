@@ -1,0 +1,269 @@
+{
+  "total_samples": 1581,
+  "unique_sample_ids": 1581,
+  "unique_img_filenames": 1581,
+  "basename_collision_count": 1,
+  "basename_collisions": {
+    "screenshot_2024-12-02_13-27-03.png": [
+      {
+        "sample_id": "blender_windows_26",
+        "app_group": "blender_windows",
+        "img_filename": "blender_windows/screenshot_2024-12-02_13-27-03.png",
+        "img_size": [
+          2560,
+          1440
+        ]
+      },
+      {
+        "sample_id": "excel_macos_33",
+        "app_group": "excel_macos",
+        "img_filename": "excel_mac/screenshot_2024-12-02_13-27-03.png",
+        "img_size": [
+          3456,
+          2234
+        ]
+      }
+    ]
+  },
+  "fold_counts": {
+    "0": 555,
+    "1": 506,
+    "2": 520
+  },
+  "dev_count": 1061,
+  "holdout_count": 520,
+  "per_app_counts": {
+    "android_studio_macos": 80,
+    "autocad_windows": 34,
+    "blender_windows": 71,
+    "davinci_macos": 44,
+    "eviews_windows": 50,
+    "excel_macos": 64,
+    "fruitloops_windows": 57,
+    "illustrator_windows": 31,
+    "inventor_windows": 70,
+    "linux_common_linux": 50,
+    "macos_common_macos": 65,
+    "matlab_macos": 93,
+    "origin_windows": 62,
+    "photoshop_windows": 51,
+    "powerpoint_windows": 82,
+    "premiere_windows": 52,
+    "pycharm_macos": 78,
+    "quartus_windows": 45,
+    "solidworks_windows": 77,
+    "stata_windows": 49,
+    "unreal_engine_windows": 35,
+    "vivado_windows": 80,
+    "vmware_macos": 41,
+    "vscode_macos": 55,
+    "windows_common_windows": 81,
+    "word_macos": 84
+  },
+  "baseline_metrics": {
+    "b0_full_correct": 864,
+    "b0_full_accuracy": 0.5464895635673624,
+    "b1_mvp_correct": 1025,
+    "b1_mvp_accuracy": 0.6483238456672992,
+    "oracle_raw_correct": 1114,
+    "oracle_raw_accuracy": 0.704617330803289,
+    "augmented_oracle_correct": 1114,
+    "augmented_oracle_accuracy": 0.704617330803289,
+    "p_mvp_correct_and_all_raw_wrong": 0.0,
+    "mvp_correct_and_all_raw_wrong_count": 0
+  },
+  "error_breakdown": {
+    "both_correct": 821,
+    "rescued_by_mvp": 204,
+    "broken_by_mvp": 43,
+    "selection_miss": 46,
+    "both_wrong": 467
+  },
+  "fold_error_breakdown": {
+    "0": {
+      "both_correct": 326,
+      "rescued_by_mvp": 68,
+      "broken_by_mvp": 15,
+      "selection_miss": 13,
+      "both_wrong": 133
+    },
+    "1": {
+      "both_correct": 257,
+      "rescued_by_mvp": 56,
+      "broken_by_mvp": 10,
+      "selection_miss": 16,
+      "both_wrong": 167
+    },
+    "2": {
+      "both_correct": 238,
+      "rescued_by_mvp": 80,
+      "broken_by_mvp": 18,
+      "selection_miss": 17,
+      "both_wrong": 167
+    }
+  },
+  "type_c_coverage": {
+    "total_type_c": 467,
+    "center_in_crop_covered": 256,
+    "center_in_crop_missed": 211,
+    "bbox_intersect_covered": 261,
+    "full_contain_covered": 250
+  },
+  "edge_case_audit": {
+    "largest_group_ne_groups0_count": 232,
+    "centroid_vs_final_diff_count": 7,
+    "centroid_vs_final_diffs": [
+      {
+        "sample_id": "matlab_macos_73",
+        "centroid_point": [
+          901.3333333333334,
+          89.33333333333333
+        ],
+        "centroid_in_bbox": false,
+        "final_point": [
+          901,
+          91
+        ],
+        "final_in_bbox": true,
+        "target_bbox": [
+          872,
+          91,
+          948,
+          115
+        ]
+      },
+      {
+        "sample_id": "photoshop_windows_1",
+        "centroid_point": [
+          19.0,
+          404.0
+        ],
+        "centroid_in_bbox": true,
+        "final_point": [
+          18,
+          398
+        ],
+        "final_in_bbox": false,
+        "target_bbox": [
+          4,
+          403,
+          37,
+          428
+        ]
+      },
+      {
+        "sample_id": "photoshop_windows_36",
+        "centroid_point": [
+          17.5,
+          535.5
+        ],
+        "centroid_in_bbox": true,
+        "final_point": [
+          15,
+          532
+        ],
+        "final_in_bbox": false,
+        "target_bbox": [
+          4,
+          533,
+          34,
+          556
+        ]
+      },
+      {
+        "sample_id": "vscode_macos_41",
+        "centroid_point": [
+          1475.0,
+          1206.5
+        ],
+        "centroid_in_bbox": false,
+        "final_point": [
+          1478,
+          1208
+        ],
+        "final_in_bbox": true,
+        "target_bbox": [
+          1478,
+          1203,
+          1491,
+          1216
+        ]
+      },
+      {
+        "sample_id": "vscode_macos_50",
+        "centroid_point": [
+          1130.6666666666667,
+          477.3333333333333
+        ],
+        "centroid_in_bbox": false,
+        "final_point": [
+          1128,
+          479
+        ],
+        "final_in_bbox": true,
+        "target_bbox": [
+          1110,
+          478,
+          1159,
+          491
+        ]
+      },
+      {
+        "sample_id": "excel_macos_63",
+        "centroid_point": [
+          469.5,
+          178.0
+        ],
+        "centroid_in_bbox": false,
+        "final_point": [
+          476,
+          184
+        ],
+        "final_in_bbox": true,
+        "target_bbox": [
+          470,
+          173,
+          492,
+          198
+        ]
+      },
+      {
+        "sample_id": "eviews_windows_20",
+        "centroid_point": [
+          1074.0,
+          741.0
+        ],
+        "centroid_in_bbox": true,
+        "final_point": [
+          1072,
+          735
+        ],
+        "final_in_bbox": false,
+        "target_bbox": [
+          1017,
+          738,
+          1152,
+          758
+        ]
+      }
+    ],
+    "out_of_bounds_target_bboxes": [
+      {
+        "sample_id": "inventor_windows_60",
+        "target_bbox": [
+          135,
+          -1,
+          151,
+          19
+        ],
+        "img_size": [
+          3840,
+          1080
+        ]
+      }
+    ]
+  },
+  "image_disk_audit": {
+    "checked": false
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "variant": "dual_view_crosshair",
+  "model_path": "/content/models/GUI-Actor-Verifier-2B",
+  "view_mode": "dual_view_crosshair",
+  "fold1_samples": 506,
+  "fold1_unique_candidates": 1802,
+  "t_opt": 1.7719073444935531,
+  "t_opt_full_only": 1.6271383512548465,
+  "fold1_selection_acc_raw3": 0.6245059288537549,
+  "fold1_auroc": 0.8428376976925072,
+  "fold1_auprc": 0.8857390580336948,
+  "fold1_nll_before": 0.5584990314053958,
+  "fold1_nll_after": 0.5024484336310541,
+  "fold1_ece_before": 0.1194913777952431,
+  "fold1_ece_after": 0.0904055492721668,
+  "fold1_brier_before": 0.17412985723345864,
+  "fold1_brier_after": 0.1646062627451955,
+  "before_calibration": {
+    "n": 1802,
+    "base_rate": 0.611542730299667,
+    "mean_prob": 0.5249243888532641,
+    "auroc": 0.8428376976925072,
+    "auprc": 0.8857390580336948,
+    "nll": 0.5584990314053958,
+    "ece": 0.1194913777952431,
+    "brier": 0.17412985723345864
+  },
+  "after_calibration": {
+    "n": 1802,
+    "base_rate": 0.611542730299667,
+    "mean_prob": 0.5211371810275002,
+    "auroc": 0.8428376976925072,
+    "auprc": 0.8857390580336948,
+    "nll": 0.5024484336310541,
+    "ece": 0.0904055492721668,
+    "brier": 0.1646062627451955
+  },
+  "short_key": "dual_view",
+  "model_id": "microsoft/GUI-Actor-Verifier-2B",
+  "model_revision": "30dd0db468762d45df20b5a01c4084c5a3ed3ca3",
+  "train_time_sec": 1951.74,
+  "train_meta": {
+    "model_path": "/content/models/GUI-Actor-Verifier-2B",
+    "model_type": "qwen2_vl",
+    "view_mode": "dual_view_crosshair",
+    "seed": 42,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "exclude_modules": [],
+    "dtype": "bfloat16",
+    "epochs": 2,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "lr": 5e-05,
+    "optimizer_steps": 156,
+    "epoch_losses": [
+      0.6217055569853513,
+      0.35987717786263074
+    ],
+    "peak_vram_mb": 6605.38427734375,
+    "token_ids": {
+      "pos_ids": [
+        2514,
+        3007,
+        1866,
+        830,
+        20611
+      ],
+      "neg_ids": [
+        4049,
+        3557,
+        3849,
+        895,
+        30351
+      ],
+      "official_pos_ids": [
+        2514
+      ],
+      "official_neg_ids": [
+        4049
+      ]
+    },
+    "data_stats": {
+      "total_examples": 1238,
+      "unique_samples": 555,
+      "positives": 619,
+      "negatives": 619,
+      "pos_neg_ratio": 1.0,
+      "shared_hallucination_negatives": 120,
+      "b3_hard_fp_negatives": 450
+    },
+    "trainable_params": 18464768,
+    "total_params": 2227024896
+  }
+}

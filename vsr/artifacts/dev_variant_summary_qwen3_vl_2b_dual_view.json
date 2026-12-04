@@ -1,0 +1,105 @@
+{
+  "variant": "qwen3_vl_2b_dual_view",
+  "model_path": "/content/models/Qwen3-VL-2B-Instruct",
+  "view_mode": "dual_view_crosshair",
+  "fold1_samples": 506,
+  "fold1_unique_candidates": 1802,
+  "t_opt": 1.3669647251986752,
+  "t_opt_full_only": 1.211469297148064,
+  "fold1_selection_acc_raw3": 0.6205533596837944,
+  "fold1_auroc": 0.8309307752138968,
+  "fold1_auprc": 0.8858827170012418,
+  "fold1_nll_before": 0.5481290754597243,
+  "fold1_nll_after": 0.5351965863251759,
+  "fold1_ece_before": 0.11938463749569397,
+  "fold1_ece_after": 0.12066085712111409,
+  "fold1_brier_before": 0.17882331844859892,
+  "fold1_brier_after": 0.17703588293161213,
+  "before_calibration": {
+    "n": 1802,
+    "base_rate": 0.611542730299667,
+    "mean_prob": 0.4921580928039731,
+    "auroc": 0.8309307752138968,
+    "auprc": 0.8858827170012418,
+    "nll": 0.5481290754597243,
+    "ece": 0.11938463749569397,
+    "brier": 0.17882331844859892
+  },
+  "after_calibration": {
+    "n": 1802,
+    "base_rate": 0.611542730299667,
+    "mean_prob": 0.4908818731785529,
+    "auroc": 0.8309307752138968,
+    "auprc": 0.8858827170012418,
+    "nll": 0.5351965863251759,
+    "ece": 0.12066085712111409,
+    "brier": 0.17703588293161213
+  },
+  "short_key": "qwen3_vl_2b",
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "train_time_sec": 1498.86,
+  "train_meta": {
+    "model_path": "/content/models/Qwen3-VL-2B-Instruct",
+    "model_type": "qwen3_vl",
+    "view_mode": "dual_view_crosshair",
+    "seed": 42,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "exclude_modules": [],
+    "dtype": "bfloat16",
+    "epochs": 2,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "lr": 5e-05,
+    "optimizer_steps": 156,
+    "epoch_losses": [
+      0.6475575343014732,
+      0.47104359247511435
+    ],
+    "peak_vram_mb": 6080.10302734375,
+    "token_ids": {
+      "pos_ids": [
+        2514,
+        3007,
+        1866,
+        830,
+        20611
+      ],
+      "neg_ids": [
+        4049,
+        3557,
+        3849,
+        895,
+        30351
+      ],
+      "official_pos_ids": [
+        2514
+      ],
+      "official_neg_ids": [
+        4049
+      ]
+    },
+    "data_stats": {
+      "total_examples": 1238,
+      "unique_samples": 555,
+      "positives": 619,
+      "negatives": 619,
+      "pos_neg_ratio": 1.0,
+      "shared_hallucination_negatives": 120,
+      "b3_hard_fp_negatives": 450
+    },
+    "trainable_params": 17432576,
+    "total_params": 2144964608
+  }
+}

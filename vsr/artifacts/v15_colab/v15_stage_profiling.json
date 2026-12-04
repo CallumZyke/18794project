@@ -1,0 +1,3340 @@
+{
+  "timestamp_utc": "2026-12-03T05:18:19.126146+00:00",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "split_protocol": "Fold 1 strictly (n=24, 3 per Fold-1 app across 8 apps)",
+  "sample_ids_24": [
+    "davinci_macos_0",
+    "davinci_macos_22",
+    "davinci_macos_43",
+    "fruitloops_windows_0",
+    "fruitloops_windows_28",
+    "fruitloops_windows_56",
+    "macos_common_macos_0",
+    "macos_common_macos_32",
+    "macos_common_macos_64",
+    "origin_windows_0",
+    "origin_windows_31",
+    "origin_windows_61",
+    "powerpoint_windows_0",
+    "powerpoint_windows_41",
+    "powerpoint_windows_81",
+    "pycharm_macos_0",
+    "pycharm_macos_39",
+    "pycharm_macos_77",
+    "solidworks_windows_0",
+    "solidworks_windows_38",
+    "solidworks_windows_76",
+    "vmware_macos_0",
+    "vmware_macos_20",
+    "vmware_macos_40"
+  ],
+  "stage_breakdown_full_pass": {
+    "n_samples": 24,
+    "mean_visual_tokens": 6544.5,
+    "mean_prompt_tokens": 6635.708333333333,
+    "mean_generated_steps": 10.583333333333334,
+    "preprocess_ms": {
+      "n": 24,
+      "mean_ms": 525.5269605000047,
+      "std_ms": 218.04477845691676,
+      "median_ms": 514.2629850000162,
+      "p95_ms": 911.5307588500001,
+      "min_ms": 250.5376800000363,
+      "max_ms": 951.1232180000206,
+      "mean_s": 0.5255269605000048,
+      "median_s": 0.5142629850000162,
+      "p95_s": 0.9115307588500001,
+      "share_of_total_pct": 20.102180263393198
+    },
+    "vit_ms": {
+      "n": 24,
+      "mean_ms": 924.2412106249985,
+      "std_ms": 411.797621116,
+      "median_ms": 1122.6125574999912,
+      "p95_ms": 1392.8815686000034,
+      "min_ms": 320.9490889999529,
+      "max_ms": 1414.7147699999891,
+      "mean_s": 0.9242412106249985,
+      "median_s": 1.1226125574999912,
+      "p95_s": 1.3928815686000033,
+      "share_of_total_pct": 35.35358757838708
+    },
+    "llm_prefill_ms": {
+      "n": 24,
+      "mean_ms": 606.1800970416513,
+      "std_ms": 183.2903683864926,
+      "median_ms": 686.4056474999529,
+      "p95_ms": 796.5770460000101,
+      "min_ms": 326.2470500000063,
+      "max_ms": 906.534344000022,
+      "mean_s": 0.6061800970416512,
+      "median_s": 0.6864056474999529,
+      "p95_s": 0.7965770460000101,
+      "share_of_total_pct": 23.187281526372512
+    },
+    "ttft_gen_ms": {
+      "n": 24,
+      "mean_ms": 1530.42130766665,
+      "std_ms": 593.9539771377664,
+      "median_ms": 1809.6852069999727,
+      "p95_ms": 2208.36844919998,
+      "min_ms": 647.1961389999592,
+      "max_ms": 2282.7681100000063,
+      "mean_s": 1.53042130766665,
+      "median_s": 1.8096852069999727,
+      "p95_s": 2.20836844919998,
+      "share_of_total_pct": 58.54086910475959
+    },
+    "decode_ms": {
+      "n": 24,
+      "mean_ms": 555.5108019583438,
+      "std_ms": 37.116796000416095,
+      "median_ms": 574.3855260000146,
+      "p95_ms": 586.0229003500365,
+      "min_ms": 462.4088859999915,
+      "max_ms": 590.3633799999852,
+      "mean_s": 0.5555108019583438,
+      "median_s": 0.5743855260000146,
+      "p95_s": 0.5860229003500365,
+      "share_of_total_pct": 21.249106360983063
+    },
+    "postprocess_attn_ms": {
+      "n": 24,
+      "mean_ms": 2.8193495000034354,
+      "std_ms": 0.42181319242666454,
+      "median_ms": 2.754764999991721,
+      "p95_ms": 3.214922100031003,
+      "min_ms": 2.3779750000016975,
+      "max_ms": 4.605903999959082,
+      "mean_s": 0.0028193495000034354,
+      "median_s": 0.002754764999991721,
+      "p95_s": 0.0032149221000310033,
+      "share_of_total_pct": 0.10784427086415109
+    },
+    "total_ms": {
+      "n": 24,
+      "mean_ms": 2614.278419625002,
+      "std_ms": 810.296543244839,
+      "median_ms": 2905.7722335000162,
+      "p95_ms": 3687.402119650014,
+      "min_ms": 1378.196260999971,
+      "max_ms": 3739.005254999995,
+      "mean_s": 2.614278419625002,
+      "median_s": 2.905772233500016,
+      "p95_s": 3.687402119650014,
+      "share_of_total_pct": 100.0
+    },
+    "decode_ms_per_step": {
+      "n": 24,
+      "mean_ms": 57.974067062038124,
+      "std_ms": 0.49815274382207586,
+      "median_ms": 58.053029944446166,
+      "p95_ms": 58.72561032611057,
+      "min_ms": 57.04925229999844,
+      "max_ms": 59.03633799999852,
+      "mean_s": 0.05797406706203812,
+      "median_s": 0.058053029944446166,
+      "p95_s": 0.05872561032611057
+    }
+  },
+  "stage_breakdown_crop_2x_pass": {
+    "n_samples": 24,
+    "mean_visual_tokens": 3680.0,
+    "mean_prompt_tokens": 3771.2083333333335,
+    "mean_generated_steps": 10.625,
+    "preprocess_ms": {
+      "n": 24,
+      "mean_ms": 411.3913992083364,
+      "std_ms": 12.453851141149867,
+      "median_ms": 413.4866429999988,
+      "p95_ms": 423.85336104999,
+      "min_ms": 387.0069729999841,
+      "max_ms": 447.02145999997356,
+      "mean_s": 0.4113913992083364,
+      "median_s": 0.4134866429999988,
+      "p95_s": 0.42385336104999,
+      "share_of_total_pct": 25.026475601514996
+    },
+    "vit_ms": {
+      "n": 24,
+      "mean_ms": 336.6979650833244,
+      "std_ms": 1.2541773110907741,
+      "median_ms": 336.4569284999561,
+      "p95_ms": 338.13483084998666,
+      "min_ms": 335.26735700002064,
+      "max_ms": 341.02353299999777,
+      "mean_s": 0.3366979650833244,
+      "median_s": 0.3364569284999561,
+      "p95_s": 0.33813483084998663,
+      "share_of_total_pct": 20.48259497999446
+    },
+    "llm_prefill_ms": {
+      "n": 24,
+      "mean_ms": 337.71334645834605,
+      "std_ms": 0.6556940745121698,
+      "median_ms": 337.7965550000397,
+      "p95_ms": 338.54470865005624,
+      "min_ms": 335.5399069999976,
+      "max_ms": 338.7006830000132,
+      "mean_s": 0.33771334645834605,
+      "median_s": 0.3377965550000397,
+      "p95_s": 0.33854470865005626,
+      "share_of_total_pct": 20.544364422080786
+    },
+    "ttft_gen_ms": {
+      "n": 24,
+      "mean_ms": 674.4113115416704,
+      "std_ms": 1.661600742736114,
+      "median_ms": 674.4115429999908,
+      "p95_ms": 676.1611642000332,
+      "min_ms": 670.8705010000244,
+      "max_ms": 679.441345999976,
+      "mean_s": 0.6744113115416704,
+      "median_s": 0.6744115429999908,
+      "p95_s": 0.6761611642000332,
+      "share_of_total_pct": 41.02695940207524
+    },
+    "decode_ms": {
+      "n": 24,
+      "mean_ms": 556.5564013749954,
+      "std_ms": 32.7960839502775,
+      "median_ms": 574.3210450000049,
+      "p95_ms": 584.5797462500343,
+      "min_ms": 462.94987900000706,
+      "max_ms": 586.3732519999871,
+      "mean_s": 0.5565564013749954,
+      "median_s": 0.5743210450000049,
+      "p95_s": 0.5845797462500343,
+      "share_of_total_pct": 33.85740495956402
+    },
+    "postprocess_ms": {
+      "n": 24,
+      "mean_ms": 1.4656347499932092,
+      "std_ms": 0.10072100204229835,
+      "median_ms": 1.474557999983972,
+      "p95_ms": 1.5710599499783484,
+      "min_ms": 1.2531620000117982,
+      "max_ms": 1.8069200000354613,
+      "mean_s": 0.0014656347499932092,
+      "median_s": 0.001474557999983972,
+      "p95_s": 0.0015710599499783485,
+      "share_of_total_pct": 0.08916003684574432
+    },
+    "total_ms": {
+      "n": 24,
+      "mean_ms": 1643.8247468749953,
+      "std_ms": 35.41607613996927,
+      "median_ms": 1655.688022999982,
+      "p95_ms": 1673.8116066500254,
+      "min_ms": 1539.1747860000464,
+      "max_ms": 1698.641375999955,
+      "mean_s": 1.6438247468749954,
+      "median_s": 1.655688022999982,
+      "p95_s": 1.6738116066500255,
+      "share_of_total_pct": 100.0
+    },
+    "decode_ms_per_step": {
+      "n": 24,
+      "mean_ms": 57.82856849432821,
+      "std_ms": 0.4038568908398434,
+      "median_ms": 57.86066893749933,
+      "p95_ms": 58.523819805003164,
+      "min_ms": 56.94627429999741,
+      "max_ms": 58.63732519999871,
+      "mean_s": 0.05782856849432821,
+      "median_s": 0.057860668937499325,
+      "p95_s": 0.058523819805003166
+    }
+  },
+  "hook_overhead_test_n12": {
+    "n_samples": 12,
+    "sample_ids_12": [
+      "davinci_macos_0",
+      "davinci_macos_43",
+      "fruitloops_windows_28",
+      "macos_common_macos_0",
+      "macos_common_macos_64",
+      "origin_windows_31",
+      "powerpoint_windows_0",
+      "powerpoint_windows_81",
+      "pycharm_macos_39",
+      "solidworks_windows_0",
+      "solidworks_windows_76",
+      "vmware_macos_20"
+    ],
+    "with_layer24_comma_capture": {
+      "n": 12,
+      "mean_ms": 2561.8585568333333,
+      "std_ms": 830.8083170536936,
+      "median_ms": 2899.924282000001,
+      "p95_ms": 3670.9919808499903,
+      "min_ms": 1339.7444560000054,
+      "max_ms": 3678.7287170000127,
+      "mean_s": 2.561858556833333,
+      "median_s": 2.899924282000001,
+      "p95_s": 3.6709919808499905
+    },
+    "without_layer24_comma_capture": {
+      "n": 12,
+      "mean_ms": 2556.5738264999895,
+      "std_ms": 820.9038116287993,
+      "median_ms": 2894.6637034999867,
+      "p95_ms": 3651.4135120500328,
+      "min_ms": 1324.7338200000058,
+      "max_ms": 3654.5052540000142,
+      "mean_s": 2.5565738264999895,
+      "median_s": 2.8946637034999867,
+      "p95_s": 3.651413512050033
+    },
+    "overhead_delta_ms": {
+      "mean_ms": 5.284730333343646,
+      "std_ms": 18.964839382253384,
+      "median_ms": 9.23170850006727,
+      "p95_ms": 30.63633964998188,
+      "relative_pct_of_without": 0.20671143068763118
+    },
+    "all_points_identical": true,
+    "per_sample": [
+      {
+        "sample_id": "davinci_macos_0",
+        "app_group": "davinci_macos",
+        "fold": 1,
+        "visual_tokens": 7560,
+        "with_capture_ms": 2898.3185860000162,
+        "without_capture_ms": 2909.5523400000047,
+        "delta_ms": -11.233753999988494,
+        "delta_pct": -0.38609905192454713,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "davinci_macos_43",
+        "app_group": "davinci_macos",
+        "fold": 1,
+        "visual_tokens": 7560,
+        "with_capture_ms": 2901.529977999985,
+        "without_capture_ms": 2889.4152350000013,
+        "delta_ms": 12.114742999983719,
+        "delta_pct": 0.41928009699802504,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "fruitloops_windows_28",
+        "app_group": "fruitloops_windows",
+        "fold": 1,
+        "visual_tokens": 3600,
+        "with_capture_ms": 1339.7444560000054,
+        "without_capture_ms": 1324.7338200000058,
+        "delta_ms": 15.010635999999522,
+        "delta_pct": 1.1331058189485534,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "macos_common_macos_0",
+        "app_group": "macos_common_macos",
+        "fold": 1,
+        "visual_tokens": 7560,
+        "with_capture_ms": 2916.3763709999557,
+        "without_capture_ms": 2899.912171999972,
+        "delta_ms": 16.464198999983637,
+        "delta_pct": 0.567748194547176,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "macos_common_macos_64",
+        "app_group": "macos_common_macos",
+        "fold": 1,
+        "visual_tokens": 8487,
+        "with_capture_ms": 3664.6619239999723,
+        "without_capture_ms": 3648.883905000048,
+        "delta_ms": 15.77801899992437,
+        "delta_pct": 0.43240671423675137,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "origin_windows_31",
+        "app_group": "origin_windows",
+        "fold": 1,
+        "visual_tokens": 8160,
+        "with_capture_ms": 3297.2905140001103,
+        "without_capture_ms": 3290.9418399999595,
+        "delta_ms": 6.348674000150822,
+        "delta_pct": 0.19291358853521703,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "powerpoint_windows_0",
+        "app_group": "powerpoint_windows",
+        "fold": 1,
+        "visual_tokens": 5040,
+        "with_capture_ms": 1922.407301000021,
+        "without_capture_ms": 1925.4153889999088,
+        "delta_ms": -3.008087999887721,
+        "delta_pct": -0.1562305992293003,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "powerpoint_windows_81",
+        "app_group": "powerpoint_windows",
+        "fold": 1,
+        "visual_tokens": 5040,
+        "with_capture_ms": 1932.7322609999555,
+        "without_capture_ms": 1961.844653000071,
+        "delta_ms": -29.112392000115506,
+        "delta_pct": -1.4839295229414096,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "pycharm_macos_39",
+        "app_group": "pycharm_macos",
+        "fold": 1,
+        "visual_tokens": 8487,
+        "with_capture_ms": 3678.7287170000127,
+        "without_capture_ms": 3654.5052540000142,
+        "delta_ms": 24.223462999998446,
+        "delta_pct": 0.6628383684353667,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "solidworks_windows_0",
+        "app_group": "solidworks_windows",
+        "fold": 1,
+        "visual_tokens": 4080,
+        "with_capture_ms": 1672.95057299998,
+        "without_capture_ms": 1689.8963769999682,
+        "delta_ms": -16.94580399998813,
+        "delta_pct": -1.00277178119475,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "solidworks_windows_76",
+        "app_group": "solidworks_windows",
+        "fold": 1,
+        "visual_tokens": 4080,
+        "with_capture_ms": 1565.2978820000953,
+        "without_capture_ms": 1569.995113999994,
+        "delta_ms": -4.697231999898577,
+        "delta_pct": -0.29918768268845675,
+        "point_exact_match": true
+      },
+      {
+        "sample_id": "vmware_macos_20",
+        "app_group": "vmware_macos",
+        "fold": 1,
+        "visual_tokens": 7560,
+        "with_capture_ms": 2952.264118999892,
+        "without_capture_ms": 2913.7898189999305,
+        "delta_ms": 38.47429999996166,
+        "delta_pct": 1.3204212517005358,
+        "point_exact_match": true
+      }
+    ]
+  },
+  "online_pipeline_wall_clock_n24": {
+    "single_view": {
+      "name": "Single-View (1x 8B)",
+      "n_samples": 24,
+      "n_correct": 12,
+      "accuracy": 0.5,
+      "mean_calls_8b": 1.0,
+      "mean_calls_2b": 0.0,
+      "exit_stage_counts": {
+        "1x": 24,
+        "2x": 0,
+        "3x": 0
+      },
+      "exit_stage_rates": {
+        "1x": 1.0,
+        "2x": 0.0,
+        "3x": 0.0
+      },
+      "wall_clock": {
+        "n": 24,
+        "mean_ms": 2605.3934452499993,
+        "std_ms": 807.7297479726398,
+        "median_ms": 2901.366117499947,
+        "p95_ms": 3661.0141615999764,
+        "min_ms": 1339.7444560000054,
+        "max_ms": 3678.7287170000127,
+        "mean_s": 2.6053934452499994,
+        "median_s": 2.901366117499947,
+        "p95_s": 3.6610141615999763
+      },
+      "refinement_overhead": {
+        "n": 24,
+        "mean_ms": 0.0,
+        "std_ms": 0.0,
+        "median_ms": 0.0,
+        "p95_ms": 0.0,
+        "min_ms": 0.0,
+        "max_ms": 0.0,
+        "mean_s": 0.0,
+        "median_s": 0.0,
+        "p95_s": 0.0,
+        "overhead_reduction_vs_mvp_merged_pct": 100.0
+      }
+    },
+    "mvp_merged": {
+      "name": "MVP-Merged (3x 8B)",
+      "n_samples": 24,
+      "n_correct": 13,
+      "accuracy": 0.5416666666666666,
+      "mean_calls_8b": 3.0,
+      "mean_calls_2b": 0.0,
+      "exit_stage_counts": {
+        "1x": 0,
+        "2x": 0,
+        "3x": 24
+      },
+      "exit_stage_rates": {
+        "1x": 0.0,
+        "2x": 0.0,
+        "3x": 1.0
+      },
+      "wall_clock": {
+        "n": 24,
+        "mean_ms": 5907.209232041663,
+        "std_ms": 824.6677754775557,
+        "median_ms": 6217.043491999988,
+        "p95_ms": 6980.187145449932,
+        "min_ms": 4475.120530000084,
+        "max_ms": 6984.760216999916,
+        "mean_s": 5.907209232041663,
+        "median_s": 6.217043491999988,
+        "p95_s": 6.980187145449932
+      },
+      "refinement_overhead": {
+        "n": 24,
+        "mean_ms": 3301.815786791664,
+        "std_ms": 54.91663099638246,
+        "median_ms": 3317.169917499882,
+        "p95_ms": 3366.018893150033,
+        "min_ms": 3135.3760740000785,
+        "max_ms": 3369.32078000018,
+        "mean_s": 3.3018157867916638,
+        "median_s": 3.317169917499882,
+        "p95_s": 3.366018893150033,
+        "overhead_reduction_vs_mvp_merged_pct": 0.0
+      }
+    },
+    "b4_b2": {
+      "name": "B4+B2 (thr=-0.167, 14px)",
+      "n_samples": 24,
+      "n_correct": 13,
+      "accuracy": 0.5416666666666666,
+      "mean_calls_8b": 2.5833333333333335,
+      "mean_calls_2b": 0.0,
+      "exit_stage_counts": {
+        "1x": 2,
+        "2x": 6,
+        "3x": 16
+      },
+      "exit_stage_rates": {
+        "1x": 0.08333333333333333,
+        "2x": 0.25,
+        "3x": 0.6666666666666666
+      },
+      "wall_clock": {
+        "n": 24,
+        "mean_ms": 5215.442345916668,
+        "std_ms": 1244.1900389664381,
+        "median_ms": 5124.352300499936,
+        "p95_ms": 6979.855657449909,
+        "min_ms": 2916.3763709999557,
+        "max_ms": 6984.760216999916,
+        "mean_s": 5.215442345916668,
+        "median_s": 5.124352300499936,
+        "p95_s": 6.979855657449909
+      },
+      "refinement_overhead": {
+        "n": 24,
+        "mean_ms": 2610.048900666669,
+        "std_ms": 1080.519406156379,
+        "median_ms": 3262.499464500081,
+        "p95_ms": 3366.018893150033,
+        "min_ms": 0.0,
+        "max_ms": 3369.32078000018,
+        "mean_s": 2.6100489006666687,
+        "median_s": 3.262499464500081,
+        "p95_s": 3.366018893150033,
+        "overhead_reduction_vs_mvp_merged_pct": 20.95110481003475
+      }
+    },
+    "vsr_tau077": {
+      "name": "VSR (tau=0.77)",
+      "n_samples": 24,
+      "n_correct": 13,
+      "accuracy": 0.5416666666666666,
+      "mean_calls_8b": 2.5833333333333335,
+      "mean_calls_2b": 2.5416666666666665,
+      "exit_stage_counts": {
+        "1x": 5,
+        "2x": 0,
+        "3x": 19
+      },
+      "exit_stage_rates": {
+        "1x": 0.20833333333333334,
+        "2x": 0.0,
+        "3x": 0.7916666666666666
+      },
+      "wall_clock": {
+        "n": 24,
+        "mean_ms": 5582.6572929166905,
+        "std_ms": 1625.7732142699401,
+        "median_ms": 5696.991249000064,
+        "p95_ms": 7427.311183800017,
+        "min_ms": 1612.5869960000045,
+        "max_ms": 7449.893997000117,
+        "mean_s": 5.58265729291669,
+        "median_s": 5.696991249000065,
+        "p95_s": 7.4273111838000165
+      },
+      "refinement_overhead": {
+        "n": 24,
+        "mean_ms": 2977.2638476666907,
+        "std_ms": 1485.061352227635,
+        "median_ms": 3712.049706000016,
+        "p95_ms": 3807.1875561000866,
+        "min_ms": 134.89029499999106,
+        "max_ms": 3811.9426270001213,
+        "mean_s": 2.977263847666691,
+        "median_s": 3.712049706000016,
+        "p95_s": 3.8071875561000867,
+        "overhead_reduction_vs_mvp_merged_pct": 9.82949867837226
+      }
+    },
+    "progressive_vsr_tau077_057": {
+      "name": "Progressive VSR (tau_1=0.77, tau_2=0.57)",
+      "n_samples": 24,
+      "n_correct": 13,
+      "accuracy": 0.5416666666666666,
+      "mean_calls_8b": 2.3333333333333335,
+      "mean_calls_2b": 2.3333333333333335,
+      "exit_stage_counts": {
+        "1x": 5,
+        "2x": 6,
+        "3x": 13
+      },
+      "exit_stage_rates": {
+        "1x": 0.20833333333333334,
+        "2x": 0.25,
+        "3x": 0.5416666666666666
+      },
+      "wall_clock": {
+        "n": 24,
+        "mean_ms": 5140.980936541683,
+        "std_ms": 1650.1731088728118,
+        "median_ms": 5418.975019500067,
+        "p95_ms": 7383.637539150003,
+        "min_ms": 1612.5869960000045,
+        "max_ms": 7449.893997000117,
+        "mean_s": 5.140980936541683,
+        "median_s": 5.418975019500067,
+        "p95_s": 7.383637539150003
+      },
+      "refinement_overhead": {
+        "n": 24,
+        "mean_ms": 2535.587491291684,
+        "std_ms": 1462.0359901902912,
+        "median_ms": 3585.787783500109,
+        "p95_ms": 3807.1875561000866,
+        "min_ms": 134.89029499999106,
+        "max_ms": 3811.9426270001213,
+        "mean_s": 2.535587491291684,
+        "median_s": 3.585787783500109,
+        "p95_s": 3.8071875561000867,
+        "overhead_reduction_vs_mvp_merged_pct": 23.20627027604454
+      }
+    },
+    "progressive_vsr_conservative_077_077": {
+      "name": "Progressive VSR Conservative (tau_1=0.77, tau_2=0.77)",
+      "n_samples": 24,
+      "n_correct": 13,
+      "accuracy": 0.5416666666666666,
+      "mean_calls_8b": 2.4166666666666665,
+      "mean_calls_2b": 2.375,
+      "exit_stage_counts": {
+        "1x": 5,
+        "2x": 4,
+        "3x": 15
+      },
+      "exit_stage_rates": {
+        "1x": 0.20833333333333334,
+        "2x": 0.16666666666666666,
+        "3x": 0.625
+      },
+      "wall_clock": {
+        "n": 24,
+        "mean_ms": 5284.297502041684,
+        "std_ms": 1669.5058178400527,
+        "median_ms": 5520.105360999992,
+        "p95_ms": 7427.311183800017,
+        "min_ms": 1612.5869960000045,
+        "max_ms": 7449.893997000117,
+        "mean_s": 5.284297502041684,
+        "median_s": 5.520105360999992,
+        "p95_s": 7.4273111838000165
+      },
+      "refinement_overhead": {
+        "n": 24,
+        "mean_ms": 2678.904056791685,
+        "std_ms": 1485.8354214251322,
+        "median_ms": 3655.349047000015,
+        "p95_ms": 3807.1875561000866,
+        "min_ms": 134.89029499999106,
+        "max_ms": 3811.9426270001213,
+        "mean_s": 2.678904056791685,
+        "median_s": 3.655349047000015,
+        "p95_s": 3.8071875561000867,
+        "overhead_reduction_vs_mvp_merged_pct": 18.865732379493373
+      }
+    }
+  },
+  "atomic_stage_timings_n24": {
+    "full_8b_ms": {
+      "n": 24,
+      "mean_ms": 2605.3934452499993,
+      "std_ms": 807.7297479726398,
+      "median_ms": 2901.366117499947,
+      "p95_ms": 3661.0141615999764,
+      "min_ms": 1339.7444560000054,
+      "max_ms": 3678.7287170000127,
+      "mean_s": 2.6053934452499994,
+      "median_s": 2.901366117499947,
+      "p95_s": 3.6610141615999763
+    },
+    "rank_regions_ms": {
+      "n": 24,
+      "mean_ms": 2.7240097083307546,
+      "std_ms": 0.221542139873775,
+      "median_ms": 2.7240554999821143,
+      "p95_ms": 3.038349249914063,
+      "min_ms": 2.311865000024227,
+      "max_ms": 3.1720169999971404,
+      "mean_s": 0.0027240097083307546,
+      "median_s": 0.0027240554999821143,
+      "p95_s": 0.003038349249914063
+    },
+    "crop1_8b_ms": {
+      "n": 24,
+      "mean_ms": 1644.3437799583432,
+      "std_ms": 36.75500661402987,
+      "median_ms": 1657.1710260000714,
+      "p95_ms": 1687.5577346499654,
+      "min_ms": 1552.7608900000587,
+      "max_ms": 1690.653396000016,
+      "mean_s": 1.6443437799583434,
+      "median_s": 1.6571710260000714,
+      "p95_s": 1.6875577346499653
+    },
+    "crop2_8b_ms": {
+      "n": 24,
+      "mean_ms": 1654.7062023333299,
+      "std_ms": 29.742359254259874,
+      "median_ms": 1663.7674644999834,
+      "p95_ms": 1690.8514448000687,
+      "min_ms": 1580.2472440000201,
+      "max_ms": 1703.4494069999937,
+      "mean_s": 1.6547062023333299,
+      "median_s": 1.6637674644999834,
+      "p95_s": 1.6908514448000687
+    },
+    "critic_p0_ms": {
+      "n": 24,
+      "mean_ms": 144.25280425000153,
+      "std_ms": 8.858708909748163,
+      "median_ms": 141.09298099998568,
+      "p95_ms": 158.97688130007168,
+      "min_ms": 134.393560000035,
+      "max_ms": 164.0167120000342,
+      "mean_s": 0.14425280425000153,
+      "median_s": 0.14109298099998568,
+      "p95_s": 0.15897688130007168
+    },
+    "critic_p1_ms": {
+      "n": 24,
+      "mean_ms": 143.0987047083505,
+      "std_ms": 8.690724855334318,
+      "median_ms": 140.61630750001086,
+      "p95_ms": 163.57772960005263,
+      "min_ms": 133.31327900004908,
+      "max_ms": 163.90427800001817,
+      "mean_s": 0.1430987047083505,
+      "median_s": 0.14061630750001086,
+      "p95_s": 0.16357772960005262
+    },
+    "critic_p2_ms": {
+      "n": 24,
+      "mean_ms": 123.89996612500909,
+      "std_ms": 48.24637851358415,
+      "median_ms": 138.41008200000715,
+      "p95_ms": 156.477521100021,
+      "min_ms": 0.0,
+      "max_ms": 159.29321800001617,
+      "mean_s": 0.12389996612500909,
+      "median_s": 0.13841008200000715,
+      "p95_s": 0.156477521100021
+    },
+    "mvp_cluster_ms": {
+      "n": 24,
+      "mean_ms": 0.04179479166073937,
+      "std_ms": 0.006195542054470303,
+      "median_ms": 0.0406219999717905,
+      "p95_ms": 0.05471839997994719,
+      "min_ms": 0.03566100008356443,
+      "max_ms": 0.06400199993095157,
+      "mean_s": 4.179479166073937e-05,
+      "median_s": 4.06219999717905e-05,
+      "p95_s": 5.471839997994719e-05
+    }
+  },
+  "per_sample_stage_full": [
+    {
+      "sample_id": "davinci_macos_0",
+      "app_group": "davinci_macos",
+      "fold": 1,
+      "img_size": [
+        3456,
+        2234
+      ],
+      "resized_size": [
+        3456,
+        2240
+      ],
+      "visual_tokens": 7560,
+      "prompt_tokens": 7649,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 523.7777149999943,
+      "vit_ms": 1122.073945000011,
+      "ttft_gen_ms": 1807.794768000008,
+      "llm_prefill_ms": 685.7208229999969,
+      "decode_ms": 570.4925229999844,
+      "decode_ms_per_step": 57.04925229999844,
+      "postprocess_attn_ms": 3.119887000025301,
+      "total_ms": 2905.184893000012
+    },
+    {
+      "sample_id": "davinci_macos_22",
+      "app_group": "davinci_macos",
+      "fold": 1,
+      "img_size": [
+        3456,
+        2234
+      ],
+      "resized_size": [
+        3456,
+        2240
+      ],
+      "visual_tokens": 7560,
+      "prompt_tokens": 7652,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 539.203729999997,
+      "vit_ms": 1126.73836700003,
+      "ttft_gen_ms": 1814.147580999986,
+      "llm_prefill_ms": 687.4092139999561,
+      "decode_ms": 522.4780700000338,
+      "decode_ms_per_step": 58.05311888889264,
+      "postprocess_attn_ms": 4.605903999959082,
+      "total_ms": 2880.435284999976
+    },
+    {
+      "sample_id": "davinci_macos_43",
+      "app_group": "davinci_macos",
+      "fold": 1,
+      "img_size": [
+        3456,
+        2234
+      ],
+      "resized_size": [
+        3456,
+        2240
+      ],
+      "visual_tokens": 7560,
+      "prompt_tokens": 7649,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 508.68758200005004,
+      "vit_ms": 1124.618819000034,
+      "ttft_gen_ms": 1811.3436089999482,
+      "llm_prefill_ms": 686.7247899999143,
+      "decode_ms": 583.5561400000415,
+      "decode_ms_per_step": 58.35561400000415,
+      "postprocess_attn_ms": 2.772242999981245,
+      "total_ms": 2906.359574000021
+    },
+    {
+      "sample_id": "fruitloops_windows_0",
+      "app_group": "fruitloops_windows",
+      "fold": 1,
+      "img_size": [
+        2560,
+        1440
+      ],
+      "resized_size": [
+        2560,
+        1440
+      ],
+      "visual_tokens": 3600,
+      "prompt_tokens": 3690,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 250.5376800000363,
+      "vit_ms": 320.9490889999529,
+      "ttft_gen_ms": 647.1961389999592,
+      "llm_prefill_ms": 326.2470500000063,
+      "decode_ms": 526.5264829999978,
+      "decode_ms_per_step": 58.502942555555315,
+      "postprocess_attn_ms": 2.4846000000025015,
+      "total_ms": 1426.7449019999958
+    },
+    {
+      "sample_id": "fruitloops_windows_28",
+      "app_group": "fruitloops_windows",
+      "fold": 1,
+      "img_size": [
+        2560,
+        1440
+      ],
+      "resized_size": [
+        2560,
+        1440
+      ],
+      "visual_tokens": 3600,
+      "prompt_tokens": 3690,
+      "generated_steps": 9,
+      "coord_tokens": 8,
+      "preprocess_ms": 265.33339799999567,
+      "vit_ms": 321.08205100001896,
+      "ttft_gen_ms": 648.076001999982,
+      "llm_prefill_ms": 326.9939509999631,
+      "decode_ms": 462.4088859999915,
+      "decode_ms_per_step": 57.80111074999894,
+      "postprocess_attn_ms": 2.3779750000016975,
+      "total_ms": 1378.196260999971
+    },
+    {
+      "sample_id": "fruitloops_windows_56",
+      "app_group": "fruitloops_windows",
+      "fold": 1,
+      "img_size": [
+        2560,
+        1440
+      ],
+      "resized_size": [
+        2560,
+        1440
+      ],
+      "visual_tokens": 3600,
+      "prompt_tokens": 3700,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 262.91657999996687,
+      "vit_ms": 321.6006709999988,
+      "ttft_gen_ms": 649.4438569999943,
+      "llm_prefill_ms": 327.8431859999955,
+      "decode_ms": 573.552377999988,
+      "decode_ms_per_step": 57.355237799998804,
+      "postprocess_attn_ms": 2.6140330000430367,
+      "total_ms": 1488.5268479999922
+    },
+    {
+      "sample_id": "macos_common_macos_0",
+      "app_group": "macos_common_macos",
+      "fold": 1,
+      "img_size": [
+        3456,
+        2234
+      ],
+      "resized_size": [
+        3456,
+        2240
+      ],
+      "visual_tokens": 7560,
+      "prompt_tokens": 7649,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 513.1801420000102,
+      "vit_ms": 1120.951080999987,
+      "ttft_gen_ms": 1805.7002069999726,
+      "llm_prefill_ms": 684.7491259999856,
+      "decode_ms": 575.6101020000415,
+      "decode_ms_per_step": 57.56101020000415,
+      "postprocess_attn_ms": 2.7480789999572153,
+      "total_ms": 2897.2385299999814
+    },
+    {
+      "sample_id": "macos_common_macos_32",
+      "app_group": "macos_common_macos",
+      "fold": 1,
+      "img_size": [
+        3456,
+        2234
+      ],
+      "resized_size": [
+        3456,
+        2240
+      ],
+      "visual_tokens": 7560,
+      "prompt_tokens": 7654,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 546.8206459999578,
+      "vit_ms": 1121.9403000000057,
+      "ttft_gen_ms": 1808.0268049999972,
+      "llm_prefill_ms": 686.0865049999916,
+      "decode_ms": 578.9161410000361,
+      "decode_ms_per_step": 57.89161410000361,
+      "postprocess_attn_ms": 2.7851460000078987,
+      "total_ms": 2936.548737999999
+    },
+    {
+      "sample_id": "macos_common_macos_64",
+      "app_group": "macos_common_macos",
+      "fold": 1,
+      "img_size": [
+        6016,
+        3384
+      ],
+      "resized_size": [
+        3936,
+        2208
+      ],
+      "visual_tokens": 8487,
+      "prompt_tokens": 8580,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 951.1232180000206,
+      "vit_ms": 1414.7147699999891,
+      "ttft_gen_ms": 2211.2273519999803,
+      "llm_prefill_ms": 796.5125819999912,
+      "decode_ms": 522.6695540000037,
+      "decode_ms_per_step": 58.0743948888893,
+      "postprocess_attn_ms": 2.717205000010381,
+      "total_ms": 3687.737329000015
+    },
+    {
+      "sample_id": "origin_windows_0",
+      "app_group": "origin_windows",
+      "fold": 1,
+      "img_size": [
+        3840,
+        2160
+      ],
+      "resized_size": [
+        3840,
+        2176
+      ],
+      "visual_tokens": 8160,
+      "prompt_tokens": 8252,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 715.1744679999865,
+      "vit_ms": 1271.7914520000022,
+      "ttft_gen_ms": 2026.6163779999715,
+      "llm_prefill_ms": 754.8249259999693,
+      "decode_ms": 528.6572169999886,
+      "decode_ms_per_step": 58.73969077777651,
+      "postprocess_attn_ms": 2.694751000035467,
+      "total_ms": 3273.142813999982
+    },
+    {
+      "sample_id": "origin_windows_31",
+      "app_group": "origin_windows",
+      "fold": 1,
+      "img_size": [
+        3840,
+        2160
+      ],
+      "resized_size": [
+        3840,
+        2176
+      ],
+      "visual_tokens": 8160,
+      "prompt_tokens": 8251,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 673.1084170000372,
+      "vit_ms": 1271.214633999989,
+      "ttft_gen_ms": 2023.0298949999792,
+      "llm_prefill_ms": 751.8152609999902,
+      "decode_ms": 574.8788889999901,
+      "decode_ms_per_step": 57.48788889999901,
+      "postprocess_attn_ms": 2.768800000012561,
+      "total_ms": 3273.786001000019
+    },
+    {
+      "sample_id": "origin_windows_61",
+      "app_group": "origin_windows",
+      "fold": 1,
+      "img_size": [
+        3840,
+        2160
+      ],
+      "resized_size": [
+        3840,
+        2176
+      ],
+      "visual_tokens": 8160,
+      "prompt_tokens": 8249,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 679.8206020000066,
+      "vit_ms": 1272.1133470000154,
+      "ttft_gen_ms": 2023.3088620000217,
+      "llm_prefill_ms": 751.1955150000063,
+      "decode_ms": 522.7897510000048,
+      "decode_ms_per_step": 58.087750111111646,
+      "postprocess_attn_ms": 2.6767640000002757,
+      "total_ms": 3228.5959790000334
+    },
+    {
+      "sample_id": "powerpoint_windows_0",
+      "app_group": "powerpoint_windows",
+      "fold": 1,
+      "img_size": [
+        2880,
+        1800
+      ],
+      "resized_size": [
+        2880,
+        1792
+      ],
+      "visual_tokens": 5040,
+      "prompt_tokens": 5133,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 336.66818000000376,
+      "vit_ms": 558.53166899999,
+      "ttft_gen_ms": 1024.0386989999593,
+      "llm_prefill_ms": 465.5070299999693,
+      "decode_ms": 580.5294099999969,
+      "decode_ms_per_step": 58.05294099999969,
+      "postprocess_attn_ms": 2.769148000027144,
+      "total_ms": 1944.005436999987
+    },
+    {
+      "sample_id": "powerpoint_windows_41",
+      "app_group": "powerpoint_windows",
+      "fold": 1,
+      "img_size": [
+        2880,
+        1800
+      ],
+      "resized_size": [
+        2880,
+        1792
+      ],
+      "visual_tokens": 5040,
+      "prompt_tokens": 5129,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 336.81076900001017,
+      "vit_ms": 557.302763999985,
+      "ttft_gen_ms": 1023.8125949999812,
+      "llm_prefill_ms": 466.5098309999962,
+      "decode_ms": 582.0763649999776,
+      "decode_ms_per_step": 58.20763649999776,
+      "postprocess_attn_ms": 2.644682000038756,
+      "total_ms": 1945.3444110000078
+    },
+    {
+      "sample_id": "powerpoint_windows_81",
+      "app_group": "powerpoint_windows",
+      "fold": 1,
+      "img_size": [
+        2880,
+        1800
+      ],
+      "resized_size": [
+        2880,
+        1792
+      ],
+      "visual_tokens": 5040,
+      "prompt_tokens": 5130,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 341.87379200000123,
+      "vit_ms": 557.5114700000086,
+      "ttft_gen_ms": 1023.5596350000264,
+      "llm_prefill_ms": 466.0481650000179,
+      "decode_ms": 582.8896689999965,
+      "decode_ms_per_step": 58.28896689999965,
+      "postprocess_attn_ms": 2.6527659999828757,
+      "total_ms": 1950.975862000007
+    },
+    {
+      "sample_id": "pycharm_macos_0",
+      "app_group": "pycharm_macos",
+      "fold": 1,
+      "img_size": [
+        5120,
+        2880
+      ],
+      "resized_size": [
+        3936,
+        2208
+      ],
+      "visual_tokens": 8487,
+      "prompt_tokens": 8576,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 876.6452109999818,
+      "vit_ms": 1376.2337659999844,
+      "ttft_gen_ms": 2282.7681100000063,
+      "llm_prefill_ms": 906.534344000022,
+      "decode_ms": 576.7963950000308,
+      "decode_ms_per_step": 57.67963950000308,
+      "postprocess_attn_ms": 2.7955389999760882,
+      "total_ms": 3739.005254999995
+    },
+    {
+      "sample_id": "pycharm_macos_39",
+      "app_group": "pycharm_macos",
+      "fold": 1,
+      "img_size": [
+        5120,
+        2880
+      ],
+      "resized_size": [
+        3936,
+        2208
+      ],
+      "visual_tokens": 8487,
+      "prompt_tokens": 8583,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 857.2347869999817,
+      "vit_ms": 1376.6880349999724,
+      "ttft_gen_ms": 2173.276456999986,
+      "llm_prefill_ms": 796.5884220000135,
+      "decode_ms": 590.3633799999852,
+      "decode_ms_per_step": 59.03633799999852,
+      "postprocess_attn_ms": 2.754095000000234,
+      "total_ms": 3623.628718999953
+    },
+    {
+      "sample_id": "pycharm_macos_77",
+      "app_group": "pycharm_macos",
+      "fold": 1,
+      "img_size": [
+        5120,
+        2880
+      ],
+      "resized_size": [
+        3936,
+        2208
+      ],
+      "visual_tokens": 8487,
+      "prompt_tokens": 8577,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 917.6870320000035,
+      "vit_ms": 1395.739251000009,
+      "ttft_gen_ms": 2192.167999999981,
+      "llm_prefill_ms": 796.428748999972,
+      "decode_ms": 572.8921330000389,
+      "decode_ms_per_step": 57.289213300003894,
+      "postprocess_attn_ms": 2.7554349999832084,
+      "total_ms": 3685.5026000000066
+    },
+    {
+      "sample_id": "solidworks_windows_0",
+      "app_group": "solidworks_windows",
+      "fold": 1,
+      "img_size": [
+        3840,
+        1080
+      ],
+      "resized_size": [
+        3840,
+        1088
+      ],
+      "visual_tokens": 4080,
+      "prompt_tokens": 4168,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 297.381549000022,
+      "vit_ms": 391.70600400001376,
+      "ttft_gen_ms": 763.4923659999799,
+      "llm_prefill_ms": 371.7863619999662,
+      "decode_ms": 573.8954480000302,
+      "decode_ms_per_step": 57.38954480000302,
+      "postprocess_attn_ms": 2.559184999995523,
+      "total_ms": 1637.3285480000277
+    },
+    {
+      "sample_id": "solidworks_windows_38",
+      "app_group": "solidworks_windows",
+      "fold": 1,
+      "img_size": [
+        3840,
+        1080
+      ],
+      "resized_size": [
+        3840,
+        1088
+      ],
+      "visual_tokens": 4080,
+      "prompt_tokens": 4171,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 321.76319000001286,
+      "vit_ms": 392.4158830000124,
+      "ttft_gen_ms": 765.0974139999676,
+      "llm_prefill_ms": 372.68153099995516,
+      "decode_ms": 521.4409980000028,
+      "decode_ms_per_step": 57.93788866666697,
+      "postprocess_attn_ms": 2.5589550000404415,
+      "total_ms": 1610.8605570000236
+    },
+    {
+      "sample_id": "solidworks_windows_76",
+      "app_group": "solidworks_windows",
+      "fold": 1,
+      "img_size": [
+        3840,
+        1080
+      ],
+      "resized_size": [
+        3840,
+        1088
+      ],
+      "visual_tokens": 4080,
+      "prompt_tokens": 4168,
+      "generated_steps": 9,
+      "coord_tokens": 8,
+      "preprocess_ms": 348.2206749999932,
+      "vit_ms": 389.1928040000039,
+      "ttft_gen_ms": 761.6326410000056,
+      "llm_prefill_ms": 372.4398370000017,
+      "decode_ms": 466.0753620000264,
+      "decode_ms_per_step": 58.2594202500033,
+      "postprocess_attn_ms": 2.98507999997355,
+      "total_ms": 1578.9137579999988
+    },
+    {
+      "sample_id": "vmware_macos_0",
+      "app_group": "vmware_macos",
+      "fold": 1,
+      "img_size": [
+        3456,
+        2234
+      ],
+      "resized_size": [
+        3456,
+        2240
+      ],
+      "visual_tokens": 7560,
+      "prompt_tokens": 7652,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 522.6073180000412,
+      "vit_ms": 1123.1511699999714,
+      "ttft_gen_ms": 1811.667497999963,
+      "llm_prefill_ms": 688.5163279999915,
+      "decode_ms": 574.8756039999989,
+      "decode_ms_per_step": 57.48756039999989,
+      "postprocess_attn_ms": 3.23169300003201,
+      "total_ms": 2912.382113000035
+    },
+    {
+      "sample_id": "vmware_macos_20",
+      "app_group": "vmware_macos",
+      "fold": 1,
+      "img_size": [
+        3456,
+        2234
+      ],
+      "resized_size": [
+        3456,
+        2240
+      ],
+      "visual_tokens": 7560,
+      "prompt_tokens": 7651,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 515.3458280000223,
+      "vit_ms": 1128.5111089999873,
+      "ttft_gen_ms": 1817.726863999951,
+      "llm_prefill_ms": 689.2157549999638,
+      "decode_ms": 586.4582110000356,
+      "decode_ms_per_step": 58.64582110000356,
+      "postprocess_attn_ms": 2.7882699999963734,
+      "total_ms": 2922.3191730000053
+    },
+    {
+      "sample_id": "vmware_macos_40",
+      "app_group": "vmware_macos",
+      "fold": 1,
+      "img_size": [
+        3456,
+        2234
+      ],
+      "resized_size": [
+        3456,
+        2240
+      ],
+      "visual_tokens": 7560,
+      "prompt_tokens": 7654,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 510.7245429999807,
+      "vit_ms": 1125.0166039999954,
+      "ttft_gen_ms": 1814.9596499999916,
+      "llm_prefill_ms": 689.9430459999962,
+      "decode_ms": 581.4301380000302,
+      "decode_ms_per_step": 58.14301380000302,
+      "postprocess_attn_ms": 2.8041529999995873,
+      "total_ms": 2909.918484000002
+    }
+  ],
+  "per_sample_stage_crop_2x": [
+    {
+      "sample_id": "davinci_macos_0",
+      "app_group": "davinci_macos",
+      "fold": 1,
+      "crop_box": [
+        1420,
+        960,
+        2708,
+        1688
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3769,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 424.42264599998225,
+      "vit_ms": 336.48022399995625,
+      "ttft_gen_ms": 675.0473260000263,
+      "llm_prefill_ms": 338.56710200007,
+      "decode_ms": 572.9689419999886,
+      "decode_ms_per_step": 57.29689419999886,
+      "postprocess_ms": 1.4787950000254568,
+      "total_ms": 1673.9177090000226
+    },
+    {
+      "sample_id": "davinci_macos_22",
+      "app_group": "davinci_macos",
+      "fold": 1,
+      "crop_box": [
+        12,
+        1183,
+        1300,
+        1911
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3772,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 412.34279399998286,
+      "vit_ms": 336.433632999956,
+      "ttft_gen_ms": 674.1724760000238,
+      "llm_prefill_ms": 337.73884300006785,
+      "decode_ms": 522.8265589999523,
+      "decode_ms_per_step": 58.09183988888359,
+      "postprocess_ms": 1.362657000015588,
+      "total_ms": 1610.7044859999746
+    },
+    {
+      "sample_id": "davinci_macos_43",
+      "app_group": "davinci_macos",
+      "fold": 1,
+      "crop_box": [
+        1068,
+        1088,
+        2356,
+        1816
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3769,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 416.06081700001596,
+      "vit_ms": 337.07637899999554,
+      "ttft_gen_ms": 674.8703270000078,
+      "llm_prefill_ms": 337.7939480000123,
+      "decode_ms": 571.4500959999782,
+      "decode_ms_per_step": 57.14500959999782,
+      "postprocess_ms": 1.4874739999868325,
+      "total_ms": 1663.8687139999888
+    },
+    {
+      "sample_id": "fruitloops_windows_0",
+      "app_group": "fruitloops_windows",
+      "fold": 1,
+      "crop_box": [
+        0,
+        0,
+        1288,
+        728
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3770,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 414.6304920000148,
+      "vit_ms": 335.34708600001295,
+      "ttft_gen_ms": 672.8988610000215,
+      "llm_prefill_ms": 337.55177500000855,
+      "decode_ms": 525.7231169999841,
+      "decode_ms_per_step": 58.4136796666649,
+      "postprocess_ms": 1.4158989999941696,
+      "total_ms": 1614.6683690000145
+    },
+    {
+      "sample_id": "fruitloops_windows_28",
+      "app_group": "fruitloops_windows",
+      "fold": 1,
+      "crop_box": [
+        0,
+        0,
+        1288,
+        728
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3770,
+      "generated_steps": 9,
+      "coord_tokens": 8,
+      "preprocess_ms": 404.10124400000313,
+      "vit_ms": 335.33059400002685,
+      "ttft_gen_ms": 670.8705010000244,
+      "llm_prefill_ms": 335.5399069999976,
+      "decode_ms": 462.94987900000706,
+      "decode_ms_per_step": 57.86873487500088,
+      "postprocess_ms": 1.2531620000117982,
+      "total_ms": 1539.1747860000464
+    },
+    {
+      "sample_id": "fruitloops_windows_56",
+      "app_group": "fruitloops_windows",
+      "fold": 1,
+      "crop_box": [
+        1228,
+        196,
+        2516,
+        924
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3780,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 418.650289000027,
+      "vit_ms": 336.6748039999834,
+      "ttft_gen_ms": 674.7220689999835,
+      "llm_prefill_ms": 338.04726500000015,
+      "decode_ms": 521.4371939999864,
+      "decode_ms_per_step": 57.937465999998494,
+      "postprocess_ms": 1.3987890000066727,
+      "total_ms": 1616.2083410000037
+    },
+    {
+      "sample_id": "macos_common_macos_0",
+      "app_group": "macos_common_macos",
+      "fold": 1,
+      "crop_box": [
+        1548,
+        737,
+        2836,
+        1465
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3769,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 417.31728700000303,
+      "vit_ms": 336.01657899998827,
+      "ttft_gen_ms": 673.9281910000159,
+      "llm_prefill_ms": 337.9116120000276,
+      "decode_ms": 579.7471180000002,
+      "decode_ms_per_step": 57.97471180000002,
+      "postprocess_ms": 1.5774959999816929,
+      "total_ms": 1672.5700920000008
+    },
+    {
+      "sample_id": "macos_common_macos_32",
+      "app_group": "macos_common_macos",
+      "fold": 1,
+      "crop_box": [
+        684,
+        1151,
+        1972,
+        1879
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3774,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 420.6274130000338,
+      "vit_ms": 336.9825389999619,
+      "ttft_gen_ms": 675.0171790000081,
+      "llm_prefill_ms": 338.03464000004624,
+      "decode_ms": 523.5271239999975,
+      "decode_ms_per_step": 58.16968044444416,
+      "postprocess_ms": 1.3851419999468817,
+      "total_ms": 1620.5568579999863
+    },
+    {
+      "sample_id": "macos_common_macos_64",
+      "app_group": "macos_common_macos",
+      "fold": 1,
+      "crop_box": [
+        2461,
+        0,
+        3749,
+        728
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3773,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 395.674305,
+      "vit_ms": 336.43349099997977,
+      "ttft_gen_ms": 674.392317000013,
+      "llm_prefill_ms": 337.95882600003324,
+      "decode_ms": 585.4325630000403,
+      "decode_ms_per_step": 58.54325630000403,
+      "postprocess_ms": 1.4825159999531934,
+      "total_ms": 1656.9817010000065
+    },
+    {
+      "sample_id": "origin_windows_0",
+      "app_group": "origin_windows",
+      "fold": 1,
+      "crop_box": [
+        1100,
+        0,
+        2388,
+        728
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3772,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 415.92069500001116,
+      "vit_ms": 337.0495240000082,
+      "ttft_gen_ms": 675.2416809999886,
+      "llm_prefill_ms": 338.1921569999804,
+      "decode_ms": 579.677380000021,
+      "decode_ms_per_step": 57.9677380000021,
+      "postprocess_ms": 1.5345889999593965,
+      "total_ms": 1672.3743449999802
+    },
+    {
+      "sample_id": "origin_windows_31",
+      "app_group": "origin_windows",
+      "fold": 1,
+      "crop_box": [
+        1292,
+        1208,
+        2580,
+        1936
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3771,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 403.937467999981,
+      "vit_ms": 338.1378099999779,
+      "ttft_gen_ms": 676.1708470000372,
+      "llm_prefill_ms": 338.03303700005927,
+      "decode_ms": 519.6926989999611,
+      "decode_ms_per_step": 57.743633222217895,
+      "postprocess_ms": 1.4103400000067268,
+      "total_ms": 1601.211353999986
+    },
+    {
+      "sample_id": "origin_windows_61",
+      "app_group": "origin_windows",
+      "fold": 1,
+      "crop_box": [
+        0,
+        0,
+        1288,
+        728
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3769,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 419.4281449999835,
+      "vit_ms": 337.7940929999568,
+      "ttft_gen_ms": 674.9516879999646,
+      "llm_prefill_ms": 337.15759500000786,
+      "decode_ms": 519.9837570000341,
+      "decode_ms_per_step": 57.77597300000379,
+      "postprocess_ms": 1.3740370000050461,
+      "total_ms": 1615.7376269999872
+    },
+    {
+      "sample_id": "powerpoint_windows_0",
+      "app_group": "powerpoint_windows",
+      "fold": 1,
+      "crop_box": [
+        1592,
+        969,
+        2880,
+        1697
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3773,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 400.58111700000154,
+      "vit_ms": 337.12216899999703,
+      "ttft_gen_ms": 674.4307689999687,
+      "llm_prefill_ms": 337.30859999997165,
+      "decode_ms": 577.9098579999982,
+      "decode_ms_per_step": 57.79098579999982,
+      "postprocess_ms": 1.4726009999890266,
+      "total_ms": 1654.3943449999574
+    },
+    {
+      "sample_id": "powerpoint_windows_41",
+      "app_group": "powerpoint_windows",
+      "fold": 1,
+      "crop_box": [
+        300,
+        69,
+        1588,
+        797
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3769,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 390.34072999999125,
+      "vit_ms": 335.26735700002064,
+      "ttft_gen_ms": 672.5984739999831,
+      "llm_prefill_ms": 337.33111699996243,
+      "decode_ms": 577.3728450000135,
+      "decode_ms_per_step": 57.73728450000135,
+      "postprocess_ms": 1.4765149999789173,
+      "total_ms": 1641.7885639999668
+    },
+    {
+      "sample_id": "powerpoint_windows_81",
+      "app_group": "powerpoint_windows",
+      "fold": 1,
+      "crop_box": [
+        0,
+        0,
+        1288,
+        728
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3770,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 447.02145999997356,
+      "vit_ms": 336.27599400000463,
+      "ttft_gen_ms": 673.8232989999915,
+      "llm_prefill_ms": 337.54730499998686,
+      "decode_ms": 576.3289740000346,
+      "decode_ms_per_step": 57.63289740000346,
+      "postprocess_ms": 1.4676429999553875,
+      "total_ms": 1698.641375999955
+    },
+    {
+      "sample_id": "pycharm_macos_0",
+      "app_group": "pycharm_macos",
+      "fold": 1,
+      "crop_box": [
+        1416,
+        157,
+        2704,
+        885
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3769,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 415.95719000002873,
+      "vit_ms": 335.8338740000022,
+      "ttft_gen_ms": 673.4443139999939,
+      "llm_prefill_ms": 337.61043999999174,
+      "decode_ms": 579.7130469999843,
+      "decode_ms_per_step": 57.97130469999843,
+      "postprocess_ms": 1.5326249999816355,
+      "total_ms": 1670.6471759999886
+    },
+    {
+      "sample_id": "pycharm_macos_39",
+      "app_group": "pycharm_macos",
+      "fold": 1,
+      "crop_box": [
+        2165,
+        1284,
+        3453,
+        2012
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3776,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 400.33752700003333,
+      "vit_ms": 335.70725800001355,
+      "ttft_gen_ms": 673.3589999999481,
+      "llm_prefill_ms": 337.65174199993453,
+      "decode_ms": 575.1995020000322,
+      "decode_ms_per_step": 57.51995020000322,
+      "postprocess_ms": 1.4904859999660403,
+      "total_ms": 1650.3865149999797
+    },
+    {
+      "sample_id": "pycharm_macos_77",
+      "app_group": "pycharm_macos",
+      "fold": 1,
+      "crop_box": [
+        958,
+        0,
+        2246,
+        728
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3770,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 418.80006899998534,
+      "vit_ms": 335.66788799998903,
+      "ttft_gen_ms": 673.6442480000164,
+      "llm_prefill_ms": 337.9763600000274,
+      "decode_ms": 569.4627429999741,
+      "decode_ms_per_step": 56.94627429999741,
+      "postprocess_ms": 1.482624000004762,
+      "total_ms": 1663.3896839999807
+    },
+    {
+      "sample_id": "solidworks_windows_0",
+      "app_group": "solidworks_windows",
+      "fold": 1,
+      "crop_box": [
+        684,
+        352,
+        1972,
+        1080
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3768,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 387.0069729999841,
+      "vit_ms": 335.50661699996454,
+      "ttft_gen_ms": 672.0073460000435,
+      "llm_prefill_ms": 336.500729000079,
+      "decode_ms": 573.4425879999776,
+      "decode_ms_per_step": 57.34425879999776,
+      "postprocess_ms": 1.4427849999947284,
+      "total_ms": 1633.899692
+    },
+    {
+      "sample_id": "solidworks_windows_38",
+      "app_group": "solidworks_windows",
+      "fold": 1,
+      "crop_box": [
+        1356,
+        0,
+        2644,
+        728
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3771,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 417.63005699999667,
+      "vit_ms": 337.10134799997604,
+      "ttft_gen_ms": 674.9005100000431,
+      "llm_prefill_ms": 337.7991620000671,
+      "decode_ms": 579.1819499999633,
+      "decode_ms_per_step": 57.91819499999633,
+      "postprocess_ms": 1.4978430000383014,
+      "total_ms": 1673.2103600000414
+    },
+    {
+      "sample_id": "solidworks_windows_76",
+      "app_group": "solidworks_windows",
+      "fold": 1,
+      "crop_box": [
+        0,
+        0,
+        1288,
+        728
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3768,
+      "generated_steps": 10,
+      "coord_tokens": 9,
+      "preprocess_ms": 405.081967000001,
+      "vit_ms": 338.11794900003633,
+      "ttft_gen_ms": 676.106295000011,
+      "llm_prefill_ms": 337.9883459999746,
+      "decode_ms": 518.6975729999972,
+      "decode_ms_per_step": 57.63306366666635,
+      "postprocess_ms": 1.3737950000063393,
+      "total_ms": 1601.2596300000155
+    },
+    {
+      "sample_id": "vmware_macos_0",
+      "app_group": "vmware_macos",
+      "fold": 1,
+      "crop_box": [
+        1324,
+        864,
+        2612,
+        1592
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3772,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 410.8879070000171,
+      "vit_ms": 337.2793209999827,
+      "ttft_gen_ms": 675.9800039999959,
+      "llm_prefill_ms": 338.7006830000132,
+      "decode_ms": 579.728842999998,
+      "decode_ms_per_step": 57.972884299999805,
+      "postprocess_ms": 1.4560619999883784,
+      "total_ms": 1668.0528159999994
+    },
+    {
+      "sample_id": "vmware_macos_20",
+      "app_group": "vmware_macos",
+      "fold": 1,
+      "crop_box": [
+        1644,
+        864,
+        2932,
+        1592
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3771,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 404.418684999996,
+      "vit_ms": 341.02353299999777,
+      "ttft_gen_ms": 679.441345999976,
+      "llm_prefill_ms": 338.4178129999782,
+      "decode_ms": 586.3732519999871,
+      "decode_ms_per_step": 58.63732519999871,
+      "postprocess_ms": 1.8069200000354613,
+      "total_ms": 1672.0402029999946
+    },
+    {
+      "sample_id": "vmware_macos_40",
+      "app_group": "vmware_macos",
+      "fold": 1,
+      "crop_box": [
+        2168,
+        1183,
+        3456,
+        1911
+      ],
+      "resized_size": [
+        2560,
+        1472
+      ],
+      "visual_tokens": 3680,
+      "prompt_tokens": 3774,
+      "generated_steps": 11,
+      "coord_tokens": 10,
+      "preprocess_ms": 412.21630400002596,
+      "vit_ms": 336.09109799999715,
+      "ttft_gen_ms": 673.8524090000055,
+      "llm_prefill_ms": 337.7613110000084,
+      "decode_ms": 578.5260299999777,
+      "decode_ms_per_step": 57.85260299999777,
+      "postprocess_ms": 1.514439000004586,
+      "total_ms": 1666.1091820000138
+    }
+  ],
+  "per_sample_online": [
+    {
+      "sample_id": "davinci_macos_0",
+      "app_group": "davinci_macos",
+      "fold": 1,
+      "error_type": "rescued_by_mvp",
+      "atomic_ms": {
+        "full_8b_ms": 2898.3185860000162,
+        "rank_regions_ms": 2.987780000012208,
+        "crop1_8b_ms": 1661.8935409999267,
+        "crop2_8b_ms": 1651.9614049999518,
+        "critic_p0_ms": 141.3906099999167,
+        "critic_p1_ms": 138.21919999998045,
+        "critic_p2_ms": 139.98896800001148,
+        "mvp_cluster_ms": 0.06400199993095157
+      },
+      "methods": {
+        "single_view": {
+          "ms": 2898.3185860000162,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 6215.225313999837,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 6215.225313999837,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 6634.760089999815,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 6634.760089999815,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 6634.760089999815,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "davinci_macos_22",
+      "app_group": "davinci_macos",
+      "fold": 1,
+      "error_type": "both_correct",
+      "atomic_ms": {
+        "full_8b_ms": 2845.4027129999986,
+        "rank_regions_ms": 2.6962270000012722,
+        "crop1_8b_ms": 1596.3437990000102,
+        "crop2_8b_ms": 1703.4494069999937,
+        "critic_p0_ms": 154.77185099996404,
+        "critic_p1_ms": 142.15841600002932,
+        "critic_p2_ms": 142.84713999995802,
+        "mvp_cluster_ms": 0.04703100000824634
+      },
+      "methods": {
+        "single_view": {
+          "ms": 2845.4027129999986,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 6147.939177000012,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 4444.44273900001,
+          "calls_8b": 2,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 3000.1745639999626,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 3000.1745639999626,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 3000.1745639999626,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "davinci_macos_43",
+      "app_group": "davinci_macos",
+      "fold": 1,
+      "error_type": "both_wrong",
+      "atomic_ms": {
+        "full_8b_ms": 2901.529977999985,
+        "rank_regions_ms": 2.989249000052041,
+        "crop1_8b_ms": 1689.0616629999613,
+        "crop2_8b_ms": 1675.8722590000161,
+        "critic_p0_ms": 143.8402149999547,
+        "critic_p1_ms": 140.67044299997633,
+        "critic_p2_ms": 141.3637739999558,
+        "mvp_cluster_ms": 0.041312000007565075
+      },
+      "methods": {
+        "single_view": {
+          "ms": 2901.529977999985,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 6269.494461000022,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 6269.494461000022,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 6695.327580999901,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 6695.327580999901,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 6695.327580999901,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "fruitloops_windows_0",
+      "app_group": "fruitloops_windows",
+      "fold": 1,
+      "error_type": "both_wrong",
+      "atomic_ms": {
+        "full_8b_ms": 1415.8259370000223,
+        "rank_regions_ms": 2.3604969999269088,
+        "crop1_8b_ms": 1607.8759460000356,
+        "crop2_8b_ms": 1598.6355900000717,
+        "critic_p0_ms": 135.97390500001438,
+        "critic_p1_ms": 133.31327900004908,
+        "critic_p2_ms": 137.92791499997747,
+        "mvp_cluster_ms": 0.041152999983751215
+      },
+      "methods": {
+        "single_view": {
+          "ms": 1415.8259370000223,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 4624.73912300004,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 4624.73912300004,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 5031.9130690000975,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 5031.9130690000975,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 5031.9130690000975,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "fruitloops_windows_28",
+      "app_group": "fruitloops_windows",
+      "fold": 1,
+      "error_type": "both_wrong",
+      "atomic_ms": {
+        "full_8b_ms": 1339.7444560000054,
+        "rank_regions_ms": 2.311865000024227,
+        "crop1_8b_ms": 1552.7608900000587,
+        "crop2_8b_ms": 1580.2472440000201,
+        "critic_p0_ms": 134.393560000035,
+        "critic_p1_ms": 143.36774299999888,
+        "critic_p2_ms": 142.40713300000607,
+        "mvp_cluster_ms": 0.056074999974953244
+      },
+      "methods": {
+        "single_view": {
+          "ms": 1339.7444560000054,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 4475.120530000084,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 4475.120530000084,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 4895.232891000149,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 4895.232891000149,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 4895.232891000149,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "fruitloops_windows_56",
+      "app_group": "fruitloops_windows",
+      "fold": 1,
+      "error_type": "both_correct",
+      "atomic_ms": {
+        "full_8b_ms": 1477.6967010000135,
+        "rank_regions_ms": 2.5678470000229936,
+        "crop1_8b_ms": 1605.4661470000156,
+        "crop2_8b_ms": 1663.8658460000215,
+        "critic_p0_ms": 134.89029499999106,
+        "critic_p1_ms": 139.42324600009215,
+        "critic_p2_ms": 136.93473199998607,
+        "mvp_cluster_ms": 0.03911600003903004
+      },
+      "methods": {
+        "single_view": {
+          "ms": 1477.6967010000135,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 4749.635657000113,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 3085.730695000052,
+          "calls_8b": 2,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 1612.5869960000045,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 1612.5869960000045,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 1612.5869960000045,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "macos_common_macos_0",
+      "app_group": "macos_common_macos",
+      "fold": 1,
+      "error_type": "both_correct",
+      "atomic_ms": {
+        "full_8b_ms": 2916.3763709999557,
+        "rank_regions_ms": 2.738944999919113,
+        "crop1_8b_ms": 1657.2476140000845,
+        "crop2_8b_ms": 1671.0663089999116,
+        "critic_p0_ms": 147.6299140000492,
+        "critic_p1_ms": 140.8445729999812,
+        "critic_p2_ms": 0.0,
+        "mvp_cluster_ms": 0.03602599997520883
+      },
+      "methods": {
+        "single_view": {
+          "ms": 2916.3763709999557,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 6247.465264999846,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 2916.3763709999557,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 3064.006285000005,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 3064.006285000005,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 3064.006285000005,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "macos_common_macos_32",
+      "app_group": "macos_common_macos",
+      "fold": 1,
+      "error_type": "broken_by_mvp",
+      "atomic_ms": {
+        "full_8b_ms": 2901.2360109999236,
+        "rank_regions_ms": 2.7831800000512885,
+        "crop1_8b_ms": 1578.7337430000434,
+        "crop2_8b_ms": 1665.4291500000227,
+        "critic_p0_ms": 140.06525599995712,
+        "critic_p1_ms": 138.89571999993677,
+        "critic_p2_ms": 139.47567299999264,
+        "mvp_cluster_ms": 0.04091199991762551
+      },
+      "methods": {
+        "single_view": {
+          "ms": 2901.2360109999236,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 6148.222995999959,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 6148.222995999959,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 6566.6187329999275,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 6566.6187329999275,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 6566.6187329999275,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "macos_common_macos_64",
+      "app_group": "macos_common_macos",
+      "fold": 1,
+      "error_type": "rescued_by_mvp",
+      "atomic_ms": {
+        "full_8b_ms": 3664.6619239999723,
+        "rank_regions_ms": 2.853945999959251,
+        "crop1_8b_ms": 1690.653396000016,
+        "crop2_8b_ms": 1623.8870399999996,
+        "critic_p0_ms": 164.0167120000342,
+        "critic_p1_ms": 163.90427800001817,
+        "critic_p2_ms": 0.0,
+        "mvp_cluster_ms": 0.038724999967598706
+      },
+      "methods": {
+        "single_view": {
+          "ms": 3664.6619239999723,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 6982.095030999915,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 6982.095030999915,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 7309.977295999999,
+          "calls_8b": 3,
+          "calls_2b": 2,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 5686.0902559999995,
+          "calls_8b": 2,
+          "calls_2b": 2,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 7309.977295999999,
+          "calls_8b": 3,
+          "calls_2b": 2,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "origin_windows_0",
+      "app_group": "origin_windows",
+      "fold": 1,
+      "error_type": "both_wrong",
+      "atomic_ms": {
+        "full_8b_ms": 3260.2956279999944,
+        "rank_regions_ms": 2.4929200000087803,
+        "crop1_8b_ms": 1652.4397119999321,
+        "crop2_8b_ms": 1655.8550949999926,
+        "critic_p0_ms": 152.16044499993586,
+        "critic_p1_ms": 147.9660420000073,
+        "critic_p2_ms": 147.6098230000389,
+        "mvp_cluster_ms": 0.040332000025955494
+      },
+      "methods": {
+        "single_view": {
+          "ms": 3260.2956279999944,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 6571.123686999954,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 6571.123686999954,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 7018.81966499991,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 7018.81966499991,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 7018.81966499991,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "origin_windows_31",
+      "app_group": "origin_windows",
+      "fold": 1,
+      "error_type": "both_correct",
+      "atomic_ms": {
+        "full_8b_ms": 3297.2905140001103,
+        "rank_regions_ms": 2.6981119999618386,
+        "crop1_8b_ms": 1593.771339,
+        "crop2_8b_ms": 1657.3447810000062,
+        "critic_p0_ms": 140.79535200005466,
+        "critic_p1_ms": 140.5621720000454,
+        "critic_p2_ms": 138.75978800001576,
+        "mvp_cluster_ms": 0.03846900006010401
+      },
+      "methods": {
+        "single_view": {
+          "ms": 3297.2905140001103,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 6551.143215000138,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 3297.2905140001103,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 6971.222058000194,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 5175.117489000172,
+          "calls_8b": 2,
+          "calls_2b": 2,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 5175.117489000172,
+          "calls_8b": 2,
+          "calls_2b": 2,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "origin_windows_61",
+      "app_group": "origin_windows",
+      "fold": 1,
+      "error_type": "both_wrong",
+      "atomic_ms": {
+        "full_8b_ms": 3243.4489780000604,
+        "rank_regions_ms": 2.6552890000175466,
+        "crop1_8b_ms": 1618.6007420000124,
+        "crop2_8b_ms": 1604.6787190000487,
+        "critic_p0_ms": 157.166597000014,
+        "critic_p1_ms": 146.72282100002576,
+        "critic_p2_ms": 145.04688600004556,
+        "mvp_cluster_ms": 0.04024400004709605
+      },
+      "methods": {
+        "single_view": {
+          "ms": 3243.4489780000604,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 6469.423972000186,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 6469.423972000186,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 6918.320032000224,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 6918.320032000224,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 6918.320032000224,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "powerpoint_windows_0",
+      "app_group": "powerpoint_windows",
+      "fold": 1,
+      "error_type": "both_wrong",
+      "atomic_ms": {
+        "full_8b_ms": 1922.407301000021,
+        "rank_regions_ms": 3.047013999889714,
+        "crop1_8b_ms": 1649.103789000037,
+        "crop2_8b_ms": 1669.9824109999781,
+        "critic_p0_ms": 137.0002950000071,
+        "critic_p1_ms": 145.1775320000479,
+        "critic_p2_ms": 136.11420799998086,
+        "mvp_cluster_ms": 0.03990000004705507
+      },
+      "methods": {
+        "single_view": {
+          "ms": 1922.407301000021,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 5244.580414999973,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 5244.580414999973,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 5662.832549999962,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 5662.832549999962,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 5662.832549999962,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "powerpoint_windows_41",
+      "app_group": "powerpoint_windows",
+      "fold": 1,
+      "error_type": "both_wrong",
+      "atomic_ms": {
+        "full_8b_ms": 1940.9748730000729,
+        "rank_regions_ms": 2.4398430000474036,
+        "crop1_8b_ms": 1673.7797790000286,
+        "crop2_8b_ms": 1693.060019000086,
+        "critic_p0_ms": 136.9248639999796,
+        "critic_p1_ms": 138.88211000005413,
+        "critic_p2_ms": 136.3708650000035,
+        "mvp_cluster_ms": 0.04113900001811999
+      },
+      "methods": {
+        "single_view": {
+          "ms": 1940.9748730000729,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 5310.295653000253,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 5310.295653000253,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 5722.432353000272,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 5722.432353000272,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 5722.432353000272,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "powerpoint_windows_81",
+      "app_group": "powerpoint_windows",
+      "fold": 1,
+      "error_type": "both_correct",
+      "atomic_ms": {
+        "full_8b_ms": 1932.7322609999555,
+        "rank_regions_ms": 2.500407999946219,
+        "crop1_8b_ms": 1660.5145839999977,
+        "crop2_8b_ms": 1668.4446779999007,
+        "critic_p0_ms": 136.57639400003063,
+        "critic_p1_ms": 134.28275399996892,
+        "critic_p2_ms": 136.4990660000558,
+        "mvp_cluster_ms": 0.03806699999131524
+      },
+      "methods": {
+        "single_view": {
+          "ms": 1932.7322609999555,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 5264.2299979997915,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 3595.7472529998995,
+          "calls_8b": 2,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 5671.550144999856,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 5671.550144999856,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 5671.550144999856,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "pycharm_macos_0",
+      "app_group": "pycharm_macos",
+      "fold": 1,
+      "error_type": "both_correct",
+      "atomic_ms": {
+        "full_8b_ms": 3640.343508000001,
+        "rank_regions_ms": 2.832474000001639,
+        "crop1_8b_ms": 1656.4261070000157,
+        "crop2_8b_ms": 1669.736131000036,
+        "critic_p0_ms": 158.7603369999897,
+        "critic_p1_ms": 163.75303100005567,
+        "critic_p2_ms": 158.04240900001787,
+        "mvp_cluster_ms": 0.037573999975393235
+      },
+      "methods": {
+        "single_view": {
+          "ms": 3640.343508000001,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 6969.37579400003,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 5299.602089000018,
+          "calls_8b": 2,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 7449.893997000117,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 7449.893997000117,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 7449.893997000117,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "pycharm_macos_39",
+      "app_group": "pycharm_macos",
+      "fold": 1,
+      "error_type": "both_correct",
+      "atomic_ms": {
+        "full_8b_ms": 3678.7287170000127,
+        "rank_regions_ms": 3.1720169999971404,
+        "crop1_8b_ms": 1653.1986369999458,
+        "crop2_8b_ms": 1649.6227989999852,
+        "critic_p0_ms": 146.95708499993998,
+        "critic_p1_ms": 145.3837100000328,
+        "critic_p2_ms": 146.46510700004,
+        "mvp_cluster_ms": 0.03804699997544958
+      },
+      "methods": {
+        "single_view": {
+          "ms": 3678.7287170000127,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 6984.760216999916,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 6984.760216999916,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 3825.6858019999527,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 3825.6858019999527,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 3825.6858019999527,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "pycharm_macos_77",
+      "app_group": "pycharm_macos",
+      "fold": 1,
+      "error_type": "both_wrong",
+      "atomic_ms": {
+        "full_8b_ms": 3636.0745369998995,
+        "rank_regions_ms": 2.7091660000451157,
+        "crop1_8b_ms": 1664.6717099999933,
+        "crop2_8b_ms": 1663.6690829999452,
+        "critic_p0_ms": 159.01509500008615,
+        "critic_p1_ms": 162.58435500003543,
+        "critic_p2_ms": 159.29321800001617,
+        "mvp_cluster_ms": 0.04137799999170966
+      },
+      "methods": {
+        "single_view": {
+          "ms": 3636.0745369998995,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 6967.165873999875,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 6967.165873999875,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 7448.017164000021,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 7448.017164000021,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 7448.017164000021,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "solidworks_windows_0",
+      "app_group": "solidworks_windows",
+      "fold": 1,
+      "error_type": "both_correct",
+      "atomic_ms": {
+        "full_8b_ms": 1672.95057299998,
+        "rank_regions_ms": 2.6201109999419714,
+        "crop1_8b_ms": 1660.269631999995,
+        "crop2_8b_ms": 1668.2412920000615,
+        "critic_p0_ms": 137.2025370000074,
+        "critic_p1_ms": 136.315489000026,
+        "critic_p2_ms": 135.38633899997876,
+        "mvp_cluster_ms": 0.042577999920467846
+      },
+      "methods": {
+        "single_view": {
+          "ms": 1672.95057299998,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 5004.124185999899,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 5004.124185999899,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 5412.985972999991,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 3609.3583419999504,
+          "calls_8b": 2,
+          "calls_2b": 2,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 3609.3583419999504,
+          "calls_8b": 2,
+          "calls_2b": 2,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "solidworks_windows_38",
+      "app_group": "solidworks_windows",
+      "fold": 1,
+      "error_type": "both_wrong",
+      "atomic_ms": {
+        "full_8b_ms": 1620.1625940000213,
+        "rank_regions_ms": 2.7657929999804765,
+        "crop1_8b_ms": 1665.6616840000424,
+        "crop2_8b_ms": 1678.3361909999712,
+        "critic_p0_ms": 135.10125499999504,
+        "critic_p1_ms": 137.9763139999568,
+        "critic_p2_ms": 137.3743410000543,
+        "mvp_cluster_ms": 0.0417149999520916
+      },
+      "methods": {
+        "single_view": {
+          "ms": 1620.1625940000213,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 4966.9679769999675,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 4966.9679769999675,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 5377.378172000022,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 3561.667639999996,
+          "calls_8b": 2,
+          "calls_2b": 2,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 5377.378172000022,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "solidworks_windows_76",
+      "app_group": "solidworks_windows",
+      "fold": 1,
+      "error_type": "broken_by_mvp",
+      "atomic_ms": {
+        "full_8b_ms": 1565.2978820000953,
+        "rank_regions_ms": 2.513608000072054,
+        "crop1_8b_ms": 1660.6441080000423,
+        "crop2_8b_ms": 1614.8139379999975,
+        "critic_p0_ms": 139.95718500007115,
+        "critic_p1_ms": 134.72088699995766,
+        "critic_p2_ms": 135.00818200009235,
+        "mvp_cluster_ms": 0.04029000001537497
+      },
+      "methods": {
+        "single_view": {
+          "ms": 1565.2978820000953,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 4843.3098260002225,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "b4_b2": {
+          "ms": 4843.3098260002225,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "vsr_tau077": {
+          "ms": 5252.955790000328,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": false
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 3503.1336700002385,
+          "calls_8b": 2,
+          "calls_2b": 2,
+          "ok": false
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 3503.1336700002385,
+          "calls_8b": 2,
+          "calls_2b": 2,
+          "ok": false
+        }
+      }
+    },
+    {
+      "sample_id": "vmware_macos_0",
+      "app_group": "vmware_macos",
+      "fold": 1,
+      "error_type": "both_correct",
+      "atomic_ms": {
+        "full_8b_ms": 2901.4962239999704,
+        "rank_regions_ms": 2.831004999961806,
+        "crop1_8b_ms": 1679.0354739999884,
+        "crop2_8b_ms": 1657.0598479999035,
+        "critic_p0_ms": 143.0415909999283,
+        "critic_p1_ms": 138.67499200000566,
+        "critic_p2_ms": 142.62324399999216,
+        "mvp_cluster_ms": 0.04097700002603233
+      },
+      "methods": {
+        "single_view": {
+          "ms": 2901.4962239999704,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 6240.46352799985,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 4583.362702999921,
+          "calls_8b": 2,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 6664.76237799975,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 6664.76237799975,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 6664.76237799975,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "vmware_macos_20",
+      "app_group": "vmware_macos",
+      "fold": 1,
+      "error_type": "rescued_by_mvp",
+      "atomic_ms": {
+        "full_8b_ms": 2952.264118999892,
+        "rank_regions_ms": 2.9290020000871664,
+        "crop1_8b_ms": 1679.0022449999924,
+        "crop2_8b_ms": 1673.0202850000069,
+        "critic_p0_ms": 140.07813000000624,
+        "critic_p1_ms": 142.42716700005076,
+        "critic_p2_ms": 138.06037599999854,
+        "mvp_cluster_ms": 0.042351999923084804
+      },
+      "methods": {
+        "single_view": {
+          "ms": 2952.264118999892,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": false
+        },
+        "mvp_merged": {
+          "ms": 6307.258002999902,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 6307.258002999902,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 6727.781324000034,
+          "calls_8b": 3,
+          "calls_2b": 3,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 4916.700663000029,
+          "calls_8b": 2,
+          "calls_2b": 2,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 4916.700663000029,
+          "calls_8b": 2,
+          "calls_2b": 2,
+          "ok": true
+        }
+      }
+    },
+    {
+      "sample_id": "vmware_macos_40",
+      "app_group": "vmware_macos",
+      "fold": 1,
+      "error_type": "both_correct",
+      "atomic_ms": {
+        "full_8b_ms": 2904.182300000002,
+        "rank_regions_ms": 2.8799350000099366,
+        "crop1_8b_ms": 1657.0944380000583,
+        "crop2_8b_ms": 1654.6693359999836,
+        "critic_p0_ms": 144.35782200007452,
+        "critic_p1_ms": 138.14263900007973,
+        "critic_p2_ms": 0.0,
+        "mvp_cluster_ms": 0.03566100008356443
+      },
+      "methods": {
+        "single_view": {
+          "ms": 2904.182300000002,
+          "calls_8b": 1,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "mvp_merged": {
+          "ms": 6218.861670000138,
+          "calls_8b": 3,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "b4_b2": {
+          "ms": 4564.15667300007,
+          "calls_8b": 2,
+          "calls_2b": 0,
+          "ok": true
+        },
+        "vsr_tau077": {
+          "ms": 3048.5401220000767,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        },
+        "progressive_vsr_tau077_057": {
+          "ms": 3048.5401220000767,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        },
+        "progressive_vsr_conservative_077_077": {
+          "ms": 3048.5401220000767,
+          "calls_8b": 1,
+          "calls_2b": 1,
+          "ok": true
+        }
+      }
+    }
+  ]
+}

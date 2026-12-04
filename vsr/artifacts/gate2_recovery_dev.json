@@ -1,0 +1,150 @@
+{
+  "timestamp_utc": "2026-11-27T12:43:51.805403+00:00",
+  "gpu_name": "NVIDIA L4",
+  "n_dev_total": 1061,
+  "n_dev_type_c": 300,
+  "covered": 160,
+  "missed": 140,
+  "delta_rec": 0.05,
+  "lam": 0.8,
+  "sigma": 2.0,
+  "iou_threshold": 0.6,
+  "tau_recover": 0.7,
+  "control_n": 60,
+  "non_tc_low_conf_check": {
+    "n_checked": 47,
+    "accepted_count": 21,
+    "rescued_count": 0,
+    "broken_count": 11,
+    "net_delta_count": -11
+  },
+  "peak_vram_phase1_8b_mb": 17892.86,
+  "peak_vram_phase2_2b_mb": 6093.35,
+  "methods": {
+    "unmodified_third": {
+      "n_evaluated": 300,
+      "oracle_rescue_count": 13,
+      "oracle_rescue_rate": 0.043333333333333335,
+      "accepted_count": 32,
+      "accepted_correct_count": 4,
+      "accepted_rescue_rate": 0.013333333333333334,
+      "candidate_coverage_delta": 0.012252591894439209,
+      "type_c_net_accuracy_delta": 0.003770028275212064,
+      "net_accuracy_delta": 0.003770028275212064,
+      "crop_iou_mean": 0.8171718094694402,
+      "dedup_reused_crops": 0,
+      "covered": {
+        "n": 160,
+        "oracle_rescue_count": 9,
+        "oracle_rescue_rate": 0.05625,
+        "accepted_count": 10,
+        "accepted_correct_count": 1,
+        "accepted_rescue_rate": 0.00625,
+        "crop_iou_mean": 0.8423381607202292
+      },
+      "missed": {
+        "n": 140,
+        "oracle_rescue_count": 4,
+        "oracle_rescue_rate": 0.02857142857142857,
+        "accepted_count": 22,
+        "accepted_correct_count": 3,
+        "accepted_rescue_rate": 0.02142857142857143,
+        "crop_iou_mean": 0.7884102651828245
+      }
+    },
+    "gaussian_soft_suppression": {
+      "n_evaluated": 300,
+      "oracle_rescue_count": 12,
+      "oracle_rescue_rate": 0.04,
+      "accepted_count": 48,
+      "accepted_correct_count": 4,
+      "accepted_rescue_rate": 0.013333333333333334,
+      "candidate_coverage_delta": 0.011310084825636193,
+      "type_c_net_accuracy_delta": 0.003770028275212064,
+      "net_accuracy_delta": -0.006597549481621112,
+      "crop_iou_mean": 0.41326236929525495,
+      "dedup_reused_crops": 15,
+      "covered": {
+        "n": 160,
+        "oracle_rescue_count": 6,
+        "oracle_rescue_rate": 0.0375,
+        "accepted_count": 22,
+        "accepted_correct_count": 1,
+        "accepted_rescue_rate": 0.00625,
+        "crop_iou_mean": 0.44976290510193573
+      },
+      "missed": {
+        "n": 140,
+        "oracle_rescue_count": 6,
+        "oracle_rescue_rate": 0.04285714285714286,
+        "accepted_count": 26,
+        "accepted_correct_count": 3,
+        "accepted_rescue_rate": 0.02142857142857143,
+        "crop_iou_mean": 0.3715474712304768
+      }
+    },
+    "random_retry": {
+      "n_evaluated": 60,
+      "oracle_rescue_count": 3,
+      "oracle_rescue_rate": 0.05,
+      "accepted_count": 12,
+      "accepted_correct_count": 1,
+      "accepted_rescue_rate": 0.016666666666666666,
+      "candidate_coverage_delta": 0.002827521206409048,
+      "type_c_net_accuracy_delta": 0.000942507068803016,
+      "net_accuracy_delta": 0.000942507068803016,
+      "crop_iou_mean": 0.08374078557769862,
+      "dedup_reused_crops": 0,
+      "covered": {
+        "n": 32,
+        "oracle_rescue_count": 1,
+        "oracle_rescue_rate": 0.03125,
+        "accepted_count": 6,
+        "accepted_correct_count": 1,
+        "accepted_rescue_rate": 0.03125,
+        "crop_iou_mean": 0.08257340401946614
+      },
+      "missed": {
+        "n": 28,
+        "oracle_rescue_count": 2,
+        "oracle_rescue_rate": 0.07142857142857142,
+        "accepted_count": 6,
+        "accepted_correct_count": 0,
+        "accepted_rescue_rate": 0.0,
+        "crop_iou_mean": 0.08507493592996429
+      }
+    },
+    "red_x": {
+      "n_evaluated": 60,
+      "oracle_rescue_count": 3,
+      "oracle_rescue_rate": 0.05,
+      "accepted_count": 6,
+      "accepted_correct_count": 2,
+      "accepted_rescue_rate": 0.03333333333333333,
+      "candidate_coverage_delta": 0.002827521206409048,
+      "type_c_net_accuracy_delta": 0.001885014137606032,
+      "net_accuracy_delta": 0.001885014137606032,
+      "crop_iou_mean": 0.9128494902553945,
+      "dedup_reused_crops": 0,
+      "covered": {
+        "n": 32,
+        "oracle_rescue_count": 2,
+        "oracle_rescue_rate": 0.0625,
+        "accepted_count": 4,
+        "accepted_correct_count": 1,
+        "accepted_rescue_rate": 0.03125,
+        "crop_iou_mean": 0.9592945563602958
+      },
+      "missed": {
+        "n": 28,
+        "oracle_rescue_count": 1,
+        "oracle_rescue_rate": 0.03571428571428571,
+        "accepted_count": 2,
+        "accepted_correct_count": 1,
+        "accepted_rescue_rate": 0.03571428571428571,
+        "crop_iou_mean": 0.859769414706936
+      }
+    }
+  },
+  "decision": "FALLBACK_VERIFY_SKIP"
+}

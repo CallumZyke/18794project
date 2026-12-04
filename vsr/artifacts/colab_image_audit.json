@@ -1,0 +1,23 @@
+{
+  "total_expected": 1581,
+  "present_count": 1581,
+  "missing_count": 0,
+  "drive_cached": false,
+  "zero_inference": true,
+  "timestamp_utc": "2026-11-27T05:14:08.492128+00:00",
+  "pil_verified_count": 1581,
+  "pil_corrupt_count": 0,
+  "pil_corrupt_samples": [],
+  "pil_size_mismatch_count": 0,
+  "pil_size_mismatches": [],
+  "image_disk_audit": {
+    "checked": true,
+    "images_dir": "/content/data/screenspot-pro/images",
+    "missing_count": 0,
+    "missing_samples": [],
+    "unique_sha256": 1551,
+    "byte_size_collisions_count": 24,
+    "sha256_collision_groups_count": 23
+  },
+  "manifest_total_samples": 1581
+}

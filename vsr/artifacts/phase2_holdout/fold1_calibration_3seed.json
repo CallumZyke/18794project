@@ -1,0 +1,184 @@
+{
+  "timestamp_utc": "2026-11-27T19:55:01.741455+00:00",
+  "gpu_name": "NVIDIA L4",
+  "model_id": "microsoft/GUI-Actor-Verifier-2B",
+  "model_revision": "30dd0db468762d45df20b5a01c4084c5a3ed3ca3",
+  "view_mode": "gui_actor_native_crop500",
+  "seeds": {
+    "42": {
+      "seed": 42,
+      "t_opt": 1.3919547470833544,
+      "fold1_auroc": 0.8587542131190045,
+      "fold1_auprc": 0.904702987295121,
+      "fold1_selection_acc_raw3": 0.6324110671936759,
+      "fold1_nll_before": 0.49404785039797966,
+      "fold1_nll_after": 0.478020106557768,
+      "fold1_ece_before": 0.09207734570862124,
+      "fold1_ece_after": 0.07785972237080194,
+      "fold1_brier_before": 0.16267632522085482,
+      "fold1_brier_after": 0.15811649969834207,
+      "train_time_sec": 1068.72,
+      "source": "phase1_reused"
+    },
+    "1024": {
+      "fold1_samples": 506,
+      "fold1_unique_candidates": 1802,
+      "t_opt": 1.5524142319268845,
+      "fold1_selection_acc_raw3": 0.6264822134387352,
+      "fold1_auroc": 0.8562807881773399,
+      "fold1_auprc": 0.9025630610552752,
+      "fold1_nll_before": 0.518982707710633,
+      "fold1_nll_after": 0.48939410167545194,
+      "fold1_ece_before": 0.12035380537646169,
+      "fold1_ece_after": 0.0893745961372576,
+      "fold1_brier_before": 0.1709302502008567,
+      "fold1_brier_after": 0.16277655644125588,
+      "seed": 1024,
+      "train_time_sec": 1068.83,
+      "train_meta": {
+        "model_path": "/content/models/GUI-Actor-Verifier-2B",
+        "model_type": "qwen2_vl",
+        "view_mode": "gui_actor_native_crop500",
+        "seed": 1024,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "exclude_modules": [],
+        "dtype": "bfloat16",
+        "epochs": 2,
+        "batch_size": 4,
+        "grad_accum": 4,
+        "lr": 5e-05,
+        "optimizer_steps": 156,
+        "epoch_losses": [
+          0.6202080051024114,
+          0.3807740153804902
+        ],
+        "peak_vram_mb": 5605.62841796875,
+        "token_ids": {
+          "pos_ids": [
+            2514,
+            3007,
+            1866,
+            830,
+            20611
+          ],
+          "neg_ids": [
+            4049,
+            3557,
+            3849,
+            895,
+            30351
+          ],
+          "official_pos_ids": [
+            2514
+          ],
+          "official_neg_ids": [
+            4049
+          ]
+        },
+        "data_stats": {
+          "total_examples": 1238,
+          "unique_samples": 555,
+          "positives": 619,
+          "negatives": 619,
+          "pos_neg_ratio": 1.0,
+          "shared_hallucination_negatives": 120,
+          "b3_hard_fp_negatives": 450
+        },
+        "trainable_params": 18464768,
+        "total_params": 2227024896
+      },
+      "source": "phase2_trained"
+    },
+    "2026": {
+      "fold1_samples": 506,
+      "fold1_unique_candidates": 1802,
+      "t_opt": 1.3846577800172555,
+      "fold1_selection_acc_raw3": 0.6284584980237155,
+      "fold1_auroc": 0.8576289862587503,
+      "fold1_auprc": 0.9028828552556563,
+      "fold1_nll_before": 0.4979826344021502,
+      "fold1_nll_after": 0.482238907960214,
+      "fold1_ece_before": 0.09522082920589542,
+      "fold1_ece_after": 0.08024169209552895,
+      "fold1_brier_before": 0.16411709225733861,
+      "fold1_brier_after": 0.15952236674743753,
+      "seed": 2026,
+      "train_time_sec": 1049.98,
+      "train_meta": {
+        "model_path": "/content/models/GUI-Actor-Verifier-2B",
+        "model_type": "qwen2_vl",
+        "view_mode": "gui_actor_native_crop500",
+        "seed": 2026,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "exclude_modules": [],
+        "dtype": "bfloat16",
+        "epochs": 2,
+        "batch_size": 4,
+        "grad_accum": 4,
+        "lr": 5e-05,
+        "optimizer_steps": 156,
+        "epoch_losses": [
+          0.6274421303983657,
+          0.3804873476706205
+        ],
+        "peak_vram_mb": 5605.35400390625,
+        "token_ids": {
+          "pos_ids": [
+            2514,
+            3007,
+            1866,
+            830,
+            20611
+          ],
+          "neg_ids": [
+            4049,
+            3557,
+            3849,
+            895,
+            30351
+          ],
+          "official_pos_ids": [
+            2514
+          ],
+          "official_neg_ids": [
+            4049
+          ]
+        },
+        "data_stats": {
+          "total_examples": 1238,
+          "unique_samples": 555,
+          "positives": 619,
+          "negatives": 619,
+          "pos_neg_ratio": 1.0,
+          "shared_hallucination_negatives": 120,
+          "b3_hard_fp_negatives": 450
+        },
+        "trainable_params": 18464768,
+        "total_params": 2227024896
+      },
+      "source": "phase2_trained"
+    }
+  }
+}

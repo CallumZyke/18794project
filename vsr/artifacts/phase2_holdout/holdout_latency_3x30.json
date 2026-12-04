@@ -1,0 +1,94 @@
+{
+  "timestamp_utc": "2026-11-27T21:59:46.177681+00:00",
+  "gpu_name": "NVIDIA L4",
+  "n_samples": 30,
+  "n_repeats": 3,
+  "sample_ids": [
+    "autocad_windows_0",
+    "autocad_windows_24",
+    "autocad_windows_9",
+    "eviews_windows_0",
+    "eviews_windows_31",
+    "eviews_windows_9",
+    "excel_macos_0",
+    "excel_macos_38",
+    "excel_macos_9",
+    "inventor_windows_0",
+    "inventor_windows_40",
+    "inventor_windows_9",
+    "linux_common_linux_0",
+    "linux_common_linux_31",
+    "linux_common_linux_9",
+    "photoshop_windows_0",
+    "photoshop_windows_31",
+    "photoshop_windows_9",
+    "premiere_windows_0",
+    "premiere_windows_32",
+    "premiere_windows_9",
+    "quartus_windows_0",
+    "quartus_windows_29",
+    "quartus_windows_9",
+    "stata_windows_0",
+    "stata_windows_30",
+    "stata_windows_9",
+    "vscode_macos_0",
+    "vscode_macos_33",
+    "vscode_macos_9"
+  ],
+  "peak_vram_8b_mb": 19193.41,
+  "peak_vram_2b_mb": 4410.93,
+  "8b_full": {
+    "repeat_means_ms": [
+      4274.730467933235,
+      4270.273713466607,
+      4272.242388799957
+    ],
+    "across_repeats_mean_ms": 4272.415523399933,
+    "across_repeats_std_ms": 2.233415945638783,
+    "pooled": {
+      "n": 90,
+      "mean_ms": 4272.415523399933,
+      "std_ms": 1910.6863168755212,
+      "median_ms": 3622.760618999564,
+      "p95_ms": 7852.507095700457,
+      "min_ms": 2082.572449999134,
+      "max_ms": 8771.188131999224
+    }
+  },
+  "8b_crop": {
+    "repeat_means_ms": [
+      3643.334329533536,
+      3638.6229103333485,
+      3639.443249267
+    ],
+    "across_repeats_mean_ms": 3640.466829711295,
+    "across_repeats_std_ms": 2.516973463195782,
+    "pooled": {
+      "n": 90,
+      "mean_ms": 3640.4668297112953,
+      "std_ms": 42.664659764534804,
+      "median_ms": 3655.1057910000964,
+      "p95_ms": 3685.593648300801,
+      "min_ms": 3505.837683998834,
+      "max_ms": 3697.7082260000316
+    }
+  },
+  "2b_crop500_single": {
+    "repeat_means_ms": [
+      155.0944590667617,
+      155.40202533344805,
+      153.15671463346612
+    ],
+    "across_repeats_mean_ms": 154.55106634455862,
+    "across_repeats_std_ms": 1.2172969123310788,
+    "pooled": {
+      "n": 90,
+      "mean_ms": 154.55106634455862,
+      "std_ms": 4.632225616809203,
+      "median_ms": 153.0441505001363,
+      "p95_ms": 162.65924655017443,
+      "min_ms": 148.85042199966847,
+      "max_ms": 181.660403000933
+    }
+  }
+}

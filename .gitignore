@@ -15,3 +15,5 @@ backups/
 *.log
 worker.jsonl
 *.tar.gz
+!vsr/data/
+!vsr/data/**

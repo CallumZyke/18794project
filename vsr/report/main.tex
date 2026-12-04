@@ -1,0 +1,321 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers, compress}{natbib}
+\usepackage[final]{style}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+\let\olditemize\itemize
+\renewcommand\itemize{\olditemize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}
+\let\oldenumerate\enumerate
+\renewcommand\enumerate{\oldenumerate\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}
+
+\title{Verify--Skip--Recover: Critic-Controlled Adaptive Visual Computation for Frozen GUI Grounding Models}
+
+\author{%
+  Ke (Callum) Zhao \\
+  Electrical and Computer Engineering \\
+  \texttt{callumz@andrew.cmu.edu} \\
+  \And
+  Xuecheng Liu \\
+  Electrical and Computer Engineering \\
+  \texttt{xuechen2@andrew.cmu.edu} \\
+  \AND
+  Shiyuan (Andrew) Wang \\
+  Electrical and Computer Engineering \\
+  \texttt{awang6@andrew.cmu.edu} \\
+  \And
+  Junbo Huang \\
+  Electrical and Computer Engineering \\
+  \texttt{junboh@andrew.cmu.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Frozen vision-language GUI agents struggle to localize small icons on 4K desktop displays. On ScreenSpot-Pro ($n{=}1{,}581$), single-pass \texttt{Qwen3-VL-8B-Instruct} achieves $54.65\%$, while Multi-View Prediction (MVP) reaches $64.83\%$ ($65.3\%$ in the original paper) by adding two attention-selected crops. However, MVP's public code runs four 8B forward passes per query (including a separate full-image pass solely to capture Layer-24 attention) and still trails the $70.46\%$ candidate oracle due to over-refinement and selection misses. We study Verify--Skip--Recover (VSR), an adaptive wrapper around the frozen 8B grounder evaluated under an application-isolated split ($1{,}061$ Dev vs.\ $520$ Holdout across $10$ unseen groups). First, \texttt{MVP-Merged} folds attention capture into Call~\#1 ($4{\to}3$ passes). Second, a LoRA-adapted, temperature-scaled 2B critic (\texttt{GUI-Actor-Verifier-2B}) gates single-pass early exit (Skip) and candidate reranking (Verify); a third-crop Recover branch rescued only $4.0\%$ of Dev all-wrong cases and was pruned, leaving \texttt{Verify--Skip} as the final system. In offline replay on the $520$-sample Holdout across three critic seeds, \texttt{VSR (Verify+Skip)} is not significantly different in accuracy from Legacy MVP ($61.86{\pm}0.11\%$ vs.\ $61.15\%$; McNemar $p{=}0.63\text{--}0.76$; seed-42 10-group 95\% CI $[-1.9, +3.8]$), while cutting 8B calls by $38.1\%$ ($4.00{\to}2.48{\times}$, two-thirds from pass merging and one-third from early exit) and estimated L4 latency by $37.0\%$ ($16.16{\to}10.18\,\text{s}$). On the same split, a zero-training, zero-2B cascade (\texttt{B4+B2}) reaches a similar single-model efficiency point ($60.96\%$ at $2.47{\times}$ 8B, $9.80\,\text{s}$); the calibrated 2B critic mainly gives higher $1{\times}$-pass early-exit coverage ($26.2\%$ vs.\ $5.8\%$ for Fold-1 thresholded logprob gating and $14.0\%$ for calibrated zero-shot verification). In a homogeneous L4 paired follow-up across all $1{,}026$ Fold~1+2 queries (Section~\ref{sec:overnight}), $1.5{\times}$ progressive early exit (\texttt{Prog-VSR Hybrid}) saves $37.2\%$ replay latency and $35.1\%$ visual tokens vs.\ $2.0{\times}$ \texttt{MVP-Merged} at $60.71{\pm}0.22\%$ ($p{=}0.560/0.666$) while rescuing dense-icon drifts of relaxed heuristics, and live \texttt{A100-40GB} profiling confirms $24.2\%$ wall-clock savings ($5.76{\to}4.37\,\text{s}$) alongside negative complementarity for \texttt{GUI-Actor-7B}.
+\end{abstract}
+
+\section{Introduction}
+
+Autonomous computer-use agents built on vision-language models (VLMs) repeatedly map natural-language instructions to pixel coordinates on desktop screens~\cite{xie2024osworld,cheng2024seeclick}. Even strong generalist VLMs~\cite{wang2024qwen2vl,bai2025qwen25vl,bai2025qwen3vl} struggle on dense 4K workstation interfaces: on ScreenSpot-Pro~\cite{li2025screenspotpro} ($1{,}581$ queries across $23$ applications and $3$ OS common groups, $26$ groups total), targets often occupy $<0.05\%$ of the screen, and single-pass frozen \texttt{Qwen3-VL-8B-Instruct} reaches only $864/1{,}581$ ($54.65\%$).
+
+Test-time visual scaling improves grounding without retraining the backbone. Multi-View Prediction (MVP)~\cite{zhang2026mvp} extracts Layer-24 attention to crop $K{=}2$ high-resolution regions and picks the final click via $14\,\text{px}$ spatial clustering, achieving $65.3\%$ in the original paper and $1{,}025/1{,}581$ ($64.83\%$) in our PyTorch SDPA reproduction. Auditing all $1{,}581$ ScreenSpot-Pro predictions exposes three bottlenecks:
+\begin{enumerate}
+  \item \emph{Over-refinement and selection losses ($5.63\,\text{pp}$ oracle gap).} While MVP rescues $204$ wrong single-pass predictions, it breaks $43$ correct full-image predictions (Type~A; on $21/43$ neither crop fully contains the target box, $19/43$ by center and $18/43$ by intersection) and mis-selects among existing candidates on $46$ queries (Type~B), trailing the $1{,}114/1{,}581$ ($70.46\%$) raw candidate oracle by $89$ queries.
+  \item \emph{Fixed $4{\times}$ compute in legacy code.} Although the MVP paper counts $3$ coordinate predictions (full + $2$ crops), its public repository runs a redundant second full-image pass solely to capture Layer-24 attention ($1{+}1{+}2{=}4$ 8B passes). Our earlier midterm distance gate on legacy 4-pass MVP still spent $3.52$ calls ($64.2\%$) or $3.31$ calls ($60.5\%$); removing the redundant pass first is required to operate in the $1\text{--}3$ call range.
+  \item \emph{Dominance of all-wrong queries ($29.54\%$ Type~C).} On $467$ queries all three raw candidates fail; $256$ ($54.82\%$) contain the target box center inside at least one crop (recognition failures), while $211$ ($45.18\%$) miss the target in both crops (attention localization failures).
+\end{enumerate}
+
+Following midterm feedback to isolate component gains with fair baselines and paired statistical tests, we measure how much accuracy and compute savings a lightweight 2B visual critic adds around a \emph{frozen} 8B grounder:
+\begin{itemize}
+  \item We decompose all $1{,}581$ ScreenSpot-Pro predictions into Type~A/B/C failure modes and introduce \texttt{MVP-Merged}, which captures Layer-24 attention, token log-probabilities, and spatial entropy inside Call~\#1 ($4{\to}3$ 8B passes, verified on $36$ same-GPU queries).
+  \item Separating $16$ Dev groups ($1{,}061$ queries) from $10$ Holdout groups ($520$ queries), we benchmark our LoRA-adapted, temperature-scaled 2B critic (\texttt{VSR Verify+Skip}) against single-view, Legacy MVP, training-free agreement and minimal cascades (\texttt{B2}, \texttt{B4+B2}), calibrated zero-shot verification (\texttt{B3}), and intrinsic 8B logprob gating (\texttt{B4}). Every comparison reports 3-seed critic variance, exact McNemar tests~\cite{mcnemar1947note}, and group-clustered bootstrap 95\% CIs~\cite{cameron2008bootstrap}.
+  \item We report two negative results: (i) learned candidate reranking (\texttt{Verify}) gives no statistically significant gain over MVP clustering ($+1.16\,\text{pp}$, $p{=}0.35\text{--}0.53$), consistent with the 4B selector finding in MVP Table~9; and (ii) third-crop recovery via Gaussian soft suppression rescues only $4.0\%$ of Dev Type~C cases ($<10\%$ cutoff) while breaking $11$ non-Type-C queries, so we prune Recover.
+\end{itemize}
+
+\section{Related Work and Mechanism Comparison}
+
+\paragraph{High-Resolution GUI Grounding and Test-Time Visual Scaling.}
+Generalist grounding VLMs~\cite{cheng2024seeclick,gou2025uground,wu2025osatlas,wang2024qwen2vl,bai2025qwen25vl,bai2025qwen3vl} handle arbitrary resolutions via dynamic tiling yet remain error-prone on tiny 4K icons~\cite{xie2024osworld,li2025screenspotpro}. Test-time visual scaling improves accuracy without retraining the grounder. MVP~\cite{zhang2026mvp} clusters full-image and $K{=}2$ attention-cropped clicks at $14\,\text{px}$, and its Table~9 reports that a trained 4B selector does not consistently beat simple clustering. ScaleDiag~\cite{liu2026scalediag} analyzes test-time scaling ceilings and identifies $5.1\text{--}11.0\,\text{pp}$ of remaining oracle headroom.
+
+\paragraph{Adaptive Zooming, Cascades, and Selective Verification.}
+Recent methods cut fixed multi-view compute via selective triggering or cascading. \texttt{UI-Zoomer}~\cite{tang2026uizoomer} draws stochastic samples to form a spatial-consensus and confidence reliability gate that bypasses zoom-in on confident queries and sizes crops via variance decomposition. \texttt{GroundCascade}~\cite{phoulady2026groundcascade} uses a training-free agreement controller between full-screen and zoomed views, calling a second opinion on disagreements ($\sim 2.5$ calls) and comparing directly against MVP. \texttt{AdaGround}~\cite{wang2026adaground} performs token-normalized adaptive zooming with verifier-in-the-loop refinement (explicitly avoiding tree search), and \texttt{AdaZoom-GUI}~\cite{pei2026adazoom} trains adaptive zoom policies with instruction refinement. For uncertainty calibration, \texttt{SafeGround}~\cite{wang2026safeground} pairs stochastic spatial uncertainty with Learn-Then-Test calibration for finite-sample FDR control in abstention and cascading, building on selective classification~\cite{el2010foundations,geifman2017selective} and temperature scaling~\cite{guo2017calibration}. On the verifier side, \texttt{GUI-Actor}~\cite{wu2025guiactor} combines a coordinate-free attention actor head with \texttt{GUI-Actor-Verifier-2B}, using $1000\,\text{px}$ hollow-red-circle prompts and candidate-level threshold acceptance. Table~\ref{tab:comparison} compares the closest architectures.
+
+\begin{table}[t]
+  \caption{Architectural comparison of VSR against \texttt{GUI-Actor}~\cite{wu2025guiactor}, \texttt{MVP}~\cite{zhang2026mvp}, \texttt{UI-Zoomer}~\cite{tang2026uizoomer}, and \texttt{GroundCascade}~\cite{phoulady2026groundcascade}.}
+  \label{tab:comparison}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{@{}p{1.65cm}p{2.05cm}p{1.95cm}p{2.05cm}p{2.15cm}p{2.85cm}@{}}
+    \toprule
+    Dimension & \texttt{GUI-Actor} & \texttt{MVP} (code) & \texttt{UI-Zoomer} & \texttt{GroundCascade} & \textbf{Ours (VSR)} \\
+    \midrule
+    Grounder & Finetuned actor head & Frozen VLM & Frozen VLM & Frozen VLM & Frozen \texttt{Qwen3-VL-8B} \\
+    Proposals & Attention patches & L24 Top-2 crops & Reliability + var.\ crop & Full + zoom + 2nd op. & \texttt{MVP-Merged} Top-2 \\
+    Pass Overhead & 1 pass + verifier & 4 passes (extra full) & Multi-sample gate & $\sim$2.5 calls (agreement) & \textbf{1--3 passes} (avg.\ 2.48) \\
+    Verifier / Gate & General 2B SFT & $14\,\text{px}$ clustering & Consensus + conf. & Training-free agreement & \textbf{LoRA 2B + Temp.\ Cal.} \\
+    Visual Prompt & $1000\,\text{px}$ red circle & None & Unmarked crops & Unmarked views & \textbf{Adapted $500\,\text{px}$ red circle} \\
+    Early-Exit & Candidate-level thr. & None (fixed 4) & Bypass zoom on gate & Stop on agreement & \textbf{True $1{\times}$ 8B Skip} ($s_0{\ge}\tau$) \\
+    Failure Study & No & Table~9 4B ctrl & No & Cascade 2nd model & \textbf{Pruned Recover} (neg.\ result) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Method: Verify--Skip--Recover}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/vsr_architecture.pdf}
+  \caption{Legacy MVP (top, $4{\times}$ 8B passes with a separate attention-extraction pass and $14\,\text{px}$ clustering) vs.\ the VSR pipeline (bottom). \texttt{MVP-Merged} extracts Layer-24 attention in Call~\#1 ($4{\to}3$ passes); a calibrated 2B critic routes queries between \textbf{Skip} ($1{\times}$ 8B) and \textbf{Verify} ($3{\times}$ 8B). The conditional \textbf{Recover} branch ($4{\times}$ 8B) was evaluated on Dev and pruned in the final system.}
+  \label{fig:arch}
+\end{figure}
+
+Figure~\ref{fig:arch} shows the VSR pipeline alongside Legacy MVP. Given a 4K screenshot $I$ ($W{\times}H$) and instruction $q$, VSR outputs a coordinate $p \in [0, W) \times [0, H)$ using $1$ or $3$ passes of the frozen 8B grounder (a fourth recovery pass was tested and pruned on Dev).
+
+\subsection{\texttt{MVP-Merged}: Single-Pass Attention and Uncertainty Extraction}
+
+In the public MVP codebase~\cite{zhang2026mvp}, Call~\#1 (full-image prediction) and Call~\#2 (attention extraction) build identical \texttt{smart\_resize} inputs (\texttt{min\_pixels=3136}, \texttt{max\_pixels=4096*2160}). Calling \texttt{clear\_captured\_states()} before Call~\#1 and running greedy \texttt{generate(..., do\_sample=False, output\_scores=True, return\_dict\_in\_generate=True)} extracts the global point $p_0$, the Layer-24 query--key states at the first comma token (\texttt{","}, ID~\texttt{11}), and generation token scores in one pass without \texttt{output\_attentions=True}. For head $h \in [H]$, with Layer-24 query $q_{24}^h$ and keys $K_{24}^h$, visual attention over image token indices $v \in [\text{img\_start}{+}1, \text{img\_end})$ is
+\begin{equation}
+  a_v = \max_{h \in [H]} \mathrm{softmax}\!\left(\frac{q_{24}^h (K_{24}^h)^\top}{\sqrt{d_h}}\right)_v,
+  \label{eq:attn}
+\end{equation}
+reshaped into grid $A(u) \in \mathbb{R}^{(H_r/32)\times(W_r/32)}$ (patch merge factor $32{=}16{\times}2$). Merging eliminates Call~\#2 ($4{\to}3$ 8B passes) and gives free intrinsic confidence signals for the Logprob Gate baseline (\texttt{B4}): mean coordinate token log-probability $\bar{\ell}_0 = \frac{1}{L}\sum_{t=1}^L \log P(y_t \mid y_{<t}, I, q)$ and negative normalized spatial entropy $-H(\tilde{A}) = \sum_u \tilde{A}(u)\log \tilde{A}(u)$.
+
+\subsection{Adapted 2B Critic, Visual Prompting, and Temperature Calibration}
+
+\paragraph{Logit Margin Scoring and Visual Prompt Variants.}
+We initialize our critic from \texttt{microsoft/GUI-Actor-Verifier-2B}~\cite{wu2025guiactor} (Qwen2-VL backbone~\cite{wang2024qwen2vl}) and aggregate logits across surface variants of positive ($\mathcal{V}_+$, e.g., \texttt{True}, \texttt{true}, \texttt{\_True}) and negative ($\mathcal{V}_-$, e.g., \texttt{False}, \texttt{false}, \texttt{\_False}) tokens:
+\begin{equation}
+  z(c) = \log\!\sum_{w \in \mathcal{V}_+} \exp(\ell_w(c)) - \log\!\sum_{w \in \mathcal{V}_-} \exp(\ell_w(c)).
+  \label{eq:logit_margin}
+\end{equation}
+Because \texttt{GUI-Actor} originally overlays a hollow red circle onto a $1000\,\text{px}$ crop or full image, we compare three local promptings on Fold~1: (1) a $500{\times}500$ hollow-red-circle crop (\texttt{crop500}, a local adaptation of GUI-Actor's marker), (2) a Dual-View Crosshair pairing a $512{\times}512$ open-center crosshair with a $640{\times}360$ global context box, and (3) an unmarked centered crop (\texttt{no\_mark\_centered}), plus a \texttt{Qwen3-VL-2B-Instruct} control. On Fold~1, \texttt{crop500} reaches the highest AUROC ($0.8588$) and fastest inference ($154.6\,\text{ms}$/candidate vs.\ $2{\times}$ slower dual-view), so we use it for the critic.
+
+\paragraph{LoRA Training Data and Fold-1 Temperature Scaling.}
+We train LoRA adapters~\cite{hu2022lora} ($r{=}16, \alpha{=}32$ on LM attention/MLP projections, vision encoder frozen, BF16, $2$ epochs, $156$ steps) strictly on Fold~0 ($555$ queries). The training set contains $1{,}238$ balanced candidates ($619$ positives, $619$ negatives): the $619$ negatives consist of $450$ zero-shot \texttt{B3} false positives, $120$ multi-view consensus hallucinations (wrong clicks shared across crops), and $49$ remaining incorrect candidates (Type~A/B/C are diagnostic labels, not sampling strata). We then fit a scalar temperature $T^* > 0$ via BCE minimization on the Fold~1 validation split ($1{,}802$ deduplicated candidates)~\cite{guo2017calibration}:
+\begin{equation}
+  s(c) = \sigma\!\left(\frac{z(c)}{T^*}\right), \qquad
+  T^* = \arg\min_{T > 0} \sum_{(c, y) \in \mathcal{D}_{\text{Fold1}}} \mathrm{BCE}\!\left(\sigma\!\left(\frac{z(c)}{T}\right), y\right).
+  \label{eq:temp_cal}
+\end{equation}
+
+\subsection{Adaptive Policy: Skip, Verify, and Pruned Recover Branch}
+
+At inference time, $s(c)$ controls two active stages; we also tested a third recovery stage and pruned it on Dev:
+\begin{enumerate}
+  \item \textbf{Skip ($1{\times}$ 8B $+ 1{\times}$ 2B):} Score global point $p_0$. If $s(p_0) \ge \tau_{\text{exit}}$, return $p_0$ immediately.
+  \item \textbf{Verify ($3{\times}$ 8B $+ 3{\times}$ 2B):} Otherwise, run the $K{=}2$ attention crops ($1288{\times}728$, $2{\times}$ upsampled) to obtain $\{p_1, p_2\}$, score $\mathcal{C} = \{p_0, p_1, p_2\}$, and return $c^* = \arg\max_{c \in \mathcal{C}} s(c)$.
+  \item \textbf{Recover (Tested on Dev and Pruned):} When $s(c^*) < \tau_{\text{rec}}$ (fixed constant $0.70$), we tested suppressing failed attention regions around crop projections $u_1, u_2$:
+  \begin{equation}
+    A'(u) = A(u) \cdot \prod_{i \in \{1, 2\}} \left[ 1 - \lambda\,(1 - s_i)\,\exp\!\left(-\frac{\|u - u_i\|^2}{2\sigma^2}\right) \right],
+    \label{eq:gaussian_suppression}
+  \end{equation}
+  selecting a third crop $R_3$ with $\max_{j \in \{1,2\}} \mathrm{IoU}(R_3, R_j) \le 0.6$ ($\lambda{=}0.8, \sigma{=}2.0$) and accepting $p_{\text{rec}}$ only if $s(p_{\text{rec}}) > s(c^*) + \delta_{\text{rec}}$ (fixed constant $0.05$). Because Dev recovery missed our pre-execution cutoff (Section~\ref{sec:negative}), we disable it in the final \texttt{Verify--Skip} policy.
+\end{enumerate}
+
+\section{Experimental Setup and Evaluation Protocol}
+
+\begin{table}[t]
+  \caption{Application-isolated partition on ScreenSpot-Pro ($n{=}1{,}581$, $26$ groups: $23$ applications + $3$ OS common groups). Fold~0 trains LoRA, Fold~1 is used for selection, calibration, and thresholding, and Fold~2 is the held-out test set.}
+  \label{tab:splits}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lrrrrrrl@{}}
+    \toprule
+    Split & Grps & $n$ & \texttt{B0} Single & \texttt{B1} MVP & Oracle@raw & Type~A / B / C & Role \\
+    \midrule
+    Fold~0 & 8 & 555 & 341 (61.4\%) & 394 (71.0\%) & 422 (76.0\%) & 15 / 13 / 133 & LoRA train ($1{,}238$ cands) \\
+    Fold~1 & 8 & 506 & 267 (52.8\%) & 313 (61.9\%) & 339 (67.0\%) & 10 / 16 / 167 & Prompt, $T^*$, $\tau_{\text{exit}}$ selection \\
+    \midrule
+    Dev Total & 16 & 1,061 & 608 (57.3\%) & 707 (66.6\%) & 761 (71.7\%) & 25 / 29 / 300 & Development pool \\
+    \textbf{Fold~2 (Holdout)} & \textbf{10} & \textbf{520} & \textbf{256 (49.2\%)} & \textbf{318 (61.2\%)} & \textbf{353 (67.9\%)} & \textbf{18 / 17 / 167} & \textbf{Held-out evaluation} \\
+    \midrule
+    Full Benchmark & 26 & 1,581 & 864 (54.7\%) & 1,025 (64.8\%) & 1,114 (70.5\%) & 43 / 46 / 467 & Exact reconciliation \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{Split Boundaries and Post-Hoc Analysis Disclosure.}
+Table~\ref{tab:splits} lists our group-isolated split over the $26$ ScreenSpot-Pro groups. Fold~0 ($8$ groups: \texttt{vivado}, \texttt{blender}, \texttt{unreal\_engine}, \texttt{illustrator}, \texttt{android\_studio}, \texttt{windows\_common}, \texttt{word}, \texttt{matlab}) trains LoRA. Fold~1 ($8$ groups: \texttt{solidworks}, \texttt{fruitloops}, \texttt{davinci}, \texttt{pycharm}, \texttt{vmware}, \texttt{macos\_common}, \texttt{powerpoint}, \texttt{origin}) is held out from LoRA training for prompt selection, temperature scaling ($T^*$), and early-exit threshold tuning ($\tau_{\text{exit}}$ and the \texttt{B4} threshold; $\tau_{\text{rec}}{=}0.70$ and $\delta_{\text{rec}}{=}0.05$ are fixed constants, and prompt and $\tau_{\text{exit}}$ selection used \texttt{seed=42}). Fold~2 ($10$ groups: \texttt{inventor}, \texttt{autocad}, \texttt{premiere}, \texttt{photoshop}, \texttt{vscode}, \texttt{quartus}, \texttt{linux\_common}, \texttt{excel}, \texttt{eviews}, \texttt{stata}) was never used for training, calibration, or VSR threshold selection (the midterm error breakdown in Section~1 used full $1{,}581$ cached counts). We froze VSR's operating point ($T^*$, $\tau_{\text{exit}}$) on Fold~1 and evaluated it once on Holdout. The calibrated \texttt{B3} control, the \texttt{B4+B2} cascade, the iso-coverage \texttt{B4} point, and the failure-detection analysis were added after the initial Holdout results were known: the first two reuse Fold-1 thresholds, whereas the iso-coverage threshold (${-}0.238$) and the lowest-$25\%$ cut are set on Holdout and are post-hoc.
+
+\paragraph{Offline Replay, Latency Estimation, and Equivalence Scope.}
+Four scope boundaries apply to our evaluation:
+(1) \emph{Offline candidate replay.} Accuracy replays cached candidate pools $\{p_0, p_1, p_2\}$ from our midterm A100 SDPA run (\texttt{transformers==4.57.1}, \texttt{do\_sample=False}) paired with newly scored L4 2B logits and L4 \texttt{MVP-Merged} confidence; we have not yet run the full online merged+critic pipeline end to end on Holdout.
+(2) \emph{Analytical latency estimation.} Reported L4 latencies (\emph{Est.\ Lat}) combine each query's measured L4 full-image time with empirical per-call means from a $3{\times}30$ repeated L4 benchmark ($4.272{\pm}0.002\,\text{s}$ across 3 repeat means, $1.91\,\text{s}$ per-sample std over the $30$ queries; $3.640{\pm}0.003\,\text{s}$ crop; $154.6{\pm}1.2\,\text{ms}$ single 2B candidate): $\hat{t} = t_{\text{full}} + (c_{\text{8B}}{-}1)\cdot 3.640 + c_{\text{2B}}\cdot 0.155$ (and $2\,t_{\text{full}} + 2\cdot 3.640$ for Legacy MVP). Separate L4 peak VRAM is $19.19\,\text{GB}$ (8B) and $4.41\,\text{GB}$ (2B); a Phase-1 $17.9\,\text{GB}$ measurement kept the 2B model offloaded on CPU instead of resident on GPU simultaneously.
+(3) \emph{Equivalence scope and cross-hardware flips.} Same-GPU equivalence of \texttt{MVP-Merged} vs.\ Legacy MVP was verified on $36$ Dev queries ($36/36$ exact coordinate match, $0.0$ Layer-24 attention diff, $1.0$ crop IoU). Comparing full-split L4 reruns against cached A100 predictions gives exact first-pass coordinate matches on $677/1{,}061$ Dev and $318/520$ Holdout queries, with $13$ Dev ($+8/{-}5$, net $+3$) and $8$ Holdout ($+5/{-}3$, net $+2$) correctness flips from cross-hardware SDPA accumulation differences. Because of this drift, \texttt{MVP-Merged} reuses cached \texttt{B1} accuracy, and \texttt{B4} gates cached predictions using L4 rerun log-probabilities (which differ in exact pixel on $38.8\%$ of Holdout queries).
+(4) \emph{Statistical protocol.} Across $3$ LoRA seeds (\texttt{42, 1024, 2026}), $\pm$ reports training-seed std only (not finite-sample SE over $n{=}520$). Pairwise tests report exact two-sided McNemar $p$-values~\cite{mcnemar1947note} and group-clustered Bootstrap 95\% CIs~\cite{efron1979bootstrap,cameron2008bootstrap} ($2{,}000$ resamples on Dev, $4{,}000$ across $10$ Holdout groups).
+
+\paragraph{Baselines.}
+We compare six baselines against VSR. Single-View (\texttt{B0}, $1{\times}$ 8B) uses only the full-image pass, while Legacy MVP (\texttt{B1}, $4{\times}$ 8B) and \texttt{MVP-Merged} ($3{\times}$ 8B) run all $K{=}2$ crops. The training-free Agreement Gate (\texttt{B2}, $14\,\text{px}$) runs on top of \texttt{MVP-Merged}: if $\|p_0 - p_1\|_2 \le 14\,\text{px}$, it skips crop~\#2 and returns $p_1$ at $2{\times}$ 8B, and otherwise runs crop~\#2 at $3{\times}$ 8B. The Minimal Cascade (\texttt{B4+B2}, zero 2B) pairs Fold-1 \texttt{B4} (${-}0.167$) for $1{\times}$ exit with \texttt{B2} ($14\,\text{px}$) for $2{\times}$ exit. Zero-Shot Verifier (\texttt{B3}) is evaluated in three modes: \texttt{Verify} only, calibrated with its own Fold-1 $T^*{=}2.35$ and $\tau{=}0.89$ chosen by the same $\ge 95\%$ Fold-1 precision rule, and uncalibrated transfer at the borrowed $\tau{=}0.77$. Logprob Gate (\texttt{B4}) is tested at both its Fold-1 $\ge 95\%$ threshold (${-}0.167$) and a post-hoc iso-coverage threshold (${-}0.238$) matched to VSR's $26.2\%$ Holdout skip rate.
+
+\section{Main Results and Fair Baseline Comparisons}
+
+\begin{table}[t]
+  \caption{Holdout results ($n{=}520$, $10$ unseen groups; offline replay over cached A100 candidates with L4 critic scores). \texttt{Est.\ Lat} uses per-sample L4 full times + $3{\times}30$ L4 crop/2B means. McNemar $p$ and 10-group Bootstrap 95\% CI are relative to \textbf{\texttt{B1} Legacy MVP} ($\pm$ for VSR denotes 3-seed training std only).}
+  \label{tab:main_results}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lccccccccc@{}}
+    \toprule
+    Method & Acc (\%) & 8B & 2B & Skip & EE Prec & Tok & Est.\ Lat & $p$ vs.\ \texttt{B1} & 95\% CI vs.\ \texttt{B1} \\
+    \midrule
+    \texttt{B0} Single-View & 49.23 (256) & 1.00 & 0 & -- & -- & 4.5k & 4.44s & $1.7{\times}10^{-10}$ & $[-16.6, -6.9]$ \\
+    \texttt{B1} Legacy MVP ($K{=}2$) & 61.15 (318) & 4.00 & 0 & 0\% & -- & 16.3k & 16.16s & Ref. & -- \\
+    \texttt{MVP-Merged} (copied \texttt{B1}) & 61.15 (318) & 3.00 & 0 & 0\% & -- & 11.9k & 11.72s & -- & -- \\
+    \texttt{B2} Agree ($14\,\text{px}$, no train) & 61.15 (318) & 2.54 & 0 & 0\%$^\dagger$ & -- & 10.2k & 10.04s & $1.00$ & $[0.0, 0.0]$ \\
+    \texttt{B4+B2} Minimal (no 2B) & 60.96 (317) & 2.47 & 0 & 5.8\%$^\dagger$ & 93.3\% & 9.9k & 9.80s & $1.00$ & $[-0.8, +0.4]$ \\
+    \midrule
+    \texttt{B3} Zero-Shot (\texttt{Verify}) & 61.35 (319) & 3.00 & 2.88 & 0\% & -- & 12.8k & 12.16s & $1.00$ & $[-2.4, +2.3]$ \\
+    \texttt{B3} Uncal.\ (borrowed $\tau{=}0.77$) & 57.69 (300) & 1.80 & 1.78 & 59.8\% & 68.8\% & 8.0k & 7.64s & $0.025$ & $[-5.8, -1.0]$ \\
+    \texttt{B3} Calibrated ($T^*{=}2.35, \tau{=}0.89$) & 61.35 (319) & 2.72 & 2.63 & 14.0\% & 91.8\% & 11.7k & 11.10s & $1.00$ & $[-2.4, +2.3]$ \\
+    \texttt{B4} Logprob (Fold-1 thr ${-}0.167$) & 60.96 (317) & 2.88 & 0 & 5.8\% & 93.3\% & 11.4k & 11.30s & $1.00$ & $[-0.8, +0.4]$ \\
+    \texttt{B4} Logprob (Iso-26.2\% cov.)$^\ddagger$ & 60.19 (313) & 2.48 & 0 & 26.2\% & 86.8\% & 9.9k & 9.81s & $0.33$ & $[-2.7, +1.0]$ \\
+    \midrule
+    \textbf{VSR (\texttt{Verify}, 3-seed)} & \textbf{62.31$\pm$0.19} & 3.00 & 2.88 & 0\% & -- & 12.8k & 12.16s & $0.35\text{--}0.53$ & $[-1.0, +4.0]$ \\
+    \textbf{VSR (\texttt{Verify+Skip}, 3-seed)} & \textbf{61.86$\pm$0.11} & \textbf{2.48} & 2.40 & \textbf{26.2\%} & 91.0\% & \textbf{10.7k} & \textbf{10.18s} & $0.63\text{--}0.76$ & $[-1.9, +3.8]$ \\
+    \midrule
+    Raw Candidate Oracle & 67.88 (353) & 3.00 & -- & -- & -- & 11.9k & 11.72s & Upper bound & -- \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{1pt}
+  {\scriptsize $^\dagger$\texttt{B2} exits at $2{\times}$ 8B on $46.2\%$ of queries (never $1{\times}$); \texttt{B4+B2} exits at $1{\times}$ ($5.8\%$) and $2{\times}$ ($41.2\%$). $^\ddagger$Post-hoc threshold (${-}0.238$) set on Holdout. Seed-42 CI shown for VSR (seeds 1024/2026: $[-2.1, +3.5]$, $[-1.6, +2.8]$); vs.\ \texttt{B0}, \texttt{Verify+Skip} yields $p{=}1.85{\times}10^{-15}$, CI $[+8.3, +16.6]$.}
+\end{table}
+
+\paragraph{Development Split Performance (Fold~0 vs.\ Fold~1).}
+We report Fold~0 ($n{=}555$, in-sample LoRA train) and Fold~1 ($n{=}506$, validation/calibration) separately. On Fold~0 (\texttt{seed=42}), \texttt{VSR Verify} reaches $71.17\%$ and \texttt{Verify+Skip} reaches $70.99\%$ (equal to \texttt{B1} $70.99\%$) at $38.56\%$ skip coverage and $97.20\%$ precision. On Fold~1, \texttt{VSR Verify} reaches $63.24\%$ ($320/506$, vs.\ \texttt{B1} $61.86\%$); selecting $\tau_{\text{exit}}{=}0.77$ to meet the $\ge 95\%$ Fold-1 precision cutoff ($95.14\%$ at $0.77$ vs.\ $93.5\%$ at $0.76$) gives \texttt{Verify+Skip} $63.04\%$ ($319/506$) at $2.43{\times}$ 8B calls ($28.46\%$ skip, $1/56{=}1.79\%$ rescued loss).
+
+\paragraph{Holdout Findings: Efficiency, Savings Breakdown, and Fair Controls.}
+Table~\ref{tab:main_results} and Figures~\ref{fig:risk_coverage}--\ref{fig:pareto} summarize our Holdout results ($n{=}520$, $10$ unseen groups):
+\begin{enumerate}
+  \item \emph{Compute savings and accuracy.} \texttt{VSR (Verify+Skip)} attains $61.86{\pm}0.11\%$ ($321.7{\pm}0.6/520$; seeds $322/322/321$), which is not significantly different in accuracy from Legacy MVP ($61.15\%$, $318/520$; $+3\text{--}4$ net queries, McNemar $p{=}0.63\text{--}0.76$, 10-group 95\% CIs $[-1.9, +3.8]$, $[-2.1, +3.5]$, and $[-1.6, +2.8]$ across seeds; per-group win/tie/loss $3/2/5$, $4/2/4$, $4/3/3$), while clearly exceeding \texttt{B0} ($49.23\%$, $p{=}1.85{\times}10^{-15}$). Of the $38.1\%$ reduction in 8B calls ($4.00{\to}2.48{\times}$), two-thirds ($4.00{\to}3.00$, $-25.0\%$) comes from pass merging (\texttt{MVP-Merged}) and one-third ($3.00{\to}2.48$, $-17.4\%$ further) comes from critic early exit. Relative to \texttt{MVP-Merged} ($11.72\,\text{s}$), estimated L4 latency drops $13.1\%$ to $10.18\,\text{s}$ after adding $0.37\,\text{s}$ ($2.40{\times}154.6\,\text{ms}$) of 2B critic overhead.
+  \item \emph{Early-exit precision gap and \textup{\texttt{B4}} comparison.} Although $\tau_{\text{exit}}{=}0.77$ met $\ge 95\%$ precision on Fold~1, realized Holdout precision drops to $90.95{\pm}0.86\%$ ($4\text{--}5/80{=}5.83\%$ rescued loss), likely due to cross-group shift or optimistic threshold selection near the $95\%$ Fold-1 boundary. Under the Fold-1 $95\%$ rule, \texttt{B4} (${-}0.167$) skips only $5.77\%$ ($30/520$, $2.88{\times}$ 8B) at $93.3\%$ precision. At the post-hoc iso-coverage threshold (${-}0.238$, $26.2\%$ skips, $2.48{\times}$ 8B), VSR has higher point estimates than \texttt{B4} in early-exit precision ($91.0\%$ vs.\ $86.8\%$, Fisher $p{=}0.24\text{--}0.45$), rescued-sample retention ($5.8\%$ vs.\ $13.8\%$ loss), and accuracy ($61.86\%$ vs.\ $60.19\%$, McNemar $p{=}0.22\text{--}0.31$), though none of these differences are statistically significant on $n{=}520$.
+  \item \emph{Calibrated zero-shot \textup{\texttt{B3}} control.} Applying $\tau{=}0.77$ directly to uncalibrated \texttt{B3} drops accuracy to $57.69\%$ ($68.8\%$ precision), showing only that raw thresholds do not transfer without calibration. With its own Fold-1 calibration ($T^*{=}2.35, \tau{=}0.89$), zero-shot \texttt{B3} reaches $61.35\%$ ($p{=}1.00$ vs.\ \texttt{B1}, $91.8\%$ precision, ECE $0.1229$). LoRA's $+0.51\,\text{pp}$ accuracy gap over calibrated \texttt{B3} is not significant ($p{=}0.55\text{--}0.80$). Under the Fold-1 $95\%$ selection rule, LoRA yields higher early-exit coverage ($26.2\%$ vs.\ $14.0\%$, both near $\sim 91\text{--}92\%$ Holdout precision; at matched $136$ skips, precisions differ by $1.7\,\text{pp}$) and lowers calibrated Holdout ECE by $44.2\%$ ($0.1229{\to}0.0686$).
+  \item \emph{Zero-2B training-free baselines (\textup{\texttt{B2}} and \textup{\texttt{B4+B2}}).} \texttt{B2} on top of \texttt{MVP-Merged} reproduces \texttt{B1} identically ($61.15\%$, $0$ flips) at $2.54{\times}$ 8B and $10.04\,\text{s}$. Combining Fold-1 \texttt{B4} (${-}0.167$) for $1{\times}$ exit with \texttt{B2} ($14\,\text{px}$) for $2{\times}$ exit forms a zero-training, zero-2B cascade (\texttt{B4+B2}) that reaches $60.96\%$ ($p{=}1.00$; $61.86\%$ with $0$ loss on Fold~1) at $2.47{\times}$ 8B, $9.9\text{k}$ tokens, and $9.80\,\text{s}$, slightly faster than VSR ($10.18\,\text{s}$) without loading any 2B model. Near $2.5{\times}$ 8B calls on a single frozen 8B grounder, \texttt{B4+B2} is the simpler engineering choice. The learned 2B critic mainly adds higher $1{\times}$-pass early-exit coverage ($26.2\%$ vs.\ $5.8\%$) and Type~A correction ($13/18$ fixed vs.\ $0/18$ for \texttt{B2}, $1/18$ for \texttt{B4+B2}, and $10/18$ already fixed by calibrated zero-shot \texttt{B3}).
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/holdout_risk_coverage.pdf}
+  \caption{Holdout ($n{=}520$) selective early-exit Risk--Coverage: (a) precision vs.\ coverage and (b) false-exit rate on the $80$ Holdout MVP-rescued queries. Curves show VSR 3-seed mean$\pm$std (blue), uncalibrated \texttt{B3} sweep (red dashed), and \texttt{B4} logprob (orange dotted); markers compare frozen VSR ($\tau{=}0.77$: $26.2\%$ cov., $91.0\%$ prec.) against Fold-1 calibrated \texttt{B3} (purple diamond: $14.0\%$ cov., $91.8\%$ prec.).}
+  \label{fig:risk_coverage}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/holdout_pareto_frontiers.pdf}
+  \caption{Holdout ($n{=}520$) Pareto frontiers: Accuracy vs.\ 8B calls (left) and Accuracy vs.\ estimated L4 latency (right), comparing training-free \texttt{B2} and \texttt{B4+B2} (no 2B), calibrated \texttt{B3}, Fold-1 and post-hoc iso-coverage \texttt{B4}, and 3-seed VSR.}
+  \label{fig:pareto}
+\end{figure}
+
+\section{Ablations, Calibration, and Negative Results}
+\label{sec:negative}
+
+\paragraph{Critic Prompting and Calibration Ablations.}
+Table~\ref{tab:ablations} compares visual promptings on Fold~1 (\texttt{seed=42}) and calibration across Fold~1 ($1{,}802$ candidates) and Holdout ($1{,}850$ candidates). Adapted $500{\times}500$ red-circle prompting achieves the highest Fold-1 AUROC ($0.8588$) and lowest ECE ($0.0779$), ahead of unmarked crops ($0.8384$), Dual-View Crosshair ($0.8428$), and \texttt{Qwen3-VL-2B} ($0.8309$, whose ECE degraded slightly from $0.1194$ to $0.1207$ after temperature scaling). Across $3$ seeds, Fold-1 calibration is consistent (AUROC $0.8576{\pm}0.0012$, ECE $0.0825{\pm}0.0061$, $T^*{=}1.44{\pm}0.09$) and carries over to Holdout with ECE $0.0686{\pm}0.0026$ ($44.2\%$ below calibrated \texttt{B3}'s $0.1229$).
+
+\begin{table}[t]
+  \caption{Left: Fold~1 ($n{=}506$) prompt/backbone ablation (\texttt{seed=42}). Right: Fold~1 ($1{,}802$ cands) and Holdout ($1{,}850$ cands) calibration across zero-shot \texttt{B3} and 3-seed LoRA.}
+  \label{tab:ablations}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lccc|lcccc@{}}
+    \toprule
+    Prompt / Backbone & Val & AUROC & ECE & Calibration Stage & AUROC & AUPRC & ECE & Brier \\
+    \midrule
+    \textbf{\texttt{crop500} red circle} & \textbf{63.24} & \textbf{0.8588} & \textbf{0.0779} & Zero-Shot \texttt{B3} Uncal.\ (H) & 0.805 & 0.844 & 0.217 & 0.231 \\
+    \texttt{no\_mark\_centered} & 59.68 & 0.8384 & 0.1088 & Zero-Shot \texttt{B3} + $T^*$ (H) & 0.805 & 0.844 & 0.123 & 0.200 \\
+    \texttt{Dual-View Crosshair} & 62.45 & 0.8428 & 0.0904 & \textbf{Fold~1 LoRA 3-Seed} & \textbf{0.858$\pm$.001} & \textbf{0.903$\pm$.001} & \textbf{0.082$\pm$.006} & \textbf{0.160$\pm$.002} \\
+    \texttt{Qwen3-VL-2B} (Ctrl) & 62.06 & 0.8309 & 0.1207 & \textbf{Holdout LoRA 3-Seed} & \textbf{0.830$\pm$.002} & \textbf{0.874$\pm$.003} & \textbf{0.069$\pm$.003} & \textbf{0.172$\pm$.002} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{Negative Result 1: Candidate Reranking Ceiling (\texttt{Verify}) and Midterm Heuristics.}
+Across all $3$ seeds on Holdout, \texttt{VSR Verify} fixes $13/18$ ($72.2\%$) Type~A errors but introduces $15\text{--}18$ new selection misses relative to \texttt{B1}, netting only $+5\text{--}7$ queries ($+1.16\,\text{pp}$, $p{=}0.35\text{--}0.53$). Because Holdout Type~C failures account for $167/520$ ($32.1\%$) of queries and cap raw oracle accuracy at $67.88\%$, any selector over a frozen 8B candidate pool has tight headroom. This agrees with MVP Table~9's negative result for a 4B reranker and with our midterm heuristics (\texttt{centroid-v1}: $1{,}021/1{,}581$; \texttt{context-v1}: $59/64$; \texttt{vote-dedup-v1}: $121/128$ on ScreenSpot-v2).
+
+\paragraph{Negative Result 2: Third-Crop Recovery Failure on Dev Type~C ($n{=}300$).}
+Before running recovery, we set a criterion requiring $\ge 10\%$ Type~C oracle rescue, higher rescue than an unmodified third attention crop, and positive net Dev accuracy after $\delta_{\text{rec}}$. Table~\ref{tab:recovery} shows that every strategy rescues only $4\text{--}5\%$ of Type~C queries: Gaussian soft suppression + $\mathrm{IoU}{\le}0.6$ rescues $12/300$ ($4.00\%$, below the unmodified third crop's $13/300{=}4.33\%$) and breaks $11/47$ low-confidence non-Type-C queries ($-0.66\%$ net Dev delta; only Gaussian was penalized for non-Type-C regressions and Random/Red-X used $n{=}60$ subsets, though every oracle rate sits far below $10\%$). We therefore prune same-model Recover.
+
+\begin{table}[t]
+  \caption{Equal-budget ($+1{\times}$ 8B crop) Recovery feasibility on Dev Type~C ($n{=}300$: $160$ covered, $140$ missed). Every method falls well short of the $10\%$ oracle rescue criterion fixed prior to execution.}
+  \label{tab:recovery}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Recovery Strategy & Covered Rescue & Missed Rescue & Total Oracle Rescue & Decision \\
+    \midrule
+    Unmodified 3rd Attn Crop (Control) & 5.63\% (9/160) & 2.86\% (4/140) & 4.33\% (13/300) & Baseline ($<10\%$) \\
+    Random Retry / Red-X ($n{=}60$ sub.) & 3.1\% / 6.3\% & 7.1\% / 3.6\% & 5.0\% / 5.0\% & Control ($<10\%$) \\
+    \textbf{Gaussian Soft Supp.\ + $\mathrm{IoU}{\le}0.6$} & 3.75\% (6/160) & 4.29\% (6/140) & 4.00\% (12/300; $-11$ non-TC) & \textbf{Pruned $\to$ \texttt{Verify--Skip}} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{Post-Hoc Error-Detection Diagnostic.}
+We also checked post-hoc on Holdout whether low scores can flag \texttt{Verify} errors (base error rate $37.5\%$) for future abstention or cross-model routing. All three single signals give similar error enrichment ($\sim 1.85{\times}$): ranking by LoRA critic $\max_{c} s(c)$ gives AUROC $0.799{\pm}0.004$ ($69.5{\pm}0.9\%$ error precision in the lowest $25\%$), free 8B \texttt{mean\_logprob} gives AUROC $0.795\text{--}0.802$ ($70.0\text{--}71.5\%$), and zero-shot \texttt{B3} gives AUROC $0.772\text{--}0.774$ ($70.8\%$). On single-signal error detection alone, the learned 2B critic offers no clear advantage over intrinsic 8B confidence.
+
+\input{v15_overnight_extension}
+
+\section{Limitations and Conclusion}
+
+\paragraph{Limitations and Future Work.}
+First, our main Table~\ref{tab:main_results} replays cached A100 candidates with L4 critic scores; our Section~\ref{sec:overnight} follow-up removes cross-hardware drift via homogeneous L4 paired runs ($n{=}1{,}026$) and live \texttt{A100-40GB} wall-clock profiling ($n{=}45$), though separate L4 peak VRAM ($19.19 + 4.41 = 23.60\,\text{GB}$) remains tight on $24\,\text{GB}$ cards. Second, we evaluate one frozen grounder (\texttt{Qwen3-VL-8B-Instruct}) on single-step grounding rather than multi-step OSWorld trajectories~\cite{xie2024osworld}, and resampling across $10$ Holdout groups yields wide clustered CIs. Third, because \texttt{GUI-Actor-7B} showed negative complementarity on Type~C and unquantized \texttt{Qwen3-VL-32B} exceeded our $40\,\text{GB}$ A100 allocation, testing larger $32\text{B}+$ experts on $80\,\text{GB}$ hardware remains future work.
+
+\paragraph{Conclusion.}
+We analyzed why Legacy MVP spends fixed $4{\times}$ 8B compute on ScreenSpot-Pro and evaluated Verify--Skip--Recover under a group-isolated split. After pruning same-model Recover on Dev, \texttt{VSR (Verify+Skip)} is not significantly different in Holdout accuracy from Legacy MVP ($61.86{\pm}0.11\%$ vs.\ $61.15\%$; McNemar $p{=}0.63\text{--}0.76$, seed-42 CI $[-1.9, +3.8]$), while cutting 8B calls by $38.1\%$ ($4.00{\to}2.48{\times}$) and estimated L4 latency by $37.0\%$ ($16.16{\to}10.18\,\text{s}$). Against training-free controls, \texttt{B4+B2} reaches a similar $2.5{\times}$-call efficiency point ($60.96\%$ at $2.47{\times}$ 8B), while the calibrated 2B critic adds higher $1{\times}$-pass coverage ($26.2\%$ vs.\ $5.8\%$). Our paired multi-zoom follow-up (Section~\ref{sec:overnight}) further shows that $1.0{\times}$ hurts tiny icons while $1.5{\times}$ \texttt{Prog-VSR Hybrid} cuts L4 replay latency by $37.2\%$ ($60.71\%$, $p{=}0.560/0.666$) and Fold-1 calibrated $2.0{\times}$ \texttt{Prog-VSR} matches $61.54\%$ at $1.98{\times}$ 8B calls, outperforming $2.0{\times}$ \texttt{B4+B2} ($100\,\text{px}$) on accuracy, tokens, and replay latency.
+
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,13 @@
+method,accuracy_pct,std_pct,calls_8b,calls_2b,skip_rate_pct,early_exit_prec_pct,latency_mean_s,latency_p95_s
+B0 Single-View,49.23,0.00,1.00,0.00,0.00,,4.44,8.68
+B1 Legacy MVP (4.0),61.15,0.00,4.00,0.00,0.00,,16.16,24.65
+MVP-Merged (3.0),61.15,0.00,3.00,0.00,0.00,,11.72,15.96
+B2 Agreement Gate (14px),61.15,0.00,2.54,0.00,0.00,,10.04,15.87
+"B4+B2 Minimal Cascade (no 2B, thr=-0.167, 14px)",60.96,0.00,2.47,0.00,5.77,,9.80,15.86
+B3 Native 2B (Verify),61.35,0.00,3.00,2.88,0.00,,12.16,16.41
+B3 Zero-Shot Uncal (borrowed tau=0.77),57.69,0.00,1.80,1.78,59.81,68.81,7.64,15.58
+"B3 Zero-Shot + Fold-1 Cal (T=2.35, tau=0.89)",61.35,0.00,2.72,2.63,14.04,91.78,11.10,16.36
+B4 Mean Logprob (Fold-1 thr=-0.167),60.96,0.00,2.88,0.00,5.77,93.33,11.30,15.96
+"B4 Mean Logprob (Iso-Cov 26.2%, thr=-0.238)",60.19,0.00,2.48,0.00,26.15,86.76,9.81,15.87
+VSR Verify (3-Seed),62.31,0.19,3.00,2.88,0.00,,12.16,16.41
+"VSR Verify+Skip (3-Seed, tau=0.77)",61.86,0.11,2.48,2.40,26.15,90.95,10.18,16.33
