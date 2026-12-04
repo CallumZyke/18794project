@@ -17,3 +17,6 @@ worker.jsonl
 *.tar.gz
 !vsr/data/
 !vsr/data/**
+!vsr/artifacts/checkpoints/gui_actor_native_crop500_seed42/adapter_model.safetensors
+!vsr/artifacts/phase2_holdout/checkpoints/gui_actor_native_crop500_seed1024/adapter_model.safetensors
+!vsr/artifacts/phase2_holdout/checkpoints/gui_actor_native_crop500_seed2026/adapter_model.safetensors
